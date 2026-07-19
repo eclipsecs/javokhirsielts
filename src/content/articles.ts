@@ -27,6 +27,7 @@ import wtfIsIeltsContent from './posts/wtf-is-ielts.md?raw';
 import sentenceMiningImage from './images/sentence-mining.png?url';
 import modernIKnowEverythingGenerationContent from './posts/modern-i-know-everything-generation.md?raw';
 import roadToBand9Content from './posts/road-to-band-9.md?raw';
+import sinFreeLifeContent from './posts/sin-free-life.md?raw';
 
 export interface Article {
   title: string;
@@ -77,6 +78,12 @@ const parseDate = (dateStr: string): number => {
 
 // Raw articles data (unsorted)
 const rawArticles: Omit<Article, 'isNew'>[] = [
+  {
+  title: "Sin Free Life",
+  date: "Jul 18, 2026",
+  slug: "sin-free-life",
+  content: sinFreeLifeContent
+},
   { 
     title: "Road to Band 9", 
     date: "Apr 13, 2026", 
