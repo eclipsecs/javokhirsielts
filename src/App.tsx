@@ -9,6 +9,9 @@
  */
 
 import { useState, useEffect, useRef, useMemo } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
 import { motion, AnimatePresence } from 'motion/react';
 import { Coffee, ArrowUpRight, ArrowLeft, Moon, Sun, FileText, Download, ChevronDown, Check, BookOpen, Activity, Send, Youtube, PenLine, Store, Search, Mic, FileType, GraduationCap, Pen, Sparkles, X, Headphones, BookMarked, NotebookPen, FileSpreadsheet, ShoppingBag } from 'lucide-react';
 import { annotate } from 'rough-notation';
