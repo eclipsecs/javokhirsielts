@@ -3,6 +3,7 @@ import abidingByStereotypesContent from './posts/abiding-by-stereotypes.md?raw';
 import aiAndFeedbackContent from './posts/ai-and-feedback.md?raw';
 import annualReview2025Content from './posts/annual-review-2025.md?raw';
 import annualReview2026Content from './posts/annual-review-2026.md?raw';
+import addictionAndBrainContent from './posts/addiction-and-brain.md?raw';
 import beingPiousContent from './posts/being-pious.md?raw';
 import coursesVsSelfstudyContent from './posts/courses-vs-selfstudy.md?raw';
 import daysOfJapanContent from './posts/days-of-japan.md?raw';
@@ -179,7 +180,13 @@ const parseDate = (dateStr: string): number => {
 // Raw articles data (unsorted)
 const rawArticles: Omit<Article, 'isNew'>[] = [
   {
-    title: "Article 1",
+    title: "Addiction and the Brain",
+    date: "Aug 26, 2026",
+    slug: "addiction-and-brain",
+    content: addictionAndBrainContent
+  },
+  {
+  title: "Article 1",
     date: "Aug 20, 2026",
     slug: "article-1",
     content: article1Content
