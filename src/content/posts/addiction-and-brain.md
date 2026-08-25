@@ -4,6 +4,8 @@
 
 *Brain differences in children and teens who experiment with drugs early show up before they take their first puff or sip.*
 
+<img src="/images/addiction-and-brain-stick-figure-white.png" alt="Stick figure choosing a supported path toward brain health" width="820" />
+
 For decades, Americans have been told a simple story about addiction: taking drugs damages the brain—and the earlier in life children start using substances, the more likely they are to progress through a “gateway” from milder ones such as marijuana to more dangerous drugs such as opioids. Indeed, those who start using at younger ages are much more likely to become addicted.
 
 But a recent study, part of an ongoing project to scan the brains of 10,000 kids as they move through childhood into adulthood, complicates the picture. It found that the brains of those who started experimenting with cannabis, cigarettes or alcohol before age 15 showed differences from those who did not—before the individuals took their first puff or sip. When paired with an independent trial of a successful prevention program tailored to at-risk kids, the findings suggest better ways to fend off substance use disorders before they start.
