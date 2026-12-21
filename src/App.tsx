@@ -722,6 +722,15 @@ export default function App() {
                   >
                     Course shop
                   </a>
+                   <a
+                    href="/speaking.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1a1a1a] dark:text-[#f5f5f5] transition-colors"
+                    title="Speaking App"
+                  >
+                    Speaking App
+                  </a>
                 </div>
                 </div>
                 <div className="hidden xl:block w-56 shrink-0">
