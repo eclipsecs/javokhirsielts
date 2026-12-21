@@ -1,3 +1,3 @@
 # Abiding by stereotypes?
 
-Write your content here...
+This is where everything gets more interesting
