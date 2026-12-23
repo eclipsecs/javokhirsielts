@@ -36,9 +36,9 @@
 
 .dark {
   color-scheme: dark;
-  --brand: #ffff00;
-  --highlight: #c0c010;
-  --kick: #ff3d8b;
+  --brand: #ffd400;
+  --highlight: #ffd400;
+  --kick: #ffd400;
 
   --body-100: #4c526a;
   --body-200: #3b4055;
@@ -236,13 +236,12 @@
   content: "";
   position: absolute;
   left: 0; right: -2px; bottom: -3px; height: 4px;
-  background: #ffd400;
+  background: var(--highlight);
   clip-path: polygon(0 0, 60% 22%, 100% 60%, 99% 100%, 45% 72%, 0 48%);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.25s;
 }
-.dark .brush::after { background: #ffff00; }
 .group:hover .brush::after,
 .brush:hover::after,
 .brush[aria-current]::after { transform: none; }
@@ -310,7 +309,6 @@
 .wordmark { display: block; line-height: 0; color: var(--ink-800); }
 .wordmark svg { height: 36px; width: 161px; overflow: visible; }
 .wordmark .ld { fill: var(--highlight); }
-.dark .wordmark .ld { fill: #ffff00; }
 @keyframes hop { 0%,100% { transform: none } 35% { transform: translateY(-26px) } 60% { transform: none } 75% { transform: translateY(-8px) } }
 .wordmark.hop .ld { animation: hop 0.9s; }
 
@@ -370,7 +368,7 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 /* Links in running text: black and bold on a yellow underline that fills in on hover */
 .hl {
   font-weight: 700;
-  color: var(--brand);
+  color: var(--ink-800);
   text-decoration: underline;
   text-decoration-color: var(--highlight);
   text-decoration-thickness: 4px;
