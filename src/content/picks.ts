@@ -117,7 +117,6 @@ export const picks: Pick[] = [
     title: 'Has Tom Hardy Been Fired from Mobland?',
     creator: 'The Guardian',
     readTime: '4 min read',
-    cover: 'https://variety.com/wp-content/uploads/2026/05/Mobland-Tom-Hardy.jpg?w=200&h=200&crop=1',
     url: 'https://www.theguardian.com/tv-and-radio/2026/may/29/has-tom-hardy-been-fired-from-mobland-paramount',
   },
   {

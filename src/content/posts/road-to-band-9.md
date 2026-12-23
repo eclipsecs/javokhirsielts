@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="/src/content/images/rtb9-img.png" alt="Road to Band 9" style="height: 100px; width: auto;" />
+<img src="/images/articles/rtb9-img.webp" alt="Road to Band 9" style="height: 100px; width: auto;" />
 
 </div>
 

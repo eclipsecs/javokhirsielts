@@ -2,7 +2,7 @@
 
 Let me start-off by saying <span style="color: #c44569; font-style: italic;">**"Congratulations"**</span> on your milestone for reaching this article, because I reckon you are stuck in a rut, thereby constantly scrolling through social media to escape the reality for a while or maybe permanently. This ignorance slowly turns into a habit which quitely takes control over your life, where you stop shouldering responsibility, and become a <span style="color: #c44569; font-style: italic">**grumbler**</span>. In other words, you distract yourself from stress, emotional exhaustion, or personal struggle or thoughts caused by various events such as, financial worries, or conflict at home, you name it.
 
-![modern I know everything generation](/src/content/images/young-and-dumb.png)
+![modern I know everything generation](/images/articles/young-and-dumb.webp)
 
 Phones — a device with multifunctional features like calling, messaging, chatting, saving pictures, watching videos—and all the other conveniences this device was designed for, essentially <span style="color: #c44569; font-style: italic;">**bridging the gap of distance barriers**</span>. Which means, communication is not a burden anymore with your acquintances; family members, friends, your GF or BF😂. However, dependence emerged, and it began eroding peoples' potential. They kicked-off losing track of time, struggling to stay organized, and fail to prioritize what truly matters. Simple yet meaningful moments-like sitting together for meals, going out for fresh air, or having genuine conversations-are replaced by silent scrolling So, eventaully, distance grows, misunderstandings increase, and relationships become strained, leaving everyone emotionally drained.
 

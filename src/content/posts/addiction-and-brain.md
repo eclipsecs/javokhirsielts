@@ -1,82 +1,53 @@
 # Addiction and the Brain
 
-## Massive Study Flips Our Story of Addiction and the Brain
+Most of us know the feeling. We pick up the phone to check one message, and half an hour later we are still scrolling. We sit down to study, reach for the phone "just for a second", open one app, then another, and before we know it the evening has gone. We promise ourselves that we will cut down tomorrow, but tomorrow the same thing happens again. It is easy to blame ourselves for this and to think we simply have no willpower, but the truth is less personal. Social media apps are designed to keep us coming back. Behind every feed there are teams of people whose job is to make us stay a little longer, and to do that they use the way our brain already works. Once we understand what is going on inside our heads, the habit stops looking like a weakness and starts looking like what it really is: a loop that has been built on purpose, and one that we can learn to break.
 
-*Brain differences in children and teens who experiment with drugs early show up before they take their first puff or sip.*
+<svg class="adg" viewBox="0 0 712 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="adg-t adg-d">
+<title id="adg-t">The social media loop</title>
+<desc id="adg-d">A loop of four steps. A trigger, such as a notification or a bored moment, leads to opening the app and scrolling. That brings an unpredictable reward such as likes, messages or a funny video, which leaves a craving to check again, and the loop starts over. Each round teaches the brain to expect the next reward. To break the loop: turn off notifications, keep the phone out of the bedroom, and set daily app limits.</desc>
+<style>
+.adg{display:block;width:100%;height:auto;margin:2.2em auto;font-family:Inter,system-ui,sans-serif}
+.adg .h{font-size:11.5px;font-weight:700;letter-spacing:.09em;fill:var(--kick)}
+.adg .box{fill:var(--body-800);stroke:var(--body-600);stroke-width:1.2}
+.adg .box.key{fill:var(--body-900);stroke:var(--accent);stroke-width:1.6}
+.adg .n{font-size:11px;font-weight:700;fill:var(--ink-300)}
+.adg .t{font-size:14px;font-weight:600;fill:var(--ink-800)}
+.adg .s{font-size:12px;fill:var(--ink-300)}
+.adg .c{font-size:13px;font-weight:700;letter-spacing:.08em;fill:var(--ink-800)}
+.adg .ar{stroke:var(--accent);stroke-width:1.8;fill:none}
+.adg .hd{fill:var(--accent)}
+.adg .ring{fill:none;stroke:var(--body-600);stroke-width:1;stroke-dasharray:3 5}
+.adg .band{fill:var(--highlight);opacity:.28}
+.adg .chip{fill:var(--body-900);stroke:var(--body-600);stroke-width:1}
+</style>
+<defs><marker id="adg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="h" x="20" y="24">HOW THE SCROLL HOOKS YOU</text>
+<circle class="ring" cx="356" cy="200" r="92"/>
+<text class="c" x="356" y="190" text-anchor="middle">THE LOOP</text>
+<text class="s" x="356" y="210" text-anchor="middle">each round teaches the brain</text>
+<text class="s" x="356" y="226" text-anchor="middle">to expect the next reward</text>
+<rect class="box" x="236" y="40" width="240" height="64" rx="10"/>
+<text class="n" x="254" y="64">1</text><text class="t" x="268" y="64">Trigger</text><text class="s" x="254" y="86">a ping, or a bored moment</text>
+<rect class="box" x="452" y="168" width="240" height="64" rx="10"/>
+<text class="n" x="470" y="192">2</text><text class="t" x="484" y="192">Open the app</text><text class="s" x="470" y="214">and scroll, just for a minute</text>
+<rect class="box key" x="236" y="296" width="240" height="64" rx="10"/>
+<text class="n" x="254" y="320">3</text><text class="t" x="268" y="320">Unpredictable reward</text><text class="s" x="254" y="342">likes, messages, a funny video</text>
+<rect class="box" x="20" y="168" width="240" height="64" rx="10"/>
+<text class="n" x="38" y="192">4</text><text class="t" x="52" y="192">Craving</text><text class="s" x="38" y="214">the urge to check again</text>
+<path class="ar" d="M480 72C560 72 572 110 572 162" marker-end="url(#adg-a)"/>
+<path class="ar" d="M572 234C572 300 560 328 482 328" marker-end="url(#adg-a)"/>
+<path class="ar" d="M230 328C152 328 140 300 140 238" marker-end="url(#adg-a)"/>
+<path class="ar" d="M140 166C140 110 152 72 230 72" marker-end="url(#adg-a)"/>
+<rect class="band" x="20" y="392" width="672" height="96" rx="12"/>
+<text class="t" x="40" y="422">Break the loop</text>
+<text class="s" x="168" y="422">remove the trigger, and the rest of the loop gets weaker</text>
+<rect class="chip" x="40" y="440" width="196" height="32" rx="16"/><text class="s" x="138" y="460" text-anchor="middle">Turn off notifications</text>
+<rect class="chip" x="248" y="440" width="216" height="32" rx="16"/><text class="s" x="356" y="460" text-anchor="middle">Phone out of the bedroom</text>
+<rect class="chip" x="476" y="440" width="196" height="32" rx="16"/><text class="s" x="574" y="460" text-anchor="middle">Set daily app limits</text>
+</svg>
 
-<p align="center">
-  <img
-    src="/images/addiction-and-brain-stick-figure-white.png"
-    alt="Stick figure choosing a supported path toward brain health"
-    width="520"
-    style="border: 2px solid #060b11; border-radius: 2px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);"
-  >
-</p>
-For decades, Americans have been told a simple story about addiction: taking drugs damages the brain—and the earlier in life children start using substances, the more likely they are to progress through a “gateway” from milder ones such as marijuana to more dangerous drugs such as opioids. Indeed, those who start using at younger ages are much more likely to become addicted.
+That loop is built on the brain's reward system. When something good happens, or when we think something good is about to happen, the brain releases a chemical called dopamine. Dopamine does not simply make us feel happy; it makes us want more, and it pushes us to go back and do the same thing again. Social media plugs straight into this system. First comes a trigger: the phone buzzes, we feel bored, or we are waiting for the bus. Then we open the app and start scrolling. Next comes the reward, such as a new like, a message from a friend or a funny video. Finally, the good feeling fades away and leaves a small craving behind, so we want to check again and the loop starts over. The key part is that the reward is unpredictable. Sometimes we open the app and find something exciting, and sometimes we find nothing at all. This uncertainty is exactly what keeps us hooked, because if we knew what was waiting for us, we would soon get bored. Since we never know, we keep checking, just in case.
 
-But a recent study, part of an ongoing project to scan the brains of 10,000 kids as they move through childhood into adulthood, complicates the picture. It found that the brains of those who started experimenting with cannabis, cigarettes or alcohol before age 15 showed differences from those who did not—before the individuals took their first puff or sip. When paired with an independent trial of a successful prevention program tailored to at-risk kids, the findings suggest better ways to fend off substance use disorders before they start.
+Every time we go round the loop, the brain learns a little more and starts to link the phone with reward. After a while, we do not even decide to pick it up; our hand simply reaches for it, in the same way that we reach for a light switch in a dark room. The apps also take away the natural places where we would stop. A newspaper ends on the last page and a TV episode ends with the credits, but a feed never runs out. It keeps loading new posts, and the next video starts playing on its own, so there is no moment that tells us, "That's enough for today." On top of that, many of us are afraid of missing out. If our friends are talking about something, we want to keep up with them, and putting the phone away can feel like falling behind. The cost adds up slowly. We lose focus because our attention keeps jumping from one thing to another, we stay up late and wake up tired, and we often end up comparing our ordinary lives with the best moments of other people's lives, which can bring our mood down.
 
-“This study is extremely helpful because it begins to outline the brain changes that are seen in teenagers who start to use drugs early,” says Ayana Jordan, an associate professor of psychiatry and population health at NYU Grossman School of Medicine, who was not associated with the project. The findings are “actually telling you that there are vulnerability factors and identifying them,” says Nora Volkow, director of the National Institute on Drug Abuse (NIDA), part of the National Institutes of Health, which funded the research.
-
-Published in December 2024 in *JAMA Network Open*, the new work is part of the ongoing NIDA-led Adolescent Brain Cognitive Development initiative, the largest-ever long-term U.S. study of child brain health and growth. In the new study, children aged nine to 11 underwent regular brain scans for three years. In separate interviews, the participants and their parents also provided information on diet and substance use.
-
-Nearly a quarter of the children had used drugs including alcohol, cannabis and nicotine before the study began. Children who started using drugs during the study period had preexisting enlargements in many brain regions and had larger brains overall when the study began than those who did not use drugs, explains lead author Alex Miller, an assistant professor of psychiatry at Indiana University School of Medicine.
-
-These youth had many of the same brain differences as children who had begun drug use before the start of the study. In both groups, the outer portion of the brain, called the cortex, also had a larger surface area on average, with more folds and grooves. Having a bulkier and more heavily creased brain is generally linked to higher intelligence, though these factors are far from the only ones that matter.
-
-Bigger and groovier is not always better: during adolescence, natural processes actually “prune back” some brain areas—so whether size differences are positive depends on the life stage being studied and on the brain regions that should be large at that time.
-
-Other research has associated some of the brain differences found in the study with certain personality traits: curiosity, or interest in exploring the environment, and a penchant for risk-taking. Like having a large brain, curiosity and interest in novelty are associated with intelligence. But when curiosity is coupled with a strong drive to seek intense sensations and a willingness to take risks without considering the consequences, it is also linked to a higher likelihood of trying drugs.
-
-If these early brain differences are not caused by drugs, where do they come from? They could reflect certain genetic variations or childhood exposure to adverse experiences—both of which have previously been associated with addiction risk. While it is still possible that substances could chemically interfere with brain development, contributing to the elevated risk for addiction among those who start drinking or taking other drugs early, the study suggests that there are other, preexisting factors at play.
-
-The brain differences here were only linked to early initiation of drug use—not necessarily to addiction itself. “More data is needed to see if any of these brain changes are related to disease progression, severity of use or how the teens may respond to treatment,” Jordan says.
-
-Research already suggests that early differences can be targeted to improve prevention programs. In fact, a recent trial showed that substance use disorders can be prevented in kids with personality traits that put them at higher risk. Some of the personality traits targeted in this trial have previously been associated with the kinds of brain differences found in the new brain scan study.
-
-In the prevention trial, researchers compared Montreal-area schools in which teens received a personality-based intervention in seventh grade with those that did not. The program began by having kids take a validated personality test. Months later, with no reference to the test, teens who scored highest in the traits of impulsiveness, sensation-seeking, hopelessness or sensitivity to anxiety were invited to participate in two 90-minute workshops.
-
-These workshops taught cognitive skills aimed at maximizing the strengths and minimizing the weaknesses typically associated with their specific most strongly outlying trait. Five years later, students at the schools that did use the program had 87 percent lower odds of developing substance use disorders.
-
-“It’s a 35 percent reduction in the annual growth of substance use disorders across time,” says Patricia Conrod, a professor of psychiatry at the University of Montreal and lead author of the prevention trial. Conrod emphasizes that “risky” traits have pluses as well as minuses. For example, a tendency to seek new experiences can be critical for success in science, medicine and the arts. A willingness to take risks is useful in occupations ranging from firefighting to entrepreneurship.
-
-The trick is to help young people manage such predilections safely. In some children she has worked with, who start drugs as early as age 13, Conrod says that “the drive to self-medicate is so strong; it’s really striking. There really is this discomfort with their inner world.” As a result, providing ways to manage these feelings without misusing drugs—and without pathologizing those with outlying traits—can be a powerful way to support healthy development.
-
-## Vocabulary
-
-- **flips our story** — changes the way we understand or explain a situation
-- **first puff** — the first time someone inhales or smokes a substance, especially a drug
-- **using substances** — taking or consuming a drug or other chemical substance
-- **progress through a gateway** — move through something that acts as a pathway or entry point to a further stage
-- **complicates the picture** — makes a situation more difficult to understand because additional factors need to be considered
-- **paired with** — combined or used together with something else
-- **independent trial** — a separate test or study conducted independently to investigate whether something works
-- **tailored to at-risk kids** — specifically designed or adapted for children who are more likely to experience a particular problem
-- **to outline** — to give the main points
-- **vulnerability factors** — characteristics or circumstances that make someone more likely to experience a problem or harm
-- **threatened by** — put at risk or in danger by something
-- **budget cuts** — reductions in the amount of money
-- **imposed by** — officially forced or introduced by a person, organization, or authority
-- **sustaining it** — continuing to support, maintain, or keep something operating over time
-- **underwent** — experienced something
-- **folds and grooves** — shapes of the brain
-- **bulkier** — larger, heavier, or more solid in shape
-- **prune back** — cut away parts of something, especially a plant
-- **penchant for risk-taking** — a strong natural tendency or liking for taking risks
-- **interest in novelty** — a desire to experience new, unusual, or unfamiliar things
-- **strong drive** — a powerful internal motivation or desire to achieve or do something
-- **intense sensations** — very strong physical or emotional experiences or feelings
-- **genetic variations** — differences in genes among people
-- **childhood exposure** — experiencing or coming into contact with something during childhood
-- **adverse experiences** — difficult, harmful, or negative experiences
-- **chemically interfere** — affect or disrupt a biological or chemical process through chemical action
-- **preexisting factors at play** — factors that already existed before the event and are influencing the outcome
-- **early initiation** — beginning an activity or behaviour at a young age or earlier than usual
-- **disease progression** — how a disease develops or becomes more severe over time
-- **validated personality test** — a test shown through research to measure personality reliably
-- **impulsiveness** — acting suddenly without carefully considering the consequences
-- **aimed at** — intended or designed for a particular purpose
-- **most strongly outlying trait** — the characteristic that differs most noticeably
-- **critical for success** — extremely important or necessary for achieving a successful result
-- **predilections** — strong natural preferences or tendencies toward particular things
-- **pathologizing** — treating a behaviour, characteristic, or normal human experience as if it were a medical disorder or illness
+The good news is that a habit that was learned can also be changed. We do not need to give up social media completely; we only need to make the loop weaker, and the easiest place to start is the trigger, because if the trigger never fires, the rest of the loop never begins. Turning off notifications, except for calls and messages from people we actually know, removes dozens of small invitations to start scrolling every day. Keeping the phone out of the bedroom, charging it in another room and using a cheap alarm clock instead, helps us fall asleep sooner and stops us from reaching for it as soon as we wake up. Setting daily limits for each app brings back the stopping point that the endless feed took away. We can also make the phone a little harder to use by logging out of apps or moving them off the home screen, since even a few extra seconds give the brain a chance to ask, "Do I really want to do this?" None of this will work overnight. For the first few days, the urge to check will probably feel stronger than ever, but that is just the old habit pushing back. If we stick with it, the pull slowly gets weaker, and we find that we have more time, more focus and more energy for the things that really matter to us.

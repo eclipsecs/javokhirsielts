@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -408,20 +407,23 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 /* larger emoji tile for the article header */
 .emoji-tile.emoji-tile-lg { width: 64px; height: 64px; border-radius: 16px; }
 
-/* Back button: a soft pill with the arrow in its own circle */
-.back-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 5px 16px 5px 5px; border-radius: 999px;
-  font-size: 15px; font-weight: 500; color: var(--ink-800);
-  background: var(--body-800); border: 1px solid var(--body-600);
-  transition: border-color .2s, box-shadow .2s, transform .2s;
-}
+/* Back button: the arrow on a tilted key tile (like the emoji tiles), "Back to / Home" beside it, and an esc hint */
+.back-btn { display: inline-flex; align-items: center; gap: 13px; padding: 2px 0; text-align: left; }
 .back-btn-ic {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
-  background: var(--body-900); border: 1px solid var(--body-600); color: var(--ink-800);
-  transition: background .2s, border-color .2s, color .2s, transform .2s;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: var(--ink-800);
+  transform: rotate(-4deg);
+  background: linear-gradient(145deg, var(--tile-a), var(--tile-b));
+  box-shadow: inset 0 0 0 1px var(--tile-ring), 0 3px 0 var(--tile-drop), 0 5px 8px color-mix(in srgb, #000 8%, transparent);
+  transition: transform 0.2s, box-shadow 0.15s;
 }
-.back-btn:hover { border-color: var(--ink-400); box-shadow: 0 2px 0 var(--body-600); transform: translateY(-1px); }
-.back-btn:hover .back-btn-ic { background: var(--accent); border-color: var(--accent); color: #16181d; transform: translateX(-2px); }
-.back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.back-btn:active { transform: translateY(0); box-shadow: none; }
+.back-btn-ic svg { transition: transform 0.2s; }
+.back-btn:hover .back-btn-ic { transform: rotate(0deg) scale(1.04); }
+.back-btn:hover .back-btn-ic svg { transform: translateX(-2px); }
+.back-btn:active .back-btn-ic { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--tile-ring), 0 1px 0 var(--tile-drop); }
+.back-btn-key {
+  margin-left: 6px; padding: 2px 6px 3px; border-radius: 5px; font: 500 11px/1 var(--font-mono); color: var(--ink-300);
+  box-shadow: inset 0 0 0 1px var(--body-600), 0 1px 0 var(--body-600); opacity: 0; transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.back-btn:hover .back-btn-key, .back-btn:focus-visible .back-btn-key { opacity: 1; transform: none; }
+.back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }

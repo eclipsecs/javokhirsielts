@@ -4,9 +4,6 @@
  */
 
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight, ArrowLeft, Moon, Sun, FileText, Download, ChevronDown, Check, Send, Youtube,
@@ -14,12 +11,24 @@ import {
   PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss, Layers, ArrowRight,
 } from 'lucide-react';
 import { articles } from './content/articles';
-const SpeakingPage = lazy(() => import('./speaking/SpeakingPage'));
+const loadSpeaking = () => import('./speaking/SpeakingPage');
+const SpeakingPage = lazy(loadSpeaking);
+const loadMarkdown = () => import('./Markdown');
+const Markdown = lazy(loadMarkdown);
+/** Start fetching the Speaking Platform as soon as someone points at a link to it, so it opens instantly. */
+const preloadSpeaking = () => { void loadSpeaking(); };
+/** Props for an in-site link: a plain click stays in the app; cmd/ctrl/shift/middle click opens a new tab as usual. */
+const inApp = (href: string, go: () => void) => ({
+  href,
+  onClick: (e: React.MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    go();
+  },
+});
 import { picks, categoryLabel, PickCategory } from './content/picks';
 import { activityData } from './content/activity';
 import type { ActivityEntry } from './content/activity';
-import sentenceMiningImage from './content/images/sentence-mining.png';
-import rtb9Image from './content/images/rtb9-img.png';
 import { Wordmark, SunIcon, Note, LogoMark, posterSvg, posterHue, coverStyle } from './brand';
 
 export interface Resource {
@@ -144,10 +153,24 @@ function Divider({ children }: { children: React.ReactNode }) {
 }
 
 function BackButton({ onClick, label = 'Home' }: { onClick: () => void; label?: string }) {
+  // Escape goes back too, unless someone is typing in a field
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== 'Escape' || e.defaultPrevented || t.closest('input, textarea, select, [contenteditable="true"]')) return;
+      onClick();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClick]);
   return (
-    <button onClick={onClick} className="back-btn mb-10 cursor-pointer" aria-label={`Back to ${label.toLowerCase()}`}>
-      <span className="back-btn-ic" aria-hidden="true"><ArrowLeft className="w-[15px] h-[15px]" strokeWidth={2.4} /></span>
-      {label}
+    <button onClick={onClick} className="back-btn group mb-10 cursor-pointer" aria-label={`Back to ${label.toLowerCase()}`} aria-keyshortcuts="Escape">
+      <span className="back-btn-ic" aria-hidden="true"><ArrowLeft className="w-[18px] h-[18px]" strokeWidth={2.5} /></span>
+      <span className="flex flex-col items-start leading-none">
+        <small className="text-[12.5px] text-ink-300 mb-[5px]">Back to</small>
+        <span className="brush text-[16px] font-semibold text-ink-800">{label}</span>
+      </span>
+      <kbd className="back-btn-key max-md:hidden" aria-hidden="true">esc</kbd>
     </button>
   );
 }
@@ -331,6 +354,11 @@ export default function App() {
     window.history.pushState({}, '', path);
     window.scrollTo(0, 0);
   };
+  useEffect(() => {
+    const idle = (window as any).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
+    idle(() => { void loadMarkdown(); });
+  }, []);
+
   const navigateToSpeaking = () => {
     setCurrentSlug(null);
     setShowResources(false);
@@ -513,6 +541,8 @@ export default function App() {
                           src={pick.cover}
                           alt={`Cover for ${pick.title}`}
                           loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
                           onError={() => setBadCovers(prev => new Set(prev).add(pick.cover!))}
                           className="rounded-lg shadow-[0_0_0_1px_var(--body-600)] object-cover h-16 w-16 shrink-0"
                         />
@@ -557,8 +587,8 @@ export default function App() {
               !showResources && !showActivities && !showSpeaking && !currentSlug ? 'invisible max-md:hidden' : ''
             }`}
           >
-            <button onClick={() => navigate(null)} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</button>
-            <a href="/speaking" onClick={e => { e.preventDefault(); navigateToSpeaking(); }} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
+            <a {...inApp('/', () => navigate(null))} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</a>
+            <a {...inApp('/speaking', navigateToSpeaking)} onPointerEnter={preloadSpeaking} onFocus={preloadSpeaking} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -722,9 +752,9 @@ export default function App() {
                         {new Date(selectedActivityDate + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
                       </Divider>
                       <div className="markdown-content mt-6">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
-                          {(activityData[selectedActivityDate] as ActivityEntry).content}
-                        </ReactMarkdown>
+                        <Suspense fallback={null}>
+                          <Markdown>{(activityData[selectedActivityDate] as ActivityEntry).content}</Markdown>
+                        </Suspense>
                       </div>
                     </section>
                   )}
@@ -794,7 +824,7 @@ export default function App() {
                             </>
                           );
                           return 'on' in x && x.on ? (
-                            <a key={x.t} href={x.href} onClick={e => { e.preventDefault(); x.on!(); }} className="group flex items-center gap-[15px] min-h-16">{inner}</a>
+                            <a key={x.t} href={x.href} onPointerEnter={x.href === '/speaking' ? preloadSpeaking : undefined} onFocus={x.href === '/speaking' ? preloadSpeaking : undefined} {...inApp(x.href, x.on!)} className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           ) : (
                             <a key={x.t} href={x.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           );
@@ -806,14 +836,14 @@ export default function App() {
                       </div>
                       <div className="posters">
                         {articles.map((article, i) => (
-                          <button key={article.slug} onClick={() => navigate(article.slug)} className="post cursor-pointer">
+                          <a key={article.slug} {...inApp(`/${article.slug}`, () => navigate(article.slug))} className="post cursor-pointer">
                             <span
                               className="pv"
                               dangerouslySetInnerHTML={{ __html: posterSvg(i, article.title, posterHue(i), article.slug) }}
                             />
                             <b>{article.title}{article.isNew && <span className="ml-1.5 px-1.5 py-px rounded bg-highlight text-[11px] font-bold uppercase tracking-wider text-[#16181d] align-[1px]">new</span>}</b>
                             <small>{timeAgo(article.date)}</small>
-                          </button>
+                          </a>
                         ))}
                       </div>
                     </section>
@@ -858,35 +888,29 @@ export default function App() {
                         <div className="h-px bg-body-600 mb-10" />
 
                         <div className="markdown-content">
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                            rehypePlugins={[rehypeRaw]}
+                          <Suspense fallback={<div className="min-h-[60vh]" />}>
+                          <Markdown
                             components={{
                               span: ({ node, style, ...props }) => <span style={style} {...props} />,
                               h1: ({ node, children, ...props }) =>
                                 textOf(children).trim().toLowerCase() === (currentArticle?.title || '').trim().toLowerCase() ? null : <h2 id={slugify(textOf(children))} {...props}>{children}</h2>,
                               h2: ({ node, children, ...props }) => <h2 id={slugify(textOf(children))} {...props}>{children}</h2>,
                               h3: ({ node, children, ...props }) => <h3 id={slugify(textOf(children))} {...props}>{children}</h3>,
-                              img: ({ node, ...props }) => {
-                                const src = String(props.src || '');
-                                let imageSrc = src;
-                                if (src.includes('sentence-mining.png')) imageSrc = sentenceMiningImage;
-                                else if (src.includes('rtb9-img.png')) imageSrc = rtb9Image;
-                                return <img {...props} src={imageSrc} loading="lazy" />;
-                              },
+                              img: ({ node, ...props }) => <img {...props} loading="lazy" decoding="async" />,
                             }}
                           >
                             {articleBody || 'Content coming soon...'}
-                          </ReactMarkdown>
+                          </Markdown>
+                          </Suspense>
                         </div>
                       </article>
 
                       {(prevArticle || nextArticle) && (
                         <nav aria-label="More articles" className="mt-16 pt-10 border-t border-body-600 grid sm:grid-cols-2 gap-4">
                           {[{ a: prevArticle, label: 'Previous article', back: true }, { a: nextArticle, label: 'Next article', back: false }].map(({ a, label, back }) => a ? (
-                            <button
+                            <a
                               key={label}
-                              onClick={() => navigate(a.slug)}
+                              {...inApp(`/${a.slug}`, () => navigate(a.slug))}
                               className={`group flex items-center gap-4 p-4 rounded-xl text-left outline outline-1 outline-body-600 hover:outline-body-400 hover:bg-body-800 transition-colors cursor-pointer ${back ? '' : 'sm:col-start-2'}`}
                             >
                               <span className="emoji-tile" aria-hidden="true"><Emoji code={emojiFor(a.slug)} className="w-[27px] h-[27px]" /></span>
@@ -897,7 +921,7 @@ export default function App() {
                               {back
                                 ? <ArrowLeft className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:-translate-x-1" />
                                 : <ArrowRight className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:translate-x-1" />}
-                            </button>
+                            </a>
                           ) : null)}
                         </nav>
                       )}

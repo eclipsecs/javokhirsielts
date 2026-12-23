@@ -25,7 +25,6 @@ import thoughtsOnDuolingoContent from './posts/thoughts-on-duolingo.md?raw';
 import universityScamContent from './posts/university-scam.md?raw';
 import uzbekCultureContent from './posts/uzbek-culture.md?raw';
 import wtfIsIeltsContent from './posts/wtf-is-ielts.md?raw';
-import sentenceMiningImage from './images/sentence-mining.png?url';
 import modernIKnowEverythingGenerationContent from './posts/modern-i-know-everything-generation.md?raw';
 import roadToBand9Content from './posts/road-to-band-9.md?raw';
 import sinFreeLifeContent from './posts/sin-free-life.md?raw';
@@ -862,7 +861,7 @@ const rawArticles: Omit<Article, 'isNew'>[] = [
     date: "Mar 19, 2026", 
     slug: "improving-vocabulary",
     content: improvingVocabularyContent,
-    image: sentenceMiningImage
+    image: '/images/articles/sentence-mining.webp'
   },
   { 
     title: "Daily journaling for self-reflection", 
