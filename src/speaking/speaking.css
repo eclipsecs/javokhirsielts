@@ -359,3 +359,47 @@
 .sp #sbk:not([hidden]) ~ .pg{padding-top:36px}
 @media (max-width:767px){.sp #sbk{padding-top:16px}.sp #sbk .back-btn-key{display:none}.sp #sbk:not([hidden]) ~ .pg{padding-top:20px}}
 .sp #sbk.nar{max-width:848px}
+/* the four section icons on the platform's home: one colour family each, and a larger tile */
+.sp{--top1:light-dark(#2f7de1,#5cc8ff);--top4:light-dark(#93c2f6,#2d6fb5);
+--ans1:light-dark(#17a05d,#3ddc97);
+--voc1:light-dark(#8b5cf6,#c4b5fd);--voc2:light-dark(#5b2fc9,#a78bfa);--voc3:light-dark(#ebe3ff,#3a2c6e);
+--chk1:light-dark(#f97316,#fb923c);--chk2:light-dark(#c2410c,#f2611d)}
+.sp .ti.ti-lg{width:58px;height:58px;border-radius:14px}
+.sp .ti.ti-lg .em{width:36px;height:36px}
+.sp .tc:has(.ti-lg){padding-block:5px}
+/* topic count: on the right of "The road to exam day", above the last poster of the first row */
+.sp .sh .sh-r{margin-left:auto}
+.sp .road .sh .cnt{font-size:16px;font-weight:700;color:var(--acc);white-space:nowrap}
+.sp .road .sh h2{font-weight:700;color:var(--acc)}
+/* ---- topic page: step tabs as key tiles (like the site's emoji tiles and back button) ---- */
+.sp{--tile-a:light-dark(#f7f8fb,#1c1f2b);--tile-b:light-dark(#eceef5,#14161f);--tile-ring:light-dark(#dfe2ec,#272b3a);--tile-drop:light-dark(#d5d9e6,#0b0c12);--blue:light-dark(#2f7de1,#5cc8ff);--blue-dk:light-dark(#1a5bb0,#2f8fd0);--on-blue:light-dark(#fff,#06121f)}
+.sp #steps{gap:12px;margin-block:14px 18px}
+.sp #steps button{min-height:48px;border-radius:12px;font-size:15px;font-weight:600;color:var(--ink);
+  background:linear-gradient(145deg,var(--tile-a),var(--tile-b));
+  box-shadow:inset 0 0 0 1px var(--tile-ring),0 3px 0 var(--tile-drop),0 5px 8px light-dark(#0000000d,#0005);
+  transition:transform .15s,box-shadow .15s,background .15s}
+.sp #steps button:hover:not([aria-current]){transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--blue),0 4px 0 var(--tile-drop),0 6px 10px light-dark(#00000012,#0006)}
+.sp #steps button:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--tile-ring),0 1px 0 var(--tile-drop)}
+.sp #steps [aria-current]{background:var(--blue);color:var(--on-blue);box-shadow:0 3px 0 var(--blue-dk),0 6px 14px color-mix(in srgb,var(--blue) 30%,transparent)}
+.sp #steps .ok:not([aria-current])::after{color:var(--blue)}
+
+/* ---- topic page: word list as one rounded card, numbered rows, the word highlighted with the site marker ---- */
+.sp #card > div:has(> .ph){counter-reset:w;border-radius:16px;overflow:hidden;background:light-dark(#fff,#13151d);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px light-dark(#0000000a,#0004)}
+.sp #card .ph{counter-increment:w;position:relative;padding:18px 24px 18px 64px;border-top:1px solid var(--line);align-items:baseline;transition:background .15s}
+.sp #card > div > .ph:first-child{border-top:0}
+.sp #card .ph:hover{background:light-dark(#f5f9ff,#171b27)}
+.sp #card .ph::before{content:counter(w,decimal-leading-zero);position:absolute;left:24px;top:21px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);letter-spacing:.02em}
+.sp #card .ph b{font-size:17px;font-weight:700;color:var(--ink)}
+.sp #card .ph > .mut{color:var(--mut);font-size:15.5px}
+.sp #card .ph .ex{font-style:normal;color:var(--mut);font-size:15.5px;padding-left:16px;border-left:3px solid light-dark(#c7e3ff,#24507f)}
+.sp #card .ph .ch{font-weight:600;color:var(--ink);background:linear-gradient(transparent 55%,light-dark(#c7e3ff,#1f4f80) 55%);padding:0 2px;border-radius:2px}
+@media(max-width:700px){.sp #card .ph{padding:16px 16px 16px 50px;gap:6px}.sp #card .ph::before{left:16px;top:19px}.sp #card .ph .ex{margin-top:4px}.sp #steps{gap:8px}}
+/* ---- topic page: question numbers (1–6, 1–4) as small key tiles, same style as the step tabs ---- */
+.sp #card .tabs{gap:10px}
+.sp #card .tabs button{min-width:46px;min-height:46px;padding:0 12px;border-radius:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);
+  background:linear-gradient(145deg,var(--tile-a),var(--tile-b));
+  box-shadow:inset 0 0 0 1px var(--tile-ring),0 3px 0 var(--tile-drop),0 5px 8px light-dark(#0000000d,#0005);
+  transition:transform .15s,box-shadow .15s,background .15s}
+.sp #card .tabs button:hover:not([aria-pressed=true]){transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--blue),0 4px 0 var(--tile-drop),0 6px 10px light-dark(#00000012,#0006)}
+.sp #card .tabs button:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--tile-ring),0 1px 0 var(--tile-drop)}
+.sp #card .tabs button[aria-pressed=true]{background:var(--blue);color:var(--on-blue);box-shadow:0 3px 0 var(--blue-dk),0 6px 14px color-mix(in srgb,var(--blue) 30%,transparent)}
