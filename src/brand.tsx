@@ -81,7 +81,17 @@ const SCENES = [
  * A mountain-landscape poster: one of five scenes (mirrored every other round),
  * recoloured to `hue`, with the moon kept in its own colour and the title on top.
  */
-export function posterSvg(k: number, name: string, hue: number): string {
+/** Articles with their own illustrated poster instead of the mountain scene. */
+/** Finished poster images that already carry their own title. */
+const POSTER_IMAGE: Record<string, string> = {
+  'band-9-street': '/img/posters/band9.jpg',
+};
+
+const POSTER_ART: Record<string, string> = {
+  'addiction-and-brain': '/img/posters/addiction.svg',
+};
+
+export function posterSvg(k: number, name: string, hue: number, slug?: string): string {
   const id = 'pg' + pid++, s = SCENES[k % 5], flip = Math.floor(k / 5) % 2 === 1;
   const n = (v: number) => v.toFixed(1);
   const turn = ((hue - s.hue) % 360 + 360) % 360;
@@ -98,6 +108,10 @@ export function posterSvg(k: number, name: string, hue: number): string {
   const title = L.map((l, j) => `<text x="75" y="${n(34 + j * f * 1.08)}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="${n(f)}" fill="#fff" letter-spacing="-.4">${esc(l)}</text>`).join('');
 
   const mx = flip ? 150 - s.mx : s.mx;
+  const img = slug && POSTER_IMAGE[slug];
+  if (img) return `<svg viewBox="0 0 150 206" aria-hidden="true"><image href="${img}" width="150" height="206" preserveAspectRatio="xMidYMid slice"/></svg>`;
+  const art = slug && POSTER_ART[slug];
+  if (art) return `<svg viewBox="0 0 150 206" aria-hidden="true"><image href="${art}" width="150" height="206"/>` + title + `</svg>`;
   return `<svg viewBox="0 0 150 206" aria-hidden="true"><defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${turn.toFixed(0)}"/></filter></defs>`
     + `<image href="/img/posters/m${(k % 5) + 1}.jpg" width="150" height="206" preserveAspectRatio="xMidYMid slice" filter="url(#${id})"${flip ? ' transform="matrix(-1 0 0 1 150 0)"' : ''}/>`
     + `<circle cx="${n(mx)}" cy="${n(s.my)}" r="${n(s.mr + .8)}" fill="${s.moon}"/>`

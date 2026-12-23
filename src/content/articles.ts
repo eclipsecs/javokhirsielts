@@ -186,9 +186,9 @@ const rawArticles: Omit<Article, 'isNew'>[] = [
     content: addictionAndBrainContent
   },
   {
-  title: "Article 1",
+    title: "Band 9 street",
     date: "Aug 20, 2026",
-    slug: "article-1",
+    slug: "band-9-street",
     content: article1Content
   },
   {
