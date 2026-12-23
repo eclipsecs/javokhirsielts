@@ -191,9 +191,9 @@ const rawArticles: Omit<Article, 'isNew'>[] = [
     content: article1Content
   },
   {
-    title: "Article 2",
+    title: "Coherent paragraph",
     date: "Aug 20, 2026",
-    slug: "article-2",
+    slug: "coherent-paragraph",
     content: article2Content
   },
   {

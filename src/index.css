@@ -6,9 +6,9 @@
 :root {
   color-scheme: light;
   --brand: #16181d;      /* accent: black text and links */
-  --highlight: #ffc890;  /* marker: light-orange fill behind black text */
-  --accent: #ff8a3d;     /* lines, dots and bars: a stronger orange so thin marks stay visible */
-  --kick: #c2470e;       /* small labels: deep orange, readable on white */
+  --highlight: #c7e3ff;  /* marker: light-blue fill behind black text */
+  --accent: #2f7de1;     /* lines, dots and bars: ocean blue, strong enough for thin marks */
+  --kick: #1a5bb0;       /* small labels: deep blue, readable on white */
 
   --body-100: #8e93a6;
   --body-200: #a3a8b8;
@@ -36,10 +36,10 @@
 
 .dark {
   color-scheme: dark;
-  --brand: #ffd400;
-  --highlight: #ffd400;
-  --accent: #ffd400;
-  --kick: #ffd400;
+  --brand: #5cc8ff;
+  --highlight: #5cc8ff;
+  --accent: #5cc8ff;
+  --kick: #7fd3ff;
 
   --body-100: #4c526a;
   --body-200: #3b4055;

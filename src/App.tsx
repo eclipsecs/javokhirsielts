@@ -84,6 +84,7 @@ export const resources: Resource[] = [
 const ARTICLE_EMOJI: Record<string, string> = {
   'addiction-and-brain': '1f9e0', 'sin-free-life': '1f64f', 'road-to-band-9': '1f3c6',
   'band-9-street': '1f6e3',
+  'coherent-paragraph': '1f9e9',
   'modern-i-know-everything-generation': '1f92f', 'abiding-by-stereotypes': '1f465', 'ai-and-feedback': '1f3af',
   'annual-review-2026': '1f4c5', 'being-pious': '1f319', 'courses-vs-selfstudy': '2696', 'days-of-japan': '2708',
   'education-pathto-humanity': '1f393', 'how-to-write-an-essay': '270d', 'human-confrontation': '1f4c8',

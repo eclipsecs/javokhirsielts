@@ -89,6 +89,7 @@ const POSTER_IMAGE: Record<string, string> = {
 
 const POSTER_ART: Record<string, string> = {
   'addiction-and-brain': '/img/posters/addiction.svg',
+  'coherent-paragraph': '/img/posters/coherent.svg',
 };
 
 export function posterSvg(k: number, name: string, hue: number, slug?: string): string {
@@ -122,6 +123,6 @@ export function posterSvg(k: number, name: string, hue: number, slug?: string): 
 export function coverStyle(i: number) {
   const h = POSTER_HUES[(i * 3) % 8], night = i % 2 === 1;
   return {
-    background: `radial-gradient(circle at 50% 50%, ${night ? '#ffffff24' : '#ffffff60'} 0 34%, transparent 35%), linear-gradient(160deg, ${h}, ${night ? '#1a1b2b' : '#ffe9da'})`,
+    background: `radial-gradient(circle at 50% 50%, ${night ? '#ffffff24' : '#ffffff60'} 0 34%, transparent 35%), linear-gradient(160deg, ${h}, ${night ? '#1a1b2b' : '#dcebff'})`,
   };
 }
