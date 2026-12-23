@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -11,15 +11,16 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight, ArrowLeft, Moon, Sun, FileText, Download, ChevronDown, Check, Send, Youtube,
   Search, FileType, Sparkles, X, Headphones, BookMarked, NotebookPen, ShoppingBag, Mic,
-  PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss, Layers,
+  PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss, Layers, ArrowRight,
 } from 'lucide-react';
 import { articles } from './content/articles';
+const SpeakingPage = lazy(() => import('./speaking/SpeakingPage'));
 import { picks, categoryLabel, PickCategory } from './content/picks';
 import { activityData } from './content/activity';
 import type { ActivityEntry } from './content/activity';
 import sentenceMiningImage from './content/images/sentence-mining.png';
 import rtb9Image from './content/images/rtb9-img.png';
-import { Wordmark, SunIcon, Note, posterSvg, posterHue, coverStyle } from './brand';
+import { Wordmark, SunIcon, Note, LogoMark, posterSvg, posterHue, coverStyle } from './brand';
 
 export interface Resource {
   id: string;
@@ -70,12 +71,43 @@ export const resources: Resource[] = [
 
 /* ---------------------------------------------------------------- helpers */
 
-const ARTICLE_ICONS = [PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2];
-const iconFor = (slug: string) => {
+/** A Twemoji (same set as the home page) that matches each article's topic. */
+const ARTICLE_EMOJI: Record<string, string> = {
+  'addiction-and-brain': '1f9e0', 'sin-free-life': '1f64f', 'road-to-band-9': '1f3c6',
+  'modern-i-know-everything-generation': '1f92f', 'abiding-by-stereotypes': '1f465', 'ai-and-feedback': '1f3af',
+  'annual-review-2026': '1f4c5', 'being-pious': '1f319', 'courses-vs-selfstudy': '2696', 'days-of-japan': '2708',
+  'education-pathto-humanity': '1f393', 'how-to-write-an-essay': '270d', 'human-confrontation': '1f4c8',
+  'improving-vocabulary': '1f48e', 'journaling-daily': '1f5d2', 'learning-english-neverstops': '1f501',
+  'learning-from-internet': '1f4bb', 'founding-javokhirsielts': '1f680', 'profession-as-teacher': '1f3eb',
+  'religious-obligations': '1f54a', 'silence-during-progress': '1f92b', 'skills-not-degrees': '1f9f0',
+  'the-exodus-of-nation': '1f6ec', 'the-fidelity-trap': '1f494', 'thoughts-on-duolingo': '1f989',
+  'university-scam': '1f3db', 'uzbek-culture': '1f3fa', 'wtf-is-ielts': '2753', 'annual-review-2025': '23f3',
+};
+const EMOJI_FALLBACK = ['1f4dd', '1f4a1', '1f4d6', '1f9e9', '1f331', '1f31f', '2728', '1f3a8', '1f52d', '1f4da', '1f9ed', '1f4ad'];
+const emojiFor = (slug: string) => {
+  if (ARTICLE_EMOJI[slug]) return ARTICLE_EMOJI[slug];
   let h = 0;
   for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
-  return ARTICLE_ICONS[h % ARTICLE_ICONS.length];
+  return EMOJI_FALLBACK[h % EMOJI_FALLBACK.length];
 };
+
+/* Article page helpers: heading ids, the table of contents and reading time */
+const slugify = (t: string) => t.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
+const textOf = (n: React.ReactNode): string =>
+  typeof n === 'string' || typeof n === 'number' ? String(n)
+    : Array.isArray(n) ? n.map(textOf).join('')
+    : n && typeof n === 'object' && 'props' in n ? textOf((n as React.ReactElement<{ children?: React.ReactNode }>).props.children) : '';
+const headingsOf = (md: string) => {
+  const out: { level: number; text: string; id: string }[] = [];
+  let fence = false;
+  for (const line of md.split('\n')) {
+    if (line.trim().startsWith('```')) fence = !fence;
+    const m = !fence && line.match(/^(#{2,3})\s+(.+?)\s*#*$/);
+    if (m) { const text = m[2].replace(/[*_`]/g, ''); out.push({ level: m[1].length, text, id: slugify(text) }); }
+  }
+  return out;
+};
+const readMinutes = (md: string) => Math.max(1, Math.round(md.split(/\s+/).filter(Boolean).length / 220));
 
 function timeAgo(dateStr: string) {
   const d = new Date(dateStr);
@@ -263,6 +295,7 @@ export default function App() {
   const [currentSlug, setCurrentSlug] = useState<string | null>(null);
   const [showResources, setShowResources] = useState<boolean>(false);
   const [showActivities, setShowActivities] = useState<boolean>(false);
+  const [showSpeaking, setShowSpeaking] = useState<boolean>(false);
   const [selectedActivityDate, setSelectedActivityDate] = useState<string | undefined>(
     () => Object.keys(activityData).sort().reverse()[0]
   );
@@ -286,6 +319,7 @@ export default function App() {
       const path = window.location.pathname.replace('/', '');
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
+      setShowSpeaking(path === 'speaking');
       setCurrentSlug(path && articles.find(a => a.slug === path) ? path : null);
     };
     window.addEventListener('popstate', applyPath);
@@ -294,8 +328,17 @@ export default function App() {
   }, []);
 
   const go = (path: string) => {
+    // The speaking app keeps its own listeners, so leaving it loads the next page afresh
+    if (window.location.pathname === '/speaking' && path !== '/speaking') { window.location.assign(path); return; }
     window.history.pushState({}, '', path);
     window.scrollTo(0, 0);
+  };
+  const navigateToSpeaking = () => {
+    setCurrentSlug(null);
+    setShowResources(false);
+    setShowActivities(false);
+    setShowSpeaking(true);
+    go('/speaking');
   };
   const navigate = (slug: string | null) => {
     setShowResources(false);
@@ -319,7 +362,38 @@ export default function App() {
   const currentArticle = articles.find(a => a.slug === currentSlug);
   const currentIndex = articles.findIndex(a => a.slug === currentSlug);
   const nextArticle = currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
-  const latestArticle = articles[0];
+  const prevArticle = currentIndex > 0 ? articles[currentIndex - 1] : null;
+  const articleBody = currentArticle?.content || '';
+  const articleHeadings = useMemo(() => headingsOf(articleBody), [articleBody]);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const [activeHeading, setActiveHeading] = useState<string | null>(null);
+
+  // Reading progress bar and the "On this page" highlight
+  useEffect(() => {
+    if (!currentSlug) return;
+    setActiveHeading(null);
+    const onScroll = () => {
+      const el = articleRef.current, bar = progressRef.current;
+      if (!el || !bar) return;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      bar.style.transform = `scaleX(${p})`;
+    };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    let io: IntersectionObserver | undefined;
+    const t = setTimeout(() => {
+      const hs = articleRef.current?.querySelectorAll('h2[id], h3[id]');
+      if (!hs?.length) return;
+      io = new IntersectionObserver(es => {
+        const vis = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis[0]) setActiveHeading(vis[0].target.id);
+      }, { rootMargin: '-80px 0px -65% 0px' });
+      hs.forEach(h => io!.observe(h));
+    }, 400);
+    return () => { removeEventListener('scroll', onScroll); clearTimeout(t); io?.disconnect(); };
+  }, [currentSlug]);
 
   const [articleFilter, setArticleFilter] = useState<string>('all');
   const [articleDropdownOpen, setArticleDropdownOpen] = useState(false);
@@ -472,7 +546,7 @@ export default function App() {
 
   /* ----------------------------------------------------------- render */
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-body-900 text-ink-800 transition-colors">
+    <div className="relative min-h-screen overflow-x-clip bg-body-900 text-ink-800 transition-colors">
       <div className="grid-overlay" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-col items-center w-full">
@@ -482,10 +556,11 @@ export default function App() {
           <nav
             aria-label="Main"
             className={`topnav flex gap-1 md:ml-auto order-3 md:order-none w-full md:w-auto justify-between md:justify-end ${
-              !showResources && !showActivities && !currentSlug ? 'invisible max-md:hidden' : ''
+              !showResources && !showActivities && !showSpeaking && !currentSlug ? 'invisible max-md:hidden' : ''
             }`}
           >
             <button onClick={() => navigate(null)} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</button>
+            <a href="/speaking" onClick={e => { e.preventDefault(); navigateToSpeaking(); }} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -499,7 +574,13 @@ export default function App() {
         <main className="w-full flex justify-center pt-12 md:pt-16 pb-24">
           <div className="mx-auto max-w-[1280px] w-full px-4 md:px-6">
             <AnimatePresence mode="wait">
-              {showResources ? (
+              {showSpeaking ? (
+                <motion.div key="speaking" {...pageMotion}>
+                  <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the speaking practice…</p>}>
+                    <SpeakingPage />
+                  </Suspense>
+                </motion.div>
+              ) : showResources ? (
                 /* ======================================== FILES */
                 <motion.div key="resources" {...pageMotion} className="max-w-4xl">
                   <BackButton onClick={() => navigate(null)} />
@@ -661,43 +742,22 @@ export default function App() {
                       </h1>
                       <div className="text-ink-400 flex flex-col gap-4">
                         <p>
-                          I teach IELTS and I lift. I've spent years figuring out how people actually get better at
-                          English, and I write about it here — along with whatever else is on my mind.
-                        </p>
-                        <p>
                           I'm currently teaching at{' '}
                           <a
                             href="https://cambridgeonline.uz/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="hl"
+                            className="hl brush"
                           >
                             cambridgeonline.uz
                           </a>{' '}
-                          and running <a href="https://t.me/javokhirsielts" target="_blank" rel="noopener noreferrer" className="hl">@javokhirsielts</a>, where I share{' '}
+                          and running <a href="https://t.me/javokhirsielts" target="_blank" rel="noopener noreferrer" className="hl brush">@javokhirsielts</a>, where I share{' '}
                           <span className="marker">everything I know for free.</span>
                         </p>
                         <p>I'm based in <del className="scratch">Samarkand</del> Samarqand, Uzbekistan.</p>
                       </div>
 
 
-                      {latestArticle && (
-                        <div className="flex flex-col gap-2 mt-6 group self-start max-md:w-full">
-                          <div className="md:hidden flex justify-between w-full text-base">
-                            <span className="text-ink-500">Latest article</span>
-                            <time>{longDate(latestArticle.date)}</time>
-                          </div>
-                          <button
-                            onClick={() => navigate(latestArticle.slug)}
-                            className="inline-flex flex-col md:flex-row gap-3 md:items-center text-left text-ink-800 border border-body-500 hover:border-brand rounded-lg md:rounded-full ps-[10px] pe-[20px] md:h-[34px] py-1 md:py-0 text-base transition-colors cursor-pointer max-w-full"
-                          >
-                            <span className="text-sm leading-5 bg-body-600 rounded-full px-3 whitespace-nowrap max-md:hidden">
-                              Latest
-                            </span>
-                            {latestArticle.title}
-                          </button>
-                        </div>
-                      )}
                     </div>
 
                     {/* Portrait with the hand-written note */}
@@ -721,20 +781,23 @@ export default function App() {
                       </div>
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
-                          { e: '1f4ac', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
-                          { e: '1f4fa', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
-                          { e: '1f6cd', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
+                          { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
+                          { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
+                          { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
+                          { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
                         ].map(x => {
                           const inner = (
                             <>
-                              <span className="emoji-tile" aria-hidden="true"><Emoji code={x.e} className="w-[27px] h-[27px]" /></span>
+                              <span className="emoji-tile" aria-hidden="true">{x.e === 'logo' ? <LogoMark className="w-[28px] h-[28px] text-ink-800" /> : <Emoji code={x.e} className="w-[27px] h-[27px]" />}</span>
                               <span className="flex flex-col items-start gap-0.5">
                                 <span className="brush text-lg font-medium leading-snug text-ink-800">{x.t}</span>
                                 <small className="text-[14.5px] leading-snug text-ink-300">{x.d}</small>
                               </span>
                             </>
                           );
-                          return (
+                          return 'on' in x && x.on ? (
+                            <a key={x.t} href={x.href} onClick={e => { e.preventDefault(); x.on!(); }} className="group flex items-center gap-[15px] min-h-16">{inner}</a>
+                          ) : (
                             <a key={x.t} href={x.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           );
                         })}
@@ -764,54 +827,118 @@ export default function App() {
                 </motion.div>
               ) : (
                 /* ====================================== ARTICLE */
-                <motion.div key="article" {...pageMotion} className="max-w-[848px]">
-                  <BackButton onClick={() => navigate(null)} />
+                <motion.div key="article" {...pageMotion}>
+                  <div ref={progressRef} className="read-progress" aria-hidden="true" />
+                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_240px] gap-12 xl:gap-24">
+                    <div className="min-w-0 max-w-[720px]">
+                      <BackButton onClick={() => navigate(null)} />
 
-                  <article>
-                    <header className="mb-12">
-                      <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold tracking-[-0.01em] leading-[1.12] mb-4 text-ink-800">
-                        {currentArticle?.title}
-                      </h1>
-                      <time className="text-ink-300">
-                        {currentArticle && `${longDate(currentArticle.date)} · ${timeAgo(currentArticle.date)}`}
-                      </time>
-                    </header>
+                      <article ref={articleRef}>
+                        <header className="mb-10">
+                          <div className="flex items-center gap-4 mb-7">
+                            <span className="emoji-tile emoji-tile-lg" aria-hidden="true">
+                              <Emoji code={emojiFor(currentArticle?.slug || '')} className="w-[34px] h-[34px]" />
+                            </span>
+                            <span className="flex flex-col">
+                              <span className="kick !mb-0 !text-[13px]">Article</span>
+                              <span className="text-[15px] text-ink-300">{readMinutes(articleBody)} min read</span>
+                            </span>
+                          </div>
+                          <h1 className="font-head text-[clamp(34px,4.6vw,52px)] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 text-ink-800">
+                            {currentArticle?.title}
+                          </h1>
+                          {currentArticle && (
+                            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] text-ink-300">
+                              <time>{longDate(currentArticle.date)}</time>
+                              <span aria-hidden="true">·</span>
+                              <span>{timeAgo(currentArticle.date)}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>by Umerov Javokhir</span>
+                            </p>
+                          )}
+                        </header>
+                        <div className="h-px bg-body-600 mb-10" />
 
-                    <div className="markdown-content">
-                      <ReactMarkdown
-                        remarkPlugins={[remarkGfm]}
-                        rehypePlugins={[rehypeRaw]}
-                        components={{
-                          span: ({ node, style, ...props }) => <span style={style} {...props} />,
-                          img: ({ node, ...props }) => {
-                            const src = String(props.src || '');
-                            let imageSrc = src;
-                            if (src.includes('sentence-mining.png')) imageSrc = sentenceMiningImage;
-                            else if (src.includes('rtb9-img.png')) imageSrc = rtb9Image;
-                            return <img {...props} src={imageSrc} />;
-                          },
-                        }}
-                      >
-                        {currentArticle?.content || 'Content coming soon...'}
-                      </ReactMarkdown>
+                        <div className="markdown-content">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            rehypePlugins={[rehypeRaw]}
+                            components={{
+                              span: ({ node, style, ...props }) => <span style={style} {...props} />,
+                              h1: ({ node, children, ...props }) =>
+                                textOf(children).trim().toLowerCase() === (currentArticle?.title || '').trim().toLowerCase() ? null : <h2 id={slugify(textOf(children))} {...props}>{children}</h2>,
+                              h2: ({ node, children, ...props }) => <h2 id={slugify(textOf(children))} {...props}>{children}</h2>,
+                              h3: ({ node, children, ...props }) => <h3 id={slugify(textOf(children))} {...props}>{children}</h3>,
+                              img: ({ node, ...props }) => {
+                                const src = String(props.src || '');
+                                let imageSrc = src;
+                                if (src.includes('sentence-mining.png')) imageSrc = sentenceMiningImage;
+                                else if (src.includes('rtb9-img.png')) imageSrc = rtb9Image;
+                                return <img {...props} src={imageSrc} loading="lazy" />;
+                              },
+                            }}
+                          >
+                            {articleBody || 'Content coming soon...'}
+                          </ReactMarkdown>
+                        </div>
+                      </article>
+
+                      {(prevArticle || nextArticle) && (
+                        <nav aria-label="More articles" className="mt-16 pt-10 border-t border-body-600 grid sm:grid-cols-2 gap-4">
+                          {[{ a: prevArticle, label: 'Previous article', back: true }, { a: nextArticle, label: 'Next article', back: false }].map(({ a, label, back }) => a ? (
+                            <button
+                              key={label}
+                              onClick={() => navigate(a.slug)}
+                              className={`group flex items-center gap-4 p-4 rounded-xl text-left outline outline-1 outline-body-600 hover:outline-body-400 hover:bg-body-800 transition-colors cursor-pointer ${back ? '' : 'sm:col-start-2'}`}
+                            >
+                              <span className="emoji-tile" aria-hidden="true"><Emoji code={emojiFor(a.slug)} className="w-[27px] h-[27px]" /></span>
+                              <span className="flex-1 min-w-0">
+                                <span className="block text-sm text-ink-300 mb-0.5">{label}</span>
+                                <span className="brush text-[17px] font-medium leading-snug text-ink-800">{a.title}</span>
+                              </span>
+                              {back
+                                ? <ArrowLeft className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:-translate-x-1" />
+                                : <ArrowRight className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:translate-x-1" />}
+                            </button>
+                          ) : null)}
+                        </nav>
+                      )}
                     </div>
-                  </article>
 
-                  {nextArticle && (
-                    <button
-                      onClick={() => navigate(nextArticle.slug)}
-                      className="article-entry mt-16 w-full flex items-center gap-4 text-left p-4 rounded-lg outline outline-1 outline-body-600 hover:outline-body-400 cursor-pointer"
-                    >
-                      <div className="article-icon grid place-items-center w-12 h-12 rounded-xl shrink-0">
-                        {(() => { const I = iconFor(nextArticle.slug); return <I className="w-5 h-5 text-ink-700" />; })()}
+                    <aside className="hidden lg:block">
+                      <div className="sticky top-8 flex flex-col gap-10 pt-[68px]">
+                        {currentArticle && (
+                          <div className="post pointer-events-none w-[150px]" aria-hidden="true">
+                            <span className="pv" dangerouslySetInnerHTML={{ __html: posterSvg(currentIndex, currentArticle.title, posterHue(currentIndex)) }} />
+                          </div>
+                        )}
+                        {articleHeadings.length > 1 && (
+                          <nav aria-label="On this page">
+                            <p className="kick !text-[13px] !mb-3">On this page</p>
+                            <ul className="toc">
+                              {articleHeadings.map(h => (
+                                <li key={h.id}>
+                                  <a
+                                    href={`#${h.id}`}
+                                    onClick={e => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                                    className={`${h.level === 3 ? 'pl-6' : 'pl-3.5'} ${activeHeading === h.id ? 'on' : ''}`}
+                                  >
+                                    {h.text}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </nav>
+                        )}
+                        <button
+                          onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}
+                          className="self-start inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-800 transition-colors cursor-pointer"
+                        >
+                          <ArrowLeft className="w-4 h-4 rotate-90" /> Back to top
+                        </button>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm text-ink-300 mb-1">Next article</p>
-                        <p className="text-lg font-medium text-ink-800">{nextArticle.title}</p>
-                      </div>
-                      <ArrowUpRight className="w-5 h-5 text-ink-300" />
-                    </button>
-                  )}
+                    </aside>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

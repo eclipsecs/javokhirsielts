@@ -31,6 +31,16 @@ export function Wordmark({ onClick }: { onClick: () => void }) {
   );
 }
 
+/** Just the "Y" of the wordmark with its yellow dot, for use as an icon. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="8 18 270 282" aria-hidden="true">
+      <path d={LB} fill="currentColor" fillRule="evenodd" />
+      <path d={LD} fill="var(--accent)" />
+    </svg>
+  );
+}
+
 export function SunIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden="true">

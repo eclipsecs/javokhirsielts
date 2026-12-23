@@ -7,8 +7,9 @@
 :root {
   color-scheme: light;
   --brand: #16181d;      /* accent: black text and links */
-  --highlight: #ffd400;  /* marker: yellow fills behind black text */
-  --kick: #16181d;
+  --highlight: #ffc890;  /* marker: light-orange fill behind black text */
+  --accent: #ff8a3d;     /* lines, dots and bars: a stronger orange so thin marks stay visible */
+  --kick: #c2470e;       /* small labels: deep orange, readable on white */
 
   --body-100: #8e93a6;
   --body-200: #a3a8b8;
@@ -38,6 +39,7 @@
   color-scheme: dark;
   --brand: #ffd400;
   --highlight: #ffd400;
+  --accent: #ffd400;
   --kick: #ffd400;
 
   --body-100: #4c526a;
@@ -185,40 +187,75 @@
 
 /* ---------- Article body ---------- */
 .markdown-content {
-  @apply leading-relaxed text-ink-400 text-lg;
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--ink-500);
+  max-width: 68ch;
 }
-.markdown-content h1,
+.markdown-content > :first-child { margin-top: 0; }
+.markdown-content p { margin: 0 0 1.35em; }
+.markdown-content strong { color: var(--ink-800); font-weight: 650; }
 .markdown-content h2,
-.markdown-content h3 {
-  @apply font-serif text-ink-800;
+.markdown-content h3 { font-family: var(--font-head); color: var(--ink-800); letter-spacing: -0.015em; scroll-margin-top: 90px; }
+.markdown-content h2 { font-size: 30px; font-weight: 800; line-height: 1.2; margin: 2.1em 0 0.7em; }
+.markdown-content h2::before {
+  content: ""; display: block; width: 36px; height: 5px; margin-bottom: 14px;
+  background: var(--accent);
+  clip-path: polygon(0 10%, 100% 0, 96% 100%, 3% 85%);
 }
-.markdown-content h1 {
-  @apply text-3xl font-bold mt-10 mb-4;
+.markdown-content h3 { font-size: 23px; font-weight: 700; line-height: 1.3; margin: 1.8em 0 0.5em; }
+.markdown-content ul, .markdown-content ol { margin: 0 0 1.35em; padding-left: 0; }
+.markdown-content li { position: relative; padding-left: 1.5em; margin: 0.45em 0; }
+.markdown-content ul > li { list-style: none; }
+.markdown-content ul > li::before {
+  content: ""; position: absolute; left: 0.25em; top: 0.68em;
+  width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg);
+  background: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-800) 18%, transparent);
 }
-.markdown-content h2 {
-  @apply text-2xl font-bold mt-8 mb-4;
-}
-.markdown-content h3 {
-  @apply text-xl font-semibold mt-6 mb-3;
-}
-.markdown-content p {
-  @apply mb-5;
-}
-.markdown-content ul {
-  @apply list-disc list-inside mb-4 space-y-2;
-}
-.markdown-content li {
-  @apply text-ink-400;
-}
-.markdown-content img {
-  @apply rounded-md my-6 max-w-full h-auto outline outline-1 outline-body-600;
-}
+.markdown-content ol { counter-reset: li; }
+.markdown-content ol > li { list-style: none; counter-increment: li; }
+.markdown-content ol > li::before { content: counter(li) "."; position: absolute; left: 0; font-weight: 700; color: var(--ink-800); font-variant-numeric: tabular-nums; }
 .markdown-content a {
-  @apply text-brand underline decoration-body-400 hover:decoration-brand transition-colors underline-offset-4;
+  color: var(--ink-800); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px; text-underline-offset: 3px; text-decoration-skip-ink: none;
+  transition: background-color 0.2s;
 }
+.markdown-content a:hover { background: var(--highlight); color: #16181d; }
 .markdown-content blockquote {
-  @apply border-l-2 border-brand pl-6 font-semibold text-ink-600 my-6;
+  margin: 1.8em 0; padding: 18px 22px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--body-800);
+  color: var(--ink-700);
+  font-size: 1.04em;
 }
+.markdown-content blockquote > :last-child { margin-bottom: 0; }
+.markdown-content code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: var(--body-800); padding: 0.15em 0.4em; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--body-600); }
+.markdown-content pre { background: var(--body-800); padding: 16px 18px; border-radius: 12px; overflow-x: auto; margin: 1.6em 0; box-shadow: inset 0 0 0 1px var(--body-600); }
+.markdown-content pre code { background: none; box-shadow: none; padding: 0; }
+.markdown-content hr { border: 0; height: 1px; background: var(--body-600); margin: 2.6em 0; }
+.markdown-content img { display: block; max-width: 100%; height: auto; margin: 2em auto; border-radius: 12px; outline: 1px solid var(--body-600); }
+.markdown-content table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: 0.92em; }
+.markdown-content th, .markdown-content td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--body-600); }
+.markdown-content th { color: var(--ink-800); font-weight: 700; }
+
+/* thin yellow reading-progress bar along the top */
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+/* "On this page" list */
+.toc { border-left: 1px solid var(--body-600); }
+.toc a {
+  position: relative; display: block; padding-top: 5px; padding-bottom: 5px; padding-right: 4px;
+  font-size: 14px; line-height: 1.4; color: var(--ink-300); transition: color 0.15s;
+}
+.toc a:hover { color: var(--ink-800); }
+.toc a.on { color: var(--ink-800); font-weight: 600; }
+.toc a.on::before { content: ""; position: absolute; left: -1.5px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--accent); }
 
 @keyframes eq1 { 0%,100%{height:4px} 50%{height:14px} }
 @keyframes eq2 { 0%,100%{height:10px} 50%{height:4px} }
@@ -236,7 +273,7 @@
   content: "";
   position: absolute;
   left: 0; right: -2px; bottom: -3px; height: 4px;
-  background: var(--highlight);
+  background: var(--accent);
   clip-path: polygon(0 0, 60% 22%, 100% 60%, 99% 100%, 45% 72%, 0 48%);
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -245,7 +282,7 @@
 .group:hover .brush::after,
 .brush:hover::after,
 .brush[aria-current]::after { transform: none; }
-.brush[aria-current]::after { background: var(--highlight); }
+.brush[aria-current]::after { background: var(--accent); }
 
 /* top navigation */
 .topnav a, .topnav button {
@@ -308,7 +345,7 @@
 /* wordmark with the hopping dot */
 .wordmark { display: block; line-height: 0; color: var(--ink-800); }
 .wordmark svg { height: 36px; width: 161px; overflow: visible; }
-.wordmark .ld { fill: var(--highlight); }
+.wordmark .ld { fill: var(--accent); }
 @keyframes hop { 0%,100% { transform: none } 35% { transform: translateY(-26px) } 60% { transform: none } 75% { transform: translateY(-8px) } }
 .wordmark.hop .ld { animation: hop 0.9s; }
 
@@ -365,15 +402,8 @@
 /* Crossed-out word, as on the speaking page */
 del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-300); opacity: .8; text-decoration-thickness: 2px; }
 
-/* Links in running text: black and bold on a yellow underline that fills in on hover */
-.hl {
-  font-weight: 700;
-  color: var(--ink-800);
-  text-decoration: underline;
-  text-decoration-color: var(--highlight);
-  text-decoration-thickness: 4px;
-  text-underline-offset: 3px;
-  text-decoration-skip-ink: none;
-  transition: background-color 0.2s;
-}
-a.hl:hover { background: var(--highlight); color: #16181d; }
+/* Links in running text: medium weight in full ink, with the hand-drawn brush underline that sweeps in on hover (see .brush) */
+.hl { font-weight: 500; color: var(--ink-800); }
+
+/* larger emoji tile for the article header */
+.emoji-tile.emoji-tile-lg { width: 64px; height: 64px; border-radius: 16px; }
