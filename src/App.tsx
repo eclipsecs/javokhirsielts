@@ -20,7 +20,6 @@ import { activityData } from './content/activity';
 import type { ActivityEntry } from './content/activity';
 import sentenceMiningImage from './content/images/sentence-mining.png';
 import rtb9Image from './content/images/rtb9-img.png';
-import { SkillPosters, SkillList, SKILLS, type Skill } from './PracticePage';
 import { Wordmark, SunIcon, Note, LogoMark, posterSvg, posterHue, coverStyle } from './brand';
 
 export interface Resource {
@@ -290,7 +289,7 @@ const PICK_HEADINGS: Record<PickCategory, [string, string]> = {
 
 /** Twemoji icon, taken from the speaking page. */
 const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }) => (
-  <img src={`/img/emoji/${code}${code === 'reading' || code === 'listening' ? '.png' : '.svg'}`} alt="" aria-hidden="true" className={className} />
+  <img src={`/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
 );
 
 export default function App() {
@@ -298,8 +297,6 @@ export default function App() {
   const [showResources, setShowResources] = useState<boolean>(false);
   const [showActivities, setShowActivities] = useState<boolean>(false);
   const [showSpeaking, setShowSpeaking] = useState<boolean>(false);
-  const [showPractice, setShowPractice] = useState<boolean>(false);
-  const [practiceSkill, setPracticeSkill] = useState<Skill | null>(null);
   const [selectedActivityDate, setSelectedActivityDate] = useState<string | undefined>(
     () => Object.keys(activityData).sort().reverse()[0]
   );
@@ -324,9 +321,6 @@ export default function App() {
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
       setShowSpeaking(path === 'speaking');
-      setShowPractice(path === 'practice' || path.startsWith('practice/'));
-      const sk = path.split('/')[1] as Skill;
-      setPracticeSkill(path.startsWith('practice/') && sk in SKILLS ? sk : null);
       setCurrentSlug(path && articles.find(a => a.slug === path) ? path : null);
     };
     window.addEventListener('popstate', applyPath);
@@ -345,20 +339,9 @@ export default function App() {
     setShowResources(false);
     setShowActivities(false);
     setShowSpeaking(true);
-    setShowPractice(false);
     go('/speaking');
   };
-  const navigateToPractice = (skill: Skill | null = null) => {
-    setCurrentSlug(null);
-    setShowResources(false);
-    setShowActivities(false);
-    setShowSpeaking(false);
-    setShowPractice(true);
-    setPracticeSkill(skill);
-    go(skill ? `/practice/${skill}` : '/practice');
-  };
   const navigate = (slug: string | null) => {
-    setShowPractice(false);
     setShowResources(false);
     setShowActivities(false);
     setCurrentSlug(slug);
@@ -574,12 +557,11 @@ export default function App() {
           <nav
             aria-label="Main"
             className={`topnav flex gap-1 md:ml-auto order-3 md:order-none w-full md:w-auto justify-between md:justify-end ${
-              !showResources && !showActivities && !showSpeaking && !showPractice && !currentSlug ? 'invisible max-md:hidden' : ''
+              !showResources && !showActivities && !showSpeaking && !currentSlug ? 'invisible max-md:hidden' : ''
             }`}
           >
             <button onClick={() => navigate(null)} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</button>
             <a href="/speaking" onClick={e => { e.preventDefault(); navigateToSpeaking(); }} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
-            <a href="/practice" onClick={e => { e.preventDefault(); navigateToPractice(); }} className="brush" aria-current={showPractice ? 'page' : undefined}>Practice</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -598,37 +580,6 @@ export default function App() {
                   <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the speaking practice…</p>}>
                     <SpeakingPage />
                   </Suspense>
-                </motion.div>
-              ) : showPractice ? (
-                /* ======================================== READING & LISTENING */
-                <motion.div key={practiceSkill ?? 'practice'} {...pageMotion} className="max-w-4xl">
-                  {practiceSkill ? (
-                    <>
-                      <BackButton onClick={() => navigateToPractice(null)} label="All practice" />
-                      <header className="mb-12 flex items-center gap-6">
-                        <div className="post pointer-events-none shrink-0 max-sm:hidden" style={{ width: 110 }} aria-hidden="true">
-                          <span className="pv" dangerouslySetInnerHTML={{ __html: posterSvg(SKILLS[practiceSkill].scene, SKILLS[practiceSkill].label, SKILLS[practiceSkill].hue) }} />
-                        </div>
-                        <div>
-                          <p className="kick">Practice</p>
-                          <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold leading-[1.12] tracking-[-0.01em]">{SKILLS[practiceSkill].label}</h1>
-                        </div>
-                      </header>
-                      <SkillList skill={practiceSkill} />
-                    </>
-                  ) : (
-                    <>
-                      <BackButton onClick={() => navigate(null)} />
-                      <header className="mb-10">
-                        <p className="kick">Practice</p>
-                        <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold leading-[1.12] tracking-[-0.01em] mb-5">Reading, Listening &amp; Writing</h1>
-                        <p className="font-head font-semibold text-[clamp(19px,2.2vw,24px)] leading-[1.4] text-ink-300 max-w-[34em]">
-                          Pick a skill to find full tests, single passages, listening sections and writing tasks.
-                        </p>
-                      </header>
-                      <SkillPosters onOpen={k => navigateToPractice(k)} />
-                    </>
-                  )}
                 </motion.div>
               ) : showResources ? (
                 /* ======================================== FILES */
@@ -832,7 +783,6 @@ export default function App() {
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
                           { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
-                          { e: '1f4da', t: 'Reading, Listening & Writing', d: 'Full tests, single passages, sections and tasks', href: '/practice', on: () => navigateToPractice() },
                           { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
                           { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
                           { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
