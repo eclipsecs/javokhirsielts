@@ -11,16 +11,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight, ArrowLeft, Moon, Sun, FileText, Download, ChevronDown, Check, Send, Youtube,
   Search, FileType, Sparkles, X, Headphones, BookMarked, NotebookPen, ShoppingBag, Mic,
-  PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss,
+  PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss, Layers,
 } from 'lucide-react';
 import { articles } from './content/articles';
 import { picks, categoryLabel, PickCategory } from './content/picks';
-import { currentStatus } from './content/now';
 import { activityData } from './content/activity';
 import type { ActivityEntry } from './content/activity';
 import sentenceMiningImage from './content/images/sentence-mining.png';
 import rtb9Image from './content/images/rtb9-img.png';
-import orangeLogo from './content/images/orange-logo.png';
+import { Wordmark, SunIcon, Note, posterSvg, posterHue, coverStyle } from './brand';
 
 export interface Resource {
   id: string;
@@ -248,19 +247,17 @@ const pageMotion = {
   transition: { duration: 0.35 },
 };
 
-const SOCIALS = [
-  { label: 'Telegram', href: 'https://t.me/javokhirsielts', Icon: Send },
-  { label: 'YouTube', href: 'https://www.youtube.com/@javokhirsielts', Icon: Youtube },
-  { label: 'Course shop', href: 'https://buymeacoffee.com/umerovjavokhir', Icon: ShoppingBag },
-  { label: 'Speaking App', href: '/speaking.html', Icon: Mic },
-];
-
-const PICK_HEADINGS: Record<PickCategory, string> = {
-  music: 'On repeat 🎧',
-  podcast: 'Podcasts I listen to 🎙️',
-  movie: 'Recently watched 👀',
-  article: 'Worth reading 📚',
+const PICK_HEADINGS: Record<PickCategory, [string, string]> = {
+  music: ["Everyday todo's", '2705'],
+  podcast: ['Podcasts I listen to', '1f3a4'],
+  movie: ['Recently watched', '1f440'],
+  article: ['Worth reading', '1f4da'],
 };
+
+/** Twemoji icon, taken from the speaking page. */
+const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }) => (
+  <img src={`/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
+);
 
 export default function App() {
   const [currentSlug, setCurrentSlug] = useState<string | null>(null);
@@ -350,95 +347,105 @@ export default function App() {
     items: picks.filter(p => p.category === cat),
   })).filter(g => g.items.length > 0);
 
-  const statusWord = { reading: 'Reading', workout: 'Working out', working: 'Working', rest: 'Resting' }[currentStatus.status];
-  const statusSentence = {
-    reading: 'Turning the pages',
-    workout: 'Lifting weights',
-    working: currentStatus.workingMode === 'teaching' ? "I'm teaching" : "I'm studying",
-    rest: "I'm switched off from everywhere",
-  }[currentStatus.status];
+  /** Covers whose image failed to load; they fall back to the gradient cover. */
+  const [badCovers, setBadCovers] = useState<Set<string>>(() => new Set());
+  const PICK_EMOJI: Record<string, string> = { music: '1f3a7', podcast: '1f3a4', movie: '1f3ac', article: '1f4f0' };
 
   /* ---------------------------------------------------------- sidebar */
   const Sidebar = () => (
     <aside className="flex flex-col gap-10">
-      <div className="flex flex-col gap-4">
-        <h2 className="text-base text-ink-400 font-semibold">Right now ⚡</h2>
-        <div className="flex items-center gap-3">
-          <div className="article-icon grid place-items-center w-12 h-12 rounded-xl shrink-0">
-            <Activity className="w-5 h-5 text-ink-700" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-ink-800 font-medium">{statusWord}</p>
-            <p className="text-ink-300 text-sm">{statusSentence}</p>
-            {currentStatus.link && (() => {
-              let href = currentStatus.link;
-              let hostname = currentStatus.link;
-              try {
-                if (!href.startsWith('http')) href = 'https://' + href;
-                hostname = new URL(href).hostname.replace('www.', '');
-              } catch { /* keep raw */ }
-              return (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="underlined text-sm text-brand mt-1 items-center gap-1">
-                  {currentStatus.linkTitle || hostname}
-                  <ArrowUpRight className="w-3 h-3" />
-                </a>
-              );
-            })()}
-          </div>
-        </div>
-      </div>
-
       {groupedPicks.map(({ category, items }) => {
         const filteredItems = category === 'article' && articleFilter !== 'all'
           ? items.filter(p => getArticleSource(p.creator) === articleFilter)
           : items;
         return (
           <div key={category} className="flex flex-col gap-4">
+            {(category === 'music' || category === 'article') && (
             <div className="flex justify-between items-center gap-2">
-              <h2 className="text-base text-ink-400 font-semibold">{PICK_HEADINGS[category]}</h2>
+              {category === 'music' && <h2 className="text-base text-ink-400 font-semibold">{PICK_HEADINGS[category][0]} <Emoji code={PICK_HEADINGS[category][1]} /></h2>}
               {category === 'article' && (
-                <div className="relative" ref={articleDropdownRef}>
+                <div
+                  className="relative ml-auto"
+                  ref={articleDropdownRef}
+                  onKeyDown={e => { if (e.key === 'Escape') setArticleDropdownOpen(false); }}
+                >
                   <button
                     onClick={() => setArticleDropdownOpen(o => !o)}
-                    className="flex items-center gap-1 text-sm text-ink-300 hover:text-ink-800 transition-colors cursor-pointer"
+                    aria-haspopup="listbox"
+                    aria-expanded={articleDropdownOpen}
+                    className={`inline-flex items-center gap-1.5 h-8 pl-3 pr-2.5 rounded-full bg-body-800 text-sm text-ink-800 transition-shadow cursor-pointer ${
+                      articleDropdownOpen ? 'shadow-[inset_0_0_0_1.5px_var(--brand)]' : 'shadow-[inset_0_0_0_1px_var(--body-600)] hover:shadow-[inset_0_0_0_1px_var(--ink-300)]'
+                    }`}
                   >
-                    {articleFilter === 'all' ? 'All sources' : articleFilter}
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${articleDropdownOpen ? 'rotate-180' : ''}`} />
+                    <span className="text-ink-300">Source</span>
+                    <span className="font-medium">{articleFilter === 'all' ? 'All' : articleFilter}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-ink-300 transition-transform duration-200 ${articleDropdownOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {articleDropdownOpen && (
-                    <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[160px] bg-body-800 outline outline-1 outline-body-600 rounded-lg shadow-lg overflow-hidden py-1">
-                      {articleSources.map(source => (
-                        <button
-                          key={source}
-                          onClick={() => { setArticleFilter(source); setArticleDropdownOpen(false); }}
-                          className="w-full flex items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-body-700 transition-colors cursor-pointer"
-                        >
-                          <span className={articleFilter === source ? 'text-ink-800' : 'text-ink-300'}>
-                            {source === 'all' ? 'All sources' : source}
-                          </span>
-                          {articleFilter === source && <Check className="w-3.5 h-3.5 text-ink-800 shrink-0" />}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {articleDropdownOpen && (
+                      <motion.div
+                        role="listbox"
+                        aria-label="Filter articles by source"
+                        initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        className="absolute right-0 top-full mt-2 z-50 w-60 origin-top-right p-1.5 rounded-xl bg-body-900 shadow-[0_0_0_1px_var(--body-600),0_16px_36px_-10px_rgba(22,24,29,0.22)]"
+                      >
+                        <p className="kick px-2.5 pt-1.5 pb-2">Filter by source</p>
+                        {articleSources.map((source, si) => {
+                          const on = articleFilter === source;
+                          const count = picks.filter(p => p.category === 'article' && (source === 'all' || getArticleSource(p.creator) === source)).length;
+                          const hueS = (200 + si * 137.508) % 360;
+                          return (
+                            <button
+                              key={source}
+                              role="option"
+                              aria-selected={on}
+                              onClick={() => { setArticleFilter(source); setArticleDropdownOpen(false); }}
+                              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-[14.5px] transition-colors cursor-pointer ${
+                                on ? 'bg-body-800 text-ink-800 font-medium' : 'text-ink-400 hover:bg-body-800 hover:text-ink-800'
+                              }`}
+                            >
+                              {source === 'all' ? (
+                                <span className="grid place-items-center w-6 h-6 rounded-md bg-body-700 text-ink-400 shrink-0"><Layers className="w-3.5 h-3.5" /></span>
+                              ) : (
+                                <span
+                                  className="grid place-items-center w-6 h-6 rounded-md text-[12px] font-bold shrink-0"
+                                  style={{ background: `hsl(${hueS.toFixed(0)} 70% 90%)`, color: `hsl(${hueS.toFixed(0)} 55% 32%)` }}
+                                >
+                                  {source.replace(/^The /, '')[0]}
+                                </span>
+                              )}
+                              <span className="flex-1 truncate">{source === 'all' ? 'All sources' : source}</span>
+                              <span className="text-xs tabular-nums text-ink-300">{count}</span>
+                              <Check className={`w-4 h-4 shrink-0 text-brand ${on ? '' : 'invisible'}`} />
+                            </button>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               )}
             </div>
+            )}
             <div>
               <Divider>{categoryLabel[category]}</Divider>
               <div className="flex flex-col gap-5">
                 {filteredItems.map((pick, i) => {
                   const content = (
                     <article className="flex gap-3 items-center group">
-                      {pick.cover ? (
+                      {pick.cover && !badCovers.has(pick.cover) ? (
                         <img
                           src={pick.cover}
                           alt={`Cover for ${pick.title}`}
                           loading="lazy"
+                          onError={() => setBadCovers(prev => new Set(prev).add(pick.cover!))}
                           className="rounded-lg shadow-[0_0_0_1px_var(--body-600)] object-cover h-16 w-16 shrink-0"
                         />
                       ) : (
-                        <div className="rounded-lg shadow-[0_0_0_1px_var(--body-600)] bg-body-800 h-16 w-16 shrink-0" />
+                        <div className="cover h-16 w-16 shrink-0" style={coverStyle(i)} aria-hidden="true"><Emoji code={PICK_EMOJI[category]} /></div>
                       )}
                       <div className="flex flex-col justify-center overflow-hidden">
                         <h3 className="text-ink-800 font-medium leading-snug truncate group-hover:text-brand transition-colors">{pick.title}</h3>
@@ -471,9 +478,7 @@ export default function App() {
       <div className="relative z-10 flex flex-col items-center w-full">
         {/* Navbar */}
         <header className="w-full flex items-center gap-x-7 gap-y-4 px-4 md:px-6 py-4 min-h-[80px] flex-wrap justify-between md:flex-nowrap">
-          <button onClick={() => navigate(null)} aria-label="Home" className="block cursor-pointer shrink-0">
-            <img src={orangeLogo} alt="" className="w-[44px] h-[44px] rounded-full object-cover" />
-          </button>
+          <Wordmark onClick={() => navigate(null)} />
           <nav
             aria-label="Main"
             className={`topnav flex gap-1 md:ml-auto order-3 md:order-none w-full md:w-auto justify-between md:justify-end ${
@@ -481,16 +486,13 @@ export default function App() {
             }`}
           >
             <button onClick={() => navigate(null)} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</button>
-            <button onClick={navigateToResources} className="brush cursor-pointer" aria-current={showResources ? 'page' : undefined}>Files</button>
-            <button onClick={navigateToActivities} className="brush cursor-pointer" aria-current={showActivities ? 'page' : undefined}>Activity</button>
-            <a href="/speaking.html" className="brush">Speaking</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             className="mode-btn shrink-0 cursor-pointer text-ink-800"
           >
-            {darkMode ? <Sun className="w-[26px] h-[26px]" /> : <Moon className="w-[26px] h-[26px]" />}
+            <SunIcon className="w-[26px] h-[26px]" />
           </button>
         </header>
 
@@ -650,9 +652,9 @@ export default function App() {
                 </motion.div>
               ) : !currentSlug ? (
                 /* ========================================= HOME */
-                <motion.div key="home" {...pageMotion} className="flex flex-col gap-12 md:gap-16 md:pt-20">
+                <motion.div key="home" {...pageMotion} className="flex flex-col gap-8 md:gap-12 md:pt-20 lg:pt-[calc(10vw-64px)]">
                   {/* Hero */}
-                  <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] lg:grid-cols-[minmax(0,1fr)_391px] w-full gap-8 max-md:gap-12">
+                  <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] lg:grid-cols-[minmax(0,1fr)_391px] w-full gap-8 max-md:gap-12">
                     <div className="flex flex-col gap-4 max-w-[708px] text-xl leading-8">
                       <h1 className="text-[clamp(38px,11.4vw,50px)] md:text-[72px] font-extrabold tracking-[-0.025em] leading-none mb-3">
                         Hi, I'm Javokhir.
@@ -668,38 +670,16 @@ export default function App() {
                             href="https://cambridgeonline.uz/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-bold text-brand hover:underline underline-offset-4"
+                            className="hl"
                           >
                             cambridgeonline.uz
                           </a>{' '}
-                          and running <span className="font-bold text-brand">@javokhirsielts</span>, where I share{' '}
+                          and running <a href="https://t.me/javokhirsielts" target="_blank" rel="noopener noreferrer" className="hl">@javokhirsielts</a>, where I share{' '}
                           <span className="marker">everything I know for free.</span>
                         </p>
-                        <p>I'm based in Samarkand, Uzbekistan.</p>
+                        <p>I'm based in <del className="scratch">Samarkand</del> Samarqand, Uzbekistan.</p>
                       </div>
 
-                      <div className="flex flex-wrap gap-x-6 gap-y-2 text-ink-800 mt-2 mb-6">
-                        {SOCIALS.map(({ label, href, Icon }) => (
-                          <a
-                            key={label}
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center gap-2.5 min-h-8 transition-colors hover:text-brand"
-                          >
-                            <span className="flex"><Icon className="w-7 h-7" strokeWidth={1.75} /></span>
-                            <span className="text-base">{label}</span>
-                          </a>
-                        ))}
-                        <button onClick={navigateToResources} className="group flex items-center gap-2.5 min-h-8 transition-colors hover:text-brand cursor-pointer">
-                          <span className="flex"><FileText className="w-7 h-7" strokeWidth={1.75} /></span>
-                          <span className="text-base">Files</span>
-                        </button>
-                        <button onClick={navigateToActivities} className="group flex items-center gap-2.5 min-h-8 transition-colors hover:text-brand cursor-pointer">
-                          <span className="flex"><Activity className="w-7 h-7" strokeWidth={1.75} /></span>
-                          <span className="text-base">Activity</span>
-                        </button>
-                      </div>
 
                       {latestArticle && (
                         <div className="flex flex-col gap-2 mt-6 group self-start max-md:w-full">
@@ -720,53 +700,60 @@ export default function App() {
                       )}
                     </div>
 
-                    {/* Portrait */}
-                    <div className="relative w-full max-w-[302px] md:max-w-none self-start">
+                    {/* Portrait with the hand-written note */}
+                    <div className="portrait relative w-full max-w-[302px] md:max-w-none self-start max-md:mt-24">
+                      <Note />
                       <img
-                        src={orangeLogo}
-                        alt="Javokhir's profile picture"
-                        className="block w-full aspect-square object-cover rounded-[7px] shadow-[0_0_0_1px_var(--body-600)] bg-body-800"
+                        src="/img/portrait.jpg"
+                        width={640}
+                        height={640}
+                        alt="Portrait of Umerov Javokhir in front of a stormy sky with lightning, with his name in silver letters"
+                        className="block w-full h-auto rounded-[7px] shadow-[0_0_0_1px_var(--body-600)]"
                       />
                     </div>
                   </div>
 
                   {/* Content grid */}
-                  <div className="grid lg:grid-cols-[minmax(0,1fr)_391px] md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] gap-8 mt-4 md:mt-16">
+                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_391px] md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] gap-8">
                     <section className="flex flex-col gap-3.5">
                       <div className="flex justify-between items-baseline flex-wrap gap-4 text-base min-h-[26px]">
-                        <h2 className="text-ink-400 font-semibold">{articles.length} Articles 📝</h2>
-                        <button onClick={navigateToResources} className="inline-flex items-center gap-2 text-ink-400 hover:text-brand transition-colors cursor-pointer">
-                          Free IELTS files
-                          <Rss className="w-4 h-4" />
-                        </button>
+                        <h2 className="text-ink-400 font-semibold">{articles.length} Articles <Emoji code="1f4dd" /></h2>
                       </div>
-                      <div className="flex flex-col gap-1">
-                        {articles.map((article, index) => {
-                          const Icon = iconFor(article.slug);
+                      <nav aria-label="Main sections" className="flex flex-col">
+                        {[
+                          { e: '1f4ac', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
+                          { e: '1f4fa', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
+                          { e: '1f6cd', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
+                        ].map(x => {
+                          const inner = (
+                            <>
+                              <span className="emoji-tile" aria-hidden="true"><Emoji code={x.e} className="w-[27px] h-[27px]" /></span>
+                              <span className="flex flex-col items-start gap-0.5">
+                                <span className="brush text-lg font-medium leading-snug text-ink-800">{x.t}</span>
+                                <small className="text-[14.5px] leading-snug text-ink-300">{x.d}</small>
+                              </span>
+                            </>
+                          );
                           return (
-                            <motion.button
-                              key={article.slug}
-                              initial={{ opacity: 0, y: 6 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.3, delay: Math.min(index, 20) * 0.02 }}
-                              onClick={() => navigate(article.slug)}
-                              className="article-entry group flex items-center gap-[15px] min-h-16 text-left cursor-pointer"
-                            >
-                              <div className="article-icon grid place-items-center w-12 h-12 rounded-xl shrink-0" aria-hidden="true">
-                                <Icon className="w-[22px] h-[22px] text-ink-800" strokeWidth={1.75} />
-                              </div>
-                              <div className="flex flex-col gap-0.5 flex-1 min-w-0 items-start">
-                                <h3 className="text-lg font-medium leading-snug text-ink-800 flex items-center gap-2">
-                                  <span className="brush">{article.title}</span>
-                                  {article.isNew && (
-                                    <span className="text-xs font-semibold uppercase tracking-wider text-brand">new</span>
-                                  )}
-                                </h3>
-                                <time className="text-[14.5px] text-ink-300 leading-snug">Posted {timeAgo(article.date)}</time>
-                              </div>
-                            </motion.button>
+                            <a key={x.t} href={x.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           );
                         })}
+                      </nav>
+
+                      <div className="flex justify-between items-baseline gap-4 mt-6 mb-1">
+                        <h2 className="text-base text-ink-400 font-semibold">All articles <Emoji code="1f4da" /></h2>
+                      </div>
+                      <div className="posters">
+                        {articles.map((article, i) => (
+                          <button key={article.slug} onClick={() => navigate(article.slug)} className="post cursor-pointer">
+                            <span
+                              className="pv"
+                              dangerouslySetInnerHTML={{ __html: posterSvg(i, article.title, posterHue(i)) }}
+                            />
+                            <b>{article.title}{article.isNew && <span className="ml-1.5 px-1.5 py-px rounded bg-highlight text-[11px] font-bold uppercase tracking-wider text-[#16181d] align-[1px]">new</span>}</b>
+                            <small>{timeAgo(article.date)}</small>
+                          </button>
+                        ))}
                       </div>
                     </section>
 

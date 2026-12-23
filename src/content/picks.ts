@@ -51,7 +51,7 @@ export const picks: Pick[] = [
     title: 'If Books Could Kill',
     creator: 'Michael Hobbes & Peter Shamshiri',
     timeAgo: '3 days ago',
-    cover: 'https://storage.buzzsprout.com/k9zro32pxohrzhs1mj4p8w1hemb2?.jpg',
+    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e3/d3/48/e3d34893-d1ac-8840-cb95-f753773bc10f/mza_1644670244607841438.jpg/160x160bb.jpg',
   },
   {
     category: 'podcast',
@@ -192,10 +192,10 @@ export const picks: Pick[] = [
 ];
 
 export const categoryLabel: Record<PickCategory, string> = {
-  music: 'music',
-  podcast: 'podcasts',
-  movie: 'movies',
-  article: 'articles',
+  music: 'Music',
+  podcast: 'Podcasts',
+  movie: 'Movies',
+  article: 'Articles',
 };
 
 export const categoryIcon: Record<PickCategory, string> = {
