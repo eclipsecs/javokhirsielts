@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Listening – Day 1</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+input,button,select,textarea{font-family:inherit;font-size:1em}
+/* no ::selection override — we use our own highlight toolbar */
+:root{
+  --red:#C8102E;--tg:#2AABEE;--tg-h:#1a9bd4;--accent:#1a1a1a;
+  --bg:#fff;--white:#fff;--border:#d4d4d4;--muted:#666;
+  --sel-bg:#f0f0f0;--sel-bd:#1a1a1a;
+  --ok-bg:#dcfce7;--ok-bd:#16a34a;--ok-tx:#166534;
+  --err-bg:#fee2e2;--err-bd:#dc2626;--err-tx:#991b1b;
+  --pill:24px;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;background:var(--bg);color:#222;display:flex;flex-direction:column}
+
+/* ── BANNER ── */
+.banner{background:#f5f5f5;border-bottom:1px solid var(--border);padding:8px 20px 9px;flex-shrink:0}
+.banner .b-part{font-weight:700;font-size:.93em}
+.banner .b-instr{font-size:.87em;color:var(--muted)}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg)}
+.inner{max-width:860px;margin:0 auto;padding:24px 20px 40px}
+.pg{display:none}.pg.active{display:block}
+
+/* ── BLOCKS ── */
+.blk{margin-bottom:32px}
+.blk-hd{font-weight:700;margin-bottom:3px}
+.blk-inst{font-style:italic;font-size:.93em;color:#333;margin-bottom:3px}
+.blk-note{font-size:.9em;margin-bottom:14px}
+.blk-title{font-weight:700;text-align:center;margin:14px 0 12px}
+.sec-div{border:none;border-top:2px solid var(--border);margin:28px 0}
+
+/* ── QUESTION NUMBER BADGE ── */
+.qb{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#64748b;color:#fff;font-size:.68em;font-weight:700;
+  min-width:17px;height:17px;border-radius:999px;
+  vertical-align:middle;margin-right:3px;padding:0 4px;
+  flex-shrink:0;line-height:1;
+}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:.93em;background:#fff;border:1px solid #bbb}
+.tbl th{background:#f2f2f2;color:#1a1a1a;padding:8px 10px;text-align:left;font-weight:600;font-size:.87em;border:1px solid #bbb}
+.tbl td{padding:9px 10px;border:1px solid #ccc;vertical-align:middle;line-height:1.5}
+.tbl tr:nth-child(even) td{background:#f9f9f9}
+.eg{font-style:italic;font-size:.75em;color:#888;display:block}
+
+/* ── BLANK INPUT ── */
+.bi{display:inline-block;border:1.5px solid #aaa;border-radius:3px;padding:2px 6px;vertical-align:middle;outline:none;background:#fff;width:100px;transition:border-color .15s,background .15s}
+.bi:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(26,86,219,.15)}
+.bi.ok{background:var(--ok-bg)!important;border-color:var(--ok-bd)!important;color:var(--ok-tx)!important}
+.bi.err{background:var(--err-bg)!important;border-color:var(--err-bd)!important;color:var(--err-tx)!important}
+
+/* ── NOTE LIST ── */
+.nlist{list-style:none;padding:0;margin-top:12px}
+.nlist li{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;font-size:.93em;line-height:1.8;flex-wrap:wrap}
+.nlist li::before{content:'•';flex-shrink:0;font-size:1.07em;line-height:1}
+
+/* ── MCQ ── */
+.mcq-item{margin-bottom:20px}
+.mcq-stem{font-size:.93em;margin-bottom:7px;display:flex;gap:8px}
+.mcq-stem .qn{font-weight:700;flex-shrink:0;min-width:22px}
+.mopt{display:flex;align-items:center;gap:10px;padding:7px 12px;margin:3px 0;border:1.5px solid #ddd;border-radius:4px;cursor:pointer;background:#fff;font-size:.93em;transition:background .12s,border-color .12s;user-select:none}
+.mopt:hover{background:#f8f8f8}
+.mopt.sel{background:var(--sel-bg);border-color:var(--sel-bd)}
+.mopt.ok{background:var(--ok-bg)!important;border-color:var(--ok-bd)!important}
+.mopt.err{background:var(--err-bg)!important;border-color:var(--err-bd)!important}
+.orb{width:17px;height:17px;border:2px solid #999;border-radius:50%;flex-shrink:0;position:relative;transition:border-color .12s}
+.mopt.sel .orb{border-color:var(--sel-bd)}
+.mopt.sel .orb::after{content:'';position:absolute;inset:3px;background:var(--sel-bd);border-radius:50%}
+.mopt.ok .orb{border-color:var(--ok-bd)}
+.mopt.ok .orb::after{content:'';position:absolute;inset:3px;background:var(--ok-bd);border-radius:50%}
+.mopt.err .orb{border-color:var(--err-bd)}
+.oltr{font-weight:700;min-width:20px;font-size:.93em}
+
+/* ── MULTI-SELECT ── */
+.multi-wrap{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.copt{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1.5px solid #ddd;border-radius:4px;cursor:pointer;background:#fff;font-size:.93em;transition:background .12s,border-color .12s;user-select:none}
+.copt:hover{background:#f8f8f8}
+.copt.sel{background:var(--sel-bg);border-color:var(--sel-bd)}
+.copt.ok{background:var(--ok-bg)!important;border-color:var(--ok-bd)!important}
+.copt.err{background:var(--err-bg)!important;border-color:var(--err-bd)!important}
+.ckbox{width:17px;height:17px;border:2px solid #999;border-radius:3px;flex-shrink:0;position:relative;transition:all .12s}
+.copt.sel .ckbox{border-color:var(--sel-bd);background:var(--sel-bd)}
+.copt.sel .ckbox::after,.copt.ok .ckbox::after{content:'✓';color:#fff;font-size:10px;font-weight:700;position:absolute;top:-1px;left:2px}
+.copt.ok .ckbox{border-color:var(--ok-bd);background:var(--ok-bd)}
+.copt.err .ckbox{border-color:var(--err-bd);background:var(--err-bd)}
+.copt.err .ckbox::after{content:'✗';color:#fff;font-size:10px;font-weight:700;position:absolute;top:-1px;left:2px}
+.mhint{font-size:.8em;color:#999;margin-top:4px}
+
+/* ── LETTER BUTTONS ── */
+.lq{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee;font-size:.93em}
+.lq:last-child{border-bottom:none}
+.lq .qn{font-weight:700;min-width:28px;flex-shrink:0}
+.lq .qt{flex:1}
+.lbtns{display:flex;gap:4px;flex-shrink:0}
+.lb{width:34px;height:34px;border:2px solid #ccc;border-radius:4px;background:#fff;font-weight:700;font-size:.87em;cursor:pointer;transition:all .12s}
+.lb:hover{border-color:var(--accent);color:var(--accent)}
+.lb.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.lb.ok{background:var(--ok-bd)!important;border-color:var(--ok-bd)!important;color:#fff!important}
+.lb.err{background:var(--err-bd)!important;border-color:var(--err-bd)!important;color:#fff!important}
+.abc-box{border:1.5px solid #ccc;border-radius:4px;padding:10px 16px;background:#fff;margin:12px 0;display:inline-block;font-size:.93em}
+.abc-box div{display:flex;gap:10px;margin:3px 0}
+.abc-box strong{min-width:20px}
+
+/* ── NOTES BOX ── */
+.nbox{border:1.5px solid #ccc;border-radius:6px;padding:18px 20px;background:#fff;margin:12px 0}
+.nbox .nt{font-weight:700;margin:14px 0 6px}
+.nbox .nt:first-child{margin-top:0}
+.uline{font-size:.93em;font-weight:600;text-decoration:underline;margin:10px 0 4px}
+.nul{list-style:none;padding:0;font-size:.93em;line-height:2.1}
+.nul li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.nul li::before{content:'•';flex-shrink:0}
+
+/* ── CLOTHES BOX ── */
+.cbox-wrap{border:1.5px solid #ccc;border-radius:4px;padding:16px 20px;background:#fff;margin:12px 0}
+.cbox-title{font-weight:700;text-align:center;margin-bottom:10px}
+.cul{list-style:none;padding:0 0 0 10px;font-size:.93em;line-height:2.3}
+.cul li{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+
+/* ── PERSISTENT HIGHLIGHT ── */
+.hl{background:#fef08a;border-radius:2px;cursor:pointer;transition:background .12s}
+.hl:hover{background:#fde047;outline:1.5px dashed #ca8a04}
+
+/* ── BOTTOM NAV ── */
+.bnav{flex-shrink:0;background:#fff;border-top:1px solid #ddd;height:52px;display:flex;align-items:center;padding:0 10px;z-index:100;gap:7px}
+.nscroll{flex:1;overflow-x:auto;display:flex;align-items:center;scrollbar-width:none;-ms-overflow-style:none}
+.nscroll::-webkit-scrollbar{display:none}
+.ngrp{display:flex;align-items:center;gap:2px;padding:0 8px;border-right:1px solid #e5e7eb;flex-shrink:0}
+.ngrp:last-child{border-right:none}
+.nlbl{font-size:.73em;font-weight:700;color:#374151;white-space:nowrap;margin-right:4px}
+.npill{display:inline-flex;align-items:center;justify-content:center;width:var(--pill);height:var(--pill);border-radius:50%;font-size:.7em;font-weight:600;cursor:pointer;border:none;background:#f0f0f0;color:#444;transition:all .12s;flex-shrink:0}
+.npill:hover{background:#e0e0e0}
+.npill.on{box-shadow:0 0 0 2px #1a1a1a;background:#fff;color:#1a1a1a}
+.npill.ans{background:#1a1a1a;color:#fff}
+.npill.ok{background:#16a34a;color:#fff}
+.npill.err{background:#dc2626;color:#fff}
+.sub-btn{background:var(--accent);color:#fff;border:none;padding:7px 18px;border-radius:999px;font-size:.87em;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s;flex-shrink:0}
+.sub-btn:hover{background:#1446b8}
+.sub-btn:disabled{background:#9ca3af;cursor:default}
+.arws{display:flex;gap:4px;flex-shrink:0}
+.arw{width:36px;height:36px;border-radius:50%;border:none;background:#1a1a1a;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.arw:hover{background:#334155}
+.arw:disabled{background:#d1d5db;cursor:default}
+
+/* ── RESULTS MODAL ── */
+.res-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;overflow-y:auto;padding:24px 16px}
+.res-overlay.hidden{display:none}
+.res-box{background:#fff;border-radius:10px;max-width:720px;margin:0 auto;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+.res-hd{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #e5e7eb}
+.res-hd h2{font-size:1.2em;font-weight:700;color:#1e293b}
+.res-close{background:none;border:none;font-size:1.4em;cursor:pointer;color:#666;line-height:1;padding:4px 8px;border-radius:4px;transition:background .12s}
+.res-close:hover{background:#f3f4f6;color:#333}
+.res-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.res-card{border:1.5px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.res-card-hd{background:#f8f9fa;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.87em;color:#1e293b}
+.res-badge{background:var(--red);color:#fff;padding:3px 11px;border-radius:999px;font-size:.8em;font-weight:700;white-space:nowrap;flex-shrink:0;margin-left:10px}
+.res-badge.mid{background:#d97706}
+.res-badge.good{background:#16a34a}
+.rtbl{width:100%;border-collapse:collapse;font-size:.87em}
+.rtbl th{padding:8px 12px;border-bottom:2px solid #e5e7eb;text-align:left;font-weight:600;color:#374151;background:#fafafa}
+.rtbl td{padding:7px 12px;border-bottom:1px solid #f3f4f6;color:#374151}
+.rtbl tr:last-child td{border-bottom:none}
+.err-row{background:#fff5f5}
+.ok-row{background:#f0fdf4}
+.res-correct{color:#16a34a;font-weight:600}
+.tick{color:#16a34a;font-weight:700;font-size:1.1em}
+.cross{color:#dc2626;font-weight:700;font-size:1.1em}
+.res-total{text-align:center;padding:14px;font-size:1em;border-top:2px solid #e5e7eb;color:#1e293b}
+.res-total strong{font-size:1.4em;color:var(--accent)}
+
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--border);gap:12px;flex-shrink:0;background:#fff}
+.logo{background:#e4002b;color:#fff;font-weight:900;letter-spacing:.5px;padding:3px 8px;border-radius:3px;font-size:14px}
+.ttl{text-transform:uppercase;letter-spacing:.5px;font-size:15px}
+.right{display:flex;align-items:center;gap:12px}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}#score{font-weight:700;font-size:14px}
+header button{font:inherit;cursor:pointer;border:1px solid var(--border);background:#fff;color:#1a1a1a;border-radius:6px;padding:6px 12px}
+header button:hover{background:#f5f5f5}
+header .primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:700}header .primary:disabled{opacity:.5;cursor:default}
+header .ib{border:0;background:transparent;padding:6px;display:flex;border-radius:50%}header .ib svg{width:18px;height:18px;fill:currentColor;display:block}
+.wrap{position:relative;flex:1;min-height:0;display:flex}.wrap .main{flex:1}
+.fz{position:absolute;top:10px;right:26px;z-index:5;display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.12);overflow:hidden}
+.fz button{border:0;background:transparent;color:#1a1a1a;font-weight:700;padding:6px 11px;font-size:13px;cursor:pointer}.fz button:hover{background:#e8e8e8}
+.fzb{display:none}.fz.open .fzb{display:flex}
+.banner .b-part{display:none}
+mark{background:#ffe94d;color:#111;cursor:pointer;border-radius:2px}
+#pop{position:fixed;z-index:50;display:none;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:6px;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#pop button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#1a1a1a;font:inherit;font-size:12px;font-weight:700;padding:4px 9px;border-radius:4px;cursor:pointer}
+#pop button:hover{background:#f2f2f2}
+#pop .dot{width:11px;height:11px;border-radius:50%;background:#ffe94d;border:1px solid rgba(0,0,0,.3);display:block}
+
+.ngrp{gap:4px;padding:0 12px}
+.nlbl{border:0;background:#f0f0f0;color:#1a1a1a;font:inherit;font-size:.8em;font-weight:700;white-space:nowrap;padding:7px 16px;border-radius:999px;cursor:pointer;margin-right:8px;transition:background .12s}
+.nlbl:hover{background:#e2e2e2}
+.nlbl.on{background:#1a1a1a;color:#fff}
+.npill{cursor:pointer}
+.npill.on{box-shadow:none;background:#f0f0f0;color:#444}
+.npill.on.ans,.npill.ans{background:#1a1a1a;color:#fff}
+/* ── AUDIO PLAYER (one recording per part) ── */
+.player{display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--border);background:#fff;flex-shrink:0;flex-wrap:wrap}
+.player .pl-lbl{font-weight:700;font-size:.87em;white-space:nowrap}
+.player audio{flex:1;min-width:220px;height:36px}
+.player .pl-auto{display:flex;align-items:center;gap:6px;font-size:.8em;color:var(--muted);white-space:nowrap;cursor:pointer}
+</style></head><body>
+<header><div style="display:flex;align-items:center;gap:12px"><span class="logo">IELTS</span><b class="ttl">PART <span id="pn">1</span></b></div>
+<div class="right"><span id="score"></span><span id="timer">40:00</span><button id="tg" class="ib" title="Start / Pause" aria-label="Start or pause timer"></button><button class="primary" id="sub-btn" onclick="if(confirm('Submit your answers?'))submitAll()">Submit</button></div></header>
+<div class="banner"><div class="b-part" id="b-part"></div><div class="b-instr" id="b-instr">Listen and answer questions 1–10.</div></div>
+<div class="player"><span class="pl-lbl" id="pl-lbl">Section 1 audio</span><audio id="aud" controls preload="metadata" src="section-1.mp3"></audio><label class="pl-auto"><input type="checkbox" id="pl-auto" checked> Play the next section automatically</label></div>
+<div class="wrap"><div class="fz"><span class="fzb"><button data-d="-1" title="Smaller">A−</button><button data-d="1" title="Bigger">A+</button></span><button class="aa" title="Text size">Aa</button></div>
+<div class="main" id="main-scroll"><div class="inner">
+<div class="pg active" id="page-1">
+    <div class="blk">
+      <div class="blk-hd">Questions 1–6</div>
+      <div class="blk-inst">Complete the table below.</div>
+      <div class="blk-note">Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div>
+      <div class="blk-title">Beechen Festival</div>
+      <table class="tbl">
+        <thead><tr><th>Date</th><th>Time</th><th>Activity</th><th>Place</th><th>Comments</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>June 19th</td><td>7 p.m.</td>
+            <td><span class="eg">Example</span><strong>Concert</strong></td>
+            <td>the&nbsp;<span class="qb">1</span><input class="bi" id="q1" data-q="1" style="width:82px" autocomplete="off"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>June 20th</td>
+            <td><span class="qb">2</span><input class="bi" id="q2" data-q="2" style="width:52px" autocomplete="off">&nbsp;p.m.</td>
+            <td>tour</td>
+            <td>meet at the&nbsp;<span class="qb">3</span><input class="bi" id="q3" data-q="3" style="width:80px" autocomplete="off"></td>
+            <td>includes a visit to an old flour mill</td>
+          </tr>
+          <tr>
+            <td>June 21st</td><td>all day</td>
+            <td>children’s&nbsp;<span class="qb">4</span><input class="bi" id="q4" data-q="4" style="width:80px" autocomplete="off">&nbsp;competition</td>
+            <td>Beechen Community Centre</td>
+            <td>bring a&nbsp;<span class="qb">5</span><input class="bi" id="q5" data-q="5" style="width:70px" autocomplete="off"></td>
+          </tr>
+          <tr>
+            <td>June 21st</td><td>evening</td><td>fireworks</td>
+            <td>by the&nbsp;<span class="qb">6</span><input class="bi" id="q6" data-q="6" style="width:70px" autocomplete="off"></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <hr class="sec-div">
+    <div class="blk">
+      <div class="blk-hd">Questions 7–10</div>
+      <div class="blk-inst">Complete the notes below.</div>
+      <div class="blk-note">Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div>
+      <ul class="nlist">
+        <li>This year, activities end by&nbsp;<span class="qb">7</span><input class="bi" id="q7" data-q="7" style="width:54px" autocomplete="off">&nbsp;p.m.</li>
+        <li>There won’t be any&nbsp;<span class="qb">8</span><input class="bi" id="q8" data-q="8" style="width:90px" autocomplete="off">&nbsp;in the town centre this year.</li>
+        <li>The festival’s web address is www.<span class="qb">9</span><input class="bi" id="q9" data-q="9" style="width:74px" autocomplete="off">.com</li>
+        <li>Festival organisers would like to receive&nbsp;<span class="qb">10</span><input class="bi" id="q10" data-q="10" style="width:90px" autocomplete="off">&nbsp;online.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 2 · PART 2 · Q11–20 ══ -->
+  <div class="pg" id="page-2">
+    <div class="blk">
+      <div class="blk-hd">Questions 11–14</div>
+      <div class="blk-inst">Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</div>
+      <div class="blk-title">Walking Holiday</div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">11</span><span>Approximately how many passengers does the ferry hold?</span></div>
+        <div class="mopt" data-q="11" data-val="A" onclick="pickMCQ(11,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>160</span></div>
+        <div class="mopt" data-q="11" data-val="B" onclick="pickMCQ(11,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>600</span></div>
+        <div class="mopt" data-q="11" data-val="C" onclick="pickMCQ(11,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>2000</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">12</span><span>Which items should the tourists pack in a separate bag?</span></div>
+        <div class="mopt" data-q="12" data-val="A" onclick="pickMCQ(12,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>food</span></div>
+        <div class="mopt" data-q="12" data-val="B" onclick="pickMCQ(12,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>reading material</span></div>
+        <div class="mopt" data-q="12" data-val="C" onclick="pickMCQ(12,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>medicines</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">13</span><span>The hostel in La Vega de Liebana has</span></div>
+        <div class="mopt" data-q="13" data-val="A" onclick="pickMCQ(13,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>good washing facilities.</span></div>
+        <div class="mopt" data-q="13" data-val="B" onclick="pickMCQ(13,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>a games room.</span></div>
+        <div class="mopt" data-q="13" data-val="C" onclick="pickMCQ(13,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>a number of single bedrooms.</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">14</span><span>Residents at the hostel are not allowed to</span></div>
+        <div class="mopt" data-q="14" data-val="A" onclick="pickMCQ(14,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>take furniture out of the hostel building.</span></div>
+        <div class="mopt" data-q="14" data-val="B" onclick="pickMCQ(14,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>enter the hostel after a certain time.</span></div>
+        <div class="mopt" data-q="14" data-val="C" onclick="pickMCQ(14,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>smoke in the hostel gardens.</span></div>
+      </div>
+    </div>
+    <hr class="sec-div">
+    <div class="blk">
+      <div class="blk-hd">Questions 15–17</div>
+      <div class="blk-inst">Complete the notes below.</div>
+      <div class="blk-note">Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</div>
+      <div class="cbox-wrap">
+        <div class="cbox-title">Clothes and equipment</div>
+        <p style="font-size:.93em;margin-bottom:8px">Bring:</p>
+        <ul class="cul">
+          <li>boots with thick soles</li>
+          <li>spare&nbsp;<span class="qb">15</span><input class="bi" id="q15" data-q="15" style="width:80px" autocomplete="off"></li>
+          <li>light waterproofs</li>
+          <li>suncream: strength –&nbsp;<span class="qb">16</span><input class="bi" id="q16" data-q="16" style="width:100px" autocomplete="off"></li>
+          <li>a&nbsp;<span class="qb">17</span><input class="bi" id="q17" data-q="17" style="width:80px" autocomplete="off">&nbsp;folder for map, etc.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="blk">
+      <div class="blk-hd">Questions 18–20</div>
+      <div class="blk-inst">Choose <strong>THREE</strong> letters, <strong>A–G</strong>.</div>
+      <p style="font-size:.93em;margin:8px 0 10px">Which <strong>THREE</strong> of the following features of the area in Spain does the speaker talk about?</p>
+      <div class="multi-wrap" id="mw-1820">
+        <div class="copt" data-group="1820" data-val="A" onclick="toggleMulti(this,'1820','A')"><div class="ckbox"></div><span class="oltr">A</span><span>altitude</span></div>
+        <div class="copt" data-group="1820" data-val="B" onclick="toggleMulti(this,'1820','B')"><div class="ckbox"></div><span class="oltr">B</span><span>coastline</span></div>
+        <div class="copt" data-group="1820" data-val="C" onclick="toggleMulti(this,'1820','C')"><div class="ckbox"></div><span class="oltr">C</span><span>economy</span></div>
+        <div class="copt" data-group="1820" data-val="D" onclick="toggleMulti(this,'1820','D')"><div class="ckbox"></div><span class="oltr">D</span><span>rainfall</span></div>
+        <div class="copt" data-group="1820" data-val="E" onclick="toggleMulti(this,'1820','E')"><div class="ckbox"></div><span class="oltr">E</span><span>temperatures</span></div>
+        <div class="copt" data-group="1820" data-val="F" onclick="toggleMulti(this,'1820','F')"><div class="ckbox"></div><span class="oltr">F</span><span>vegetation</span></div>
+        <div class="copt" data-group="1820" data-val="G" onclick="toggleMulti(this,'1820','G')"><div class="ckbox"></div><span class="oltr">G</span><span>wildlife</span></div>
+      </div>
+      <p class="mhint" id="mhint-1820">Select exactly 3 options &nbsp;·&nbsp; 0 selected</p>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 3 · PART 3 · Q21–30 ══ -->
+  <div class="pg" id="page-3">
+    <div class="blk">
+      <div class="blk-hd">Questions 21–24</div>
+      <div class="blk-inst">Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</div>
+      <div class="blk-title">Peer Assessment</div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">21</span><span>Sally says many students see peer assessment as</span></div>
+        <div class="mopt" data-q="21" data-val="A" onclick="pickMCQ(21,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>a way for tutors to save time.</span></div>
+        <div class="mopt" data-q="21" data-val="B" onclick="pickMCQ(21,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>a useful learning tool.</span></div>
+        <div class="mopt" data-q="21" data-val="C" onclick="pickMCQ(21,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>a valuable form of assessment.</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">22</span><span>What do Steve and Sally agree is an advantage of peer assessment?</span></div>
+        <div class="mopt" data-q="22" data-val="A" onclick="pickMCQ(22,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>It’s more reliable than self-assessment.</span></div>
+        <div class="mopt" data-q="22" data-val="B" onclick="pickMCQ(22,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>It increases students’ self-awareness.</span></div>
+        <div class="mopt" data-q="22" data-val="C" onclick="pickMCQ(22,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>It builds rapport between students.</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">23</span><span>If the peer assessment marks seem incorrect,</span></div>
+        <div class="mopt" data-q="23" data-val="A" onclick="pickMCQ(23,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>students should mark the assignments again.</span></div>
+        <div class="mopt" data-q="23" data-val="B" onclick="pickMCQ(23,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>the tutor should check those assignments.</span></div>
+        <div class="mopt" data-q="23" data-val="C" onclick="pickMCQ(23,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>the marking criteria should be rewritten.</span></div>
+      </div>
+      <div class="mcq-item">
+        <div class="mcq-stem"><span class="qn">24</span><span>How were the presentations in the research project marked?</span></div>
+        <div class="mopt" data-q="24" data-val="A" onclick="pickMCQ(24,'A',this)"><div class="orb"></div><span class="oltr">A</span><span>Students and lecturers marked all the presentations.</span></div>
+        <div class="mopt" data-q="24" data-val="B" onclick="pickMCQ(24,'B',this)"><div class="orb"></div><span class="oltr">B</span><span>Students chose which presentations they wanted to mark.</span></div>
+        <div class="mopt" data-q="24" data-val="C" onclick="pickMCQ(24,'C',this)"><div class="orb"></div><span class="oltr">C</span><span>Lecturers marked a selection of presentations.</span></div>
+      </div>
+    </div>
+    <hr class="sec-div">
+    <div class="blk">
+      <div class="blk-hd">Questions 25–30</div>
+      <div class="blk-inst">How did the following categories of student markers compare with the rest of the group when marking student presentations?</div>
+      <div class="blk-note" style="margin-top:4px">Write the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>, next to questions 25–30.</div>
+      <div class="abc-box">
+        <div><strong>A</strong><span>They gave higher marks.</span></div>
+        <div><strong>B</strong><span>They gave lower marks.</span></div>
+        <div><strong>C</strong><span>Their marks were not significantly different.</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <p style="font-weight:700;font-size:.93em;margin-bottom:10px">Categories of student markers</p>
+        <div class="lq"><span class="qn">25</span><span class="qt">male students marking female presenters</span><div class="lbtns"><button class="lb" data-q="25" data-val="A" onclick="pickLetter(25,'A',this)">A</button><button class="lb" data-q="25" data-val="B" onclick="pickLetter(25,'B',this)">B</button><button class="lb" data-q="25" data-val="C" onclick="pickLetter(25,'C',this)">C</button></div></div>
+        <div class="lq"><span class="qn">26</span><span class="qt">female students marking male presenters</span><div class="lbtns"><button class="lb" data-q="26" data-val="A" onclick="pickLetter(26,'A',this)">A</button><button class="lb" data-q="26" data-val="B" onclick="pickLetter(26,'B',this)">B</button><button class="lb" data-q="26" data-val="C" onclick="pickLetter(26,'C',this)">C</button></div></div>
+        <div class="lq"><span class="qn">27</span><span class="qt">female students marking female presenters</span><div class="lbtns"><button class="lb" data-q="27" data-val="A" onclick="pickLetter(27,'A',this)">A</button><button class="lb" data-q="27" data-val="B" onclick="pickLetter(27,'B',this)">B</button><button class="lb" data-q="27" data-val="C" onclick="pickLetter(27,'C',this)">C</button></div></div>
+        <div class="lq"><span class="qn">28</span><span class="qt">younger students marking older presenters</span><div class="lbtns"><button class="lb" data-q="28" data-val="A" onclick="pickLetter(28,'A',this)">A</button><button class="lb" data-q="28" data-val="B" onclick="pickLetter(28,'B',this)">B</button><button class="lb" data-q="28" data-val="C" onclick="pickLetter(28,'C',this)">C</button></div></div>
+        <div class="lq"><span class="qn">29</span><span class="qt">students marking presenters from a different university</span><div class="lbtns"><button class="lb" data-q="29" data-val="A" onclick="pickLetter(29,'A',this)">A</button><button class="lb" data-q="29" data-val="B" onclick="pickLetter(29,'B',this)">B</button><button class="lb" data-q="29" data-val="C" onclick="pickLetter(29,'C',this)">C</button></div></div>
+        <div class="lq"><span class="qn">30</span><span class="qt">students who had helped set criteria</span><div class="lbtns"><button class="lb" data-q="30" data-val="A" onclick="pickLetter(30,'A',this)">A</button><button class="lb" data-q="30" data-val="B" onclick="pickLetter(30,'B',this)">B</button><button class="lb" data-q="30" data-val="C" onclick="pickLetter(30,'C',this)">C</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 4 · PART 4 · Q31–40 ══ -->
+  <div class="pg" id="page-4">
+    <div class="blk">
+      <div class="blk-hd">Questions 31–40</div>
+      <div class="blk-inst">Complete the notes below.</div>
+      <div class="blk-note">Write <strong>ONE WORD ONLY</strong> for each answer.</div>
+      <div class="nbox">
+        <div class="blk-title" style="margin-top:0">Bislama – The Pidgin English Language of Vanuatu</div>
+        <div class="nt">Languages in Vanuatu</div>
+        <table class="tbl" style="margin-bottom:12px">
+          <tbody>
+            <tr>
+              <td rowspan="4" style="font-weight:600;width:130px;vertical-align:middle">Local languages:</td>
+              <td>Actively spoken languages:</td><td style="width:44px;text-align:right">81</td>
+            </tr>
+            <tr><td>Declining languages:</td><td style="text-align:right">17</td></tr>
+            <tr><td><span class="qb">31</span><input class="bi" id="q31" data-q="31" style="width:90px" autocomplete="off">&nbsp;languages</td><td style="text-align:right">8</td></tr>
+            <tr><td style="font-weight:700">Total:</td><td style="text-align:right;font-weight:700">106</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.93em;line-height:2.1">Foreign languages: English is used in the&nbsp;<span class="qb">32</span><input class="bi" id="q32" data-q="32" style="width:98px" autocomplete="off">&nbsp;system</p>
+        <div class="nt">Bislama</div>
+        <ul class="nul">
+          <li>It is spoken by 90% of the population today.</li>
+          <li>In the past this language was described as&nbsp;<span class="qb">33</span><input class="bi" id="q33" data-q="33" style="width:86px" autocomplete="off"></li>
+        </ul>
+        <div class="nt">History of Bislama</div>
+        <ul class="nul">
+          <li>Around 1800 it was used as a common language on many ships.</li>
+          <li>After 1860 Vanuatu people worked in Australian&nbsp;<span class="qb">34</span><input class="bi" id="q34" data-q="34" style="width:100px" autocomplete="off"></li>
+          <li>After 1950 people moved to the&nbsp;<span class="qb">35</span><input class="bi" id="q35" data-q="35" style="width:68px" autocomplete="off"></li>
+        </ul>
+        <div class="nt">Description of Bislama</div>
+        <div class="uline">General</div>
+        <ul class="nul">
+          <li>Bislama should be called a&nbsp;<span class="qb">36</span><input class="bi" id="q36" data-q="36" style="width:100px" autocomplete="off">&nbsp;pidgin.</li>
+        </ul>
+        <div class="uline">Vocabulary</div>
+        <ul class="nul">
+          <li>Most words come from English.</li>
+          <li>Words such as “from” may have more&nbsp;<span class="qb">37</span><input class="bi" id="q37" data-q="37" style="width:92px" autocomplete="off">&nbsp;in Bislama.</li>
+          <li>Less than 10% of words are of&nbsp;<span class="qb">38</span><input class="bi" id="q38" data-q="38" style="width:76px" autocomplete="off">&nbsp;origin.</li>
+          <li>Pacific words describe the natural world and also local&nbsp;<span class="qb">39</span><input class="bi" id="q39" data-q="39" style="width:88px" autocomplete="off"></li>
+        </ul>
+        <div class="uline">Grammar</div>
+        <ul class="nul">
+          <li>It is based on Vanuatu languages.</li>
+          <li>The word “long” acts as an important&nbsp;<span class="qb">40</span><input class="bi" id="q40" data-q="40" style="width:104px" autocomplete="off">&nbsp;in Bislama.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div></div></div>
+<nav class="bnav"><div class="nscroll" id="nscroll"></div>
+<div class="arws"><button class="arw" id="arw-p" onclick="goNav(-1)" disabled>&#8592;</button><button class="arw" id="arw-n" onclick="goNav(1)">&#8594;</button></div></nav>
+<div class="res-overlay hidden" id="res-overlay"><div class="res-box"><div class="res-hd"><h2>Test Results</h2><button class="res-close" onclick="closeResults()">&#x2715;</button></div><div class="res-body" id="res-body"></div><div class="res-total" id="res-total"></div></div></div>
+<script>
+'use strict';
+
+/* ── ANSWER KEY (all lowercase for comparison) ── */
+const KEY={
+  1:'theatre',2:'4.30',3:'station',4:'cooking',5:'plate',6:'river',
+  7:'11.15',8:'parking',9:'events',10:'feedback',
+  11:'C',12:'B',13:'A',14:'B',
+  15:'socks',16:'total block',17:'plastic',
+  21:'A',22:'B',23:'B',24:'A',
+  25:'B',26:'C',27:'C',28:'A',29:'C',30:'B',
+  31:'extinct',32:'education',33:'broken',34:'plantation',35:'city',
+  36:'developed',37:'meanings',38:'french',39:'culture',40:'preposition'
+};
+const MULTI_KEY=['A','F','G'];
+const MCQ_QS=[11,12,13,14,21,22,23,24];
+const LTR_QS=[25,26,27,28,29,30];
+const TEXT_QS=[1,2,3,4,5,6,7,8,9,10,15,16,17,31,32,33,34,35,36,37,38,39,40];
+const MULTI_QNS=[18,19,20];
+const PART_Q=[[1,10],[11,20],[21,30],[31,40]];
+const BANNERS=[
+  {lbl:'Part 1',ins:'Listen and answer questions 1–10.'},
+  {lbl:'Part 2',ins:'Listen and answer questions 11–20.'},
+  {lbl:'Part 3',ins:'Listen and answer questions 21–30.'},
+  {lbl:'Part 4',ins:'Listen and answer questions 31–40.'},
+];
+
+let cur=0,uAns={},multiSel=[],done=false;
+
+/* normalise: trim, lowercase, colon→period */
+function norm(s){return String(s).trim().toLowerCase().replace(/:/g,'.')}
+
+/* ── MCQ ── */
+function pickMCQ(q,val,el){
+  if(done)return;
+  document.querySelectorAll(`.mopt[data-q="${q}"]`).forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');uAns[q]=val;renderNav();
+}
+
+/* ── MULTI-SELECT ── */
+function toggleMulti(el,group,val){
+  if(done)return;
+  if(el.classList.contains('sel')){el.classList.remove('sel');multiSel=multiSel.filter(v=>v!==val);}
+  else{if(multiSel.length>=3)return;el.classList.add('sel');multiSel.push(val);}
+  const h=document.getElementById('mhint-1820');
+  if(h)h.textContent=`Select exactly 3 options · ${multiSel.length} selected`;
+  renderNav();
+}
+
+/* ── LETTER BUTTONS ── */
+function pickLetter(q,val,el){
+  if(done)return;
+  document.querySelectorAll(`.lb[data-q="${q}"]`).forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');uAns[q]=val;renderNav();
+}
+
+/* ── NAV ── */
+function goNav(dir){
+  const n=cur+dir;if(n<0||n>3)return;
+  document.getElementById(`page-${cur+1}`).classList.remove('active');
+  cur=n;document.getElementById(`page-${cur+1}`).classList.add('active');
+  document.getElementById('main-scroll').scrollTop=0;
+  updateBanner();renderNav();
+}
+function goPage(idx){
+  if(idx===cur)return;
+  document.getElementById(`page-${cur+1}`).classList.remove('active');
+  cur=idx;document.getElementById(`page-${cur+1}`).classList.add('active');
+  document.getElementById('main-scroll').scrollTop=0;
+  updateBanner();renderNav();
+}
+function updateBanner(){
+  syncAudio();
+  document.getElementById('pn').textContent=cur+1;
+  document.getElementById('b-instr').textContent=BANNERS[cur].ins;
+}
+
+/* ── ANSWERED? ── */
+function isAns(q){
+  if(MULTI_QNS.includes(q))return multiSel.length===3;
+  if(MCQ_QS.includes(q)||LTR_QS.includes(q))return uAns[q]!=null;
+  const el=document.getElementById(`q${q}`);return el&&el.value.trim().length>0;
+}
+
+/* ── PILL CLASS ── */
+function pillCls(q,pi){
+  if(!done){return (pi===cur?'npill on':'npill')+(isAns(q)?' ans':'');}
+  let ok=false;
+  if(MULTI_QNS.includes(q)){ok=multiSel.includes(MULTI_KEY[MULTI_QNS.indexOf(q)]);}
+  else if(MCQ_QS.includes(q)||LTR_QS.includes(q)){ok=uAns[q]===KEY[q];}
+  else{const el=document.getElementById(`q${q}`);ok=el&&norm(el.value)===norm(KEY[q]);}
+  return ok?'npill ok':'npill err';
+}
+
+/* ── JUMP TO QUESTION ── */
+function jumpQ(q,pi){
+  goPage(pi);
+  setTimeout(()=>{
+    let el=MULTI_QNS.includes(q)?document.getElementById('mw-1820'):(document.getElementById(`q${q}`)||document.querySelector(`[data-q="${q}"]`));
+    if(!el)return;
+    (el.closest('.mcq-item,.lq,li')||el).scrollIntoView({block:'center',behavior:'smooth'});
+    if(el.tagName==='INPUT')el.focus({preventScroll:true});
+  },60);
+}
+/* ── RENDER NAV ── */
+function renderNav(){
+  document.getElementById('arw-p').disabled=(cur===0);
+  document.getElementById('arw-n').disabled=(cur===3);
+  const sc=document.getElementById('nscroll');sc.innerHTML='';
+  [0,1,2,3].forEach(pi=>{
+    const grp=document.createElement('div');grp.className='ngrp';
+    const lbl=document.createElement('button');lbl.className='nlbl'+(pi===cur?' on':'');lbl.textContent=`Part ${pi+1}`;lbl.onclick=()=>goPage(pi);grp.appendChild(lbl);
+    const[f,t]=PART_Q[pi];
+    for(let q=f;q<=t;q++){
+      const btn=document.createElement('button');
+      btn.className=pillCls(q,pi);btn.textContent=q;btn.title=`Question ${q}`;btn.onclick=()=>jumpQ(q,pi);grp.appendChild(btn);
+    }
+    sc.appendChild(grp);
+  });
+  setTimeout(()=>{
+    const first=sc.querySelectorAll('.ngrp')[cur]?.querySelector('.nlbl.on');
+    if(first)first.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  },60);
+}
+
+/* ── GET RESULT ── */
+function getResult(q){
+  if(MULTI_QNS.includes(q)){
+    const cl=MULTI_KEY[MULTI_QNS.indexOf(q)];
+    return{userVal:multiSel.length?multiSel.join(', '):'—',correctVal:cl,isOk:multiSel.includes(cl)};
+  }
+  if(MCQ_QS.includes(q)||LTR_QS.includes(q)){
+    const uv=uAns[q]||'—';return{userVal:uv,correctVal:KEY[q],isOk:uAns[q]===KEY[q]};
+  }
+  const el=document.getElementById(`q${q}`);
+  const uv=el?el.value.trim():'';
+  const cv=KEY[q].toString();
+  /* case-insensitive comparison via norm() */
+  return{userVal:uv||'—',correctVal:cv,isOk:norm(uv)===norm(cv)};
+}
+
+/* ── SUBMIT ── */
+function submitAll(){
+  if(done)return;done=true;
+  document.getElementById('sub-btn').disabled=true;
+  let total=0;
+
+  /* Text inputs — case-insensitive via norm() */
+  TEXT_QS.forEach(q=>{
+    const el=document.getElementById(`q${q}`);if(!el)return;
+    const ok=norm(el.value)===norm(KEY[q].toString());
+    el.classList.add(ok?'ok':'err');el.disabled=true;if(ok)total++;
+  });
+
+  /* MCQ */
+  MCQ_QS.forEach(q=>{
+    document.querySelectorAll(`.mopt[data-q="${q}"]`).forEach(o=>{
+      o.classList.remove('sel');
+      if(o.dataset.val===KEY[q])o.classList.add('ok');
+      else if(o.dataset.val===uAns[q])o.classList.add('err');
+    });
+    if(uAns[q]===KEY[q])total++;
+  });
+
+  /* Multi Q18-20 */
+  document.querySelectorAll('.copt[data-group="1820"]').forEach(el=>{
+    const v=el.dataset.val;el.classList.remove('sel');
+    if(MULTI_KEY.includes(v))el.classList.add('ok');
+    else if(multiSel.includes(v))el.classList.add('err');
+  });
+  MULTI_KEY.forEach(v=>{if(multiSel.includes(v))total++;});
+
+  /* Letter buttons */
+  LTR_QS.forEach(q=>{
+    document.querySelectorAll(`.lb[data-q="${q}"]`).forEach(b=>{
+      b.classList.remove('sel');
+      if(b.dataset.val===KEY[q])b.classList.add('ok');
+      else if(b.dataset.val===uAns[q])b.classList.add('err');
+    });
+    if(uAns[q]===KEY[q])total++;
+  });
+
+  renderNav();buildResults(total);
+  document.getElementById('res-overlay').classList.remove('hidden');
+}
+
+/* ── BUILD RESULTS ── */
+function buildResults(total){
+  const body=document.getElementById('res-body');body.innerHTML='';
+  const parts=[
+    {name:'Beechen Festival',qs:[1,2,3,4,5,6,7,8,9,10]},
+    {name:'Walking Holiday',qs:[11,12,13,14,15,16,17,18,19,20]},
+    {name:'Peer Assessment',qs:[21,22,23,24,25,26,27,28,29,30]},
+    {name:'Bislama – Pidgin English Language of Vanuatu',qs:[31,32,33,34,35,36,37,38,39,40]},
+  ];
+  parts.forEach((p,pi)=>{
+    let ps=0;
+    const rows=p.qs.map(q=>{const r=getResult(q);if(r.isOk)ps++;return{...r,q}});
+    const pct=Math.round(ps/p.qs.length*100);
+    const bc=pct>=75?'res-badge good':pct>=50?'res-badge mid':'res-badge';
+    const card=document.createElement('div');card.className='res-card';
+    card.innerHTML=`
+      <div class="res-card-hd">
+        <span>Part ${pi+1} – ${p.name} (Q${p.qs[0]}–${p.qs[p.qs.length-1]})</span>
+        <span class="${bc}">${ps}/${p.qs.length} (${pct}%)</span>
+      </div>
+      <table class="rtbl">
+        <thead><tr><th>Q</th><th>Your Answer</th><th>Correct</th><th></th></tr></thead>
+        <tbody>${rows.map(r=>`
+          <tr class="${r.isOk?'ok-row':'err-row'}">
+            <td><strong>${r.q}</strong></td>
+            <td>${r.userVal}</td>
+            <td class="res-correct">${r.correctVal}</td>
+            <td>${r.isOk?'<span class="tick">✓</span>':'<span class="cross">✗</span>'}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    body.appendChild(card);
+  });
+  const pct=Math.round(total/40*100);
+  const band=total>=39?'9.0':total>=37?'8.5':total>=35?'8.0':total>=32?'7.5':total>=30?'7.0':total>=26?'6.5':total>=23?'6.0':total>=18?'5.5':total>=16?'5.0':total>=13?'4.5':'4.0';
+  document.getElementById('res-total').innerHTML=`Total Score: <strong>${total}/40</strong> &nbsp;(${pct}%)<br>Estimated Band: <strong>${band}</strong>`;
+  document.getElementById('score').textContent=`Score: ${total}/40 · Band ${band}`;
+  document.getElementById('timer').textContent='Finished';document.getElementById('tg').disabled=true;
+}
+function closeResults(){document.getElementById('res-overlay').classList.add('hidden')}
+
+/* ── TEXT SIZE ── */
+const mainEl=document.getElementById('main-scroll');let fsz=15;
+document.querySelectorAll('.aa').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{fsz=Math.min(22,Math.max(12,fsz+2*b.dataset.d));mainEl.style.fontSize=fsz+'px'});
+/* ── TIMER ── */
+let sec=2400,run=false;const tEl=document.getElementById('timer'),tg=document.getElementById('tg');
+const showT=()=>{tEl.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`};
+setInterval(()=>{if(done||!run)return;sec--;showT();if(sec<=0)submitAll()},1000);showT();
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+tg.innerHTML=PLAY;tg.onclick=()=>{if(done)return;run=!run;tg.innerHTML=run?PAUSE:PLAY};
+/* ── HIGHLIGHT (select text, then press the yellow Highlight button) ── */
+function hl(root){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);if(!root.contains(r.commonAncestorContainer))return;
+const nodes=[];const ca=r.commonAncestorContainer;
+if(ca.nodeType==3)nodes.push(ca);else{const w=document.createTreeWalker(ca,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(r.intersectsNode(n)&&n.parentNode.tagName!='MARK'&&!n.parentNode.closest('input,.res,button'))nodes.push(n)}}
+nodes.forEach(n=>{const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.length;if(a>=b||!n.data.slice(a,b).trim())return;
+const t=n.splitText(a);t.splitText(b-a);const m=document.createElement('mark');t.parentNode.replaceChild(m,t);m.append(t)});s.removeAllRanges()}
+const pop=document.createElement('div');pop.id='pop';document.body.append(pop);
+function pm(rect,label,fn){pop.innerHTML='';const b=document.createElement('button');
+if(label==='Highlight')b.innerHTML='<i class="dot"></i>Highlight';else b.textContent=label;
+b.onmousedown=e=>e.preventDefault();b.onclick=()=>{fn();pop.style.display='none'};pop.append(b);pop.style.display='block';
+pop.style.left=Math.max(50,Math.min(innerWidth-50,rect.left+rect.width/2))+'px';pop.style.top=Math.max(4,rect.top-34)+'px'}
+function menu(){const s=getSelection();if(!s.rangeCount||s.isCollapsed||!s.toString().trim())return;const r=s.getRangeAt(0);if(!mainEl.contains(r.commonAncestorContainer))return;pm(r.getBoundingClientRect(),'Highlight',()=>hl(mainEl))}
+mainEl.addEventListener('mouseup',()=>setTimeout(menu,10));mainEl.addEventListener('touchend',()=>setTimeout(menu,300));
+mainEl.addEventListener('click',ev=>{const m=ev.target.closest('mark');if(m&&getSelection().isCollapsed)pm(m.getBoundingClientRect(),'Clear',()=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})});
+document.addEventListener('mousedown',e=>{if(!pop.contains(e.target))pop.style.display='none'});
+mainEl.addEventListener('scroll',()=>pop.style.display='none');
+
+/* ── AUDIO: each part has its own recording ── */
+const aud=document.getElementById('aud');
+function syncAudio(){
+  const want=`section-${cur+1}.mp3`;
+  document.getElementById('pl-lbl').textContent=`Section ${cur+1} audio`;
+  if(aud.getAttribute('src')===want)return;
+  const wasPlaying=!aud.paused;
+  aud.setAttribute('src',want);aud.load();
+  if(wasPlaying)aud.play().catch(()=>{});
+}
+aud.addEventListener('ended',()=>{
+  if(cur<3&&document.getElementById('pl-auto').checked){goPage(cur+1);aud.play().catch(()=>{});}
+});
+/* starting the audio also starts the exam timer */
+aud.addEventListener('play',()=>{if(!run&&!done){run=true;tg.innerHTML=PAUSE}});
+
+/* ── INIT ── */
+document.querySelectorAll('.bi').forEach(el=>el.addEventListener('input',renderNav));
+renderNav();updateBanner();
+</script></body></html>

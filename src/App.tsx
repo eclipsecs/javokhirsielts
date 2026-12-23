@@ -20,6 +20,7 @@ import { activityData } from './content/activity';
 import type { ActivityEntry } from './content/activity';
 import sentenceMiningImage from './content/images/sentence-mining.png';
 import rtb9Image from './content/images/rtb9-img.png';
+import { readingFiles, listeningFiles } from './content/practice';
 import { Wordmark, SunIcon, Note, LogoMark, posterSvg, posterHue, coverStyle } from './brand';
 
 export interface Resource {
@@ -297,6 +298,7 @@ export default function App() {
   const [showResources, setShowResources] = useState<boolean>(false);
   const [showActivities, setShowActivities] = useState<boolean>(false);
   const [showSpeaking, setShowSpeaking] = useState<boolean>(false);
+  const [showPractice, setShowPractice] = useState<boolean>(false);
   const [selectedActivityDate, setSelectedActivityDate] = useState<string | undefined>(
     () => Object.keys(activityData).sort().reverse()[0]
   );
@@ -321,6 +323,7 @@ export default function App() {
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
       setShowSpeaking(path === 'speaking');
+      setShowPractice(path === 'practice');
       setCurrentSlug(path && articles.find(a => a.slug === path) ? path : null);
     };
     window.addEventListener('popstate', applyPath);
@@ -339,9 +342,19 @@ export default function App() {
     setShowResources(false);
     setShowActivities(false);
     setShowSpeaking(true);
+    setShowPractice(false);
     go('/speaking');
   };
+  const navigateToPractice = () => {
+    setCurrentSlug(null);
+    setShowResources(false);
+    setShowActivities(false);
+    setShowSpeaking(false);
+    setShowPractice(true);
+    go('/practice');
+  };
   const navigate = (slug: string | null) => {
+    setShowPractice(false);
     setShowResources(false);
     setShowActivities(false);
     setCurrentSlug(slug);
@@ -557,11 +570,12 @@ export default function App() {
           <nav
             aria-label="Main"
             className={`topnav flex gap-1 md:ml-auto order-3 md:order-none w-full md:w-auto justify-between md:justify-end ${
-              !showResources && !showActivities && !showSpeaking && !currentSlug ? 'invisible max-md:hidden' : ''
+              !showResources && !showActivities && !showSpeaking && !showPractice && !currentSlug ? 'invisible max-md:hidden' : ''
             }`}
           >
             <button onClick={() => navigate(null)} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</button>
             <a href="/speaking" onClick={e => { e.preventDefault(); navigateToSpeaking(); }} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
+            <a href="/practice" onClick={e => { e.preventDefault(); navigateToPractice(); }} className="brush" aria-current={showPractice ? 'page' : undefined}>Reading &amp; Listening</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -580,6 +594,61 @@ export default function App() {
                   <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the speaking practice…</p>}>
                     <SpeakingPage />
                   </Suspense>
+                </motion.div>
+              ) : showPractice ? (
+                /* ======================================== READING & LISTENING */
+                <motion.div key="practice" {...pageMotion} className="max-w-4xl">
+                  <BackButton onClick={() => navigate(null)} />
+                  <header className="mb-12">
+                    <p className="kick">Practice tests</p>
+                    <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold leading-[1.12] tracking-[-0.01em] mb-5 flex items-center gap-4">
+                      <Emoji code="1f4da" className="w-[1em] h-[1em]" /> Reading &amp; Listening
+                    </h1>
+                    <p className="font-head font-semibold text-[clamp(19px,2.2vw,24px)] leading-[1.4] text-ink-300 max-w-[34em]">
+                      Full practice tests and audio, ready to open or download.
+                    </p>
+                  </header>
+                  <div className="flex flex-col gap-12">
+                    {([
+                      { e: '1f4d6', t: 'Reading', files: readingFiles },
+                      { e: '1f3a7', t: 'Listening', files: listeningFiles },
+                    ]).map(sec => (
+                      <section key={sec.t} aria-labelledby={`sec-${sec.t}`}>
+                        <h2 id={`sec-${sec.t}`} className="text-ink-400 font-semibold text-base mb-3.5 flex items-center gap-2">
+                          {sec.t} <Emoji code={sec.e} />
+                          {sec.files.length > 0 && <span className="text-ink-300 font-normal">· {sec.files.length}</span>}
+                        </h2>
+                        {sec.files.length === 0 ? (
+                          <div className="flex items-center gap-[15px] min-h-16 rounded-xl border border-dashed border-body-500 px-4 py-3">
+                            <span className="emoji-tile" aria-hidden="true"><Emoji code={sec.e} className="w-[27px] h-[27px]" /></span>
+                            <span className="flex flex-col gap-0.5">
+                              <span className="text-lg font-medium leading-snug text-ink-800">Coming soon</span>
+                              <small className="text-[14.5px] leading-snug text-ink-300">{sec.t} tests will appear here once they’re uploaded.</small>
+                            </span>
+                          </div>
+                        ) : (
+                          <ul className="flex flex-col">
+                            {sec.files.map(f => {
+                              const audio = /\.(mp3|m4a|wav|ogg)$/i.test(f.file);
+                              return (
+                                <li key={f.file} className="flex flex-col gap-2 py-2">
+                                  <a href={f.file} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-[15px] min-h-16">
+                                    <span className="emoji-tile" aria-hidden="true"><Emoji code={sec.t === 'Listening' ? '1f4e2' : /\.html?$/i.test(f.file) ? '1f4f0' : '1f4c4'} className="w-[27px] h-[27px]" /></span>
+                                    <span className="flex flex-col items-start gap-0.5">
+                                      <span className="brush text-lg font-medium leading-snug text-ink-800">{f.title}</span>
+                                      {f.note && <small className="text-[14.5px] leading-snug text-ink-300">{f.note}</small>}
+                                    </span>
+                                    {/\.html?$/i.test(f.file) ? <ArrowUpRight className="w-4 h-4 ml-auto text-ink-300" aria-label="Opens in a new tab" /> : <Download className="w-4 h-4 ml-auto text-ink-300" aria-label="Open or download" />}
+                                  </a>
+                                  {audio && <audio controls preload="none" src={f.file} className="w-full max-w-md ml-[79px]" />}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </section>
+                    ))}
+                  </div>
                 </motion.div>
               ) : showResources ? (
                 /* ======================================== FILES */
@@ -783,6 +852,7 @@ export default function App() {
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
                           { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
+                          { e: '1f4da', t: 'Reading & Listening', d: 'Practice tests and audio', href: '/practice', on: navigateToPractice },
                           { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
                           { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
                           { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
