@@ -143,13 +143,10 @@ function Divider({ children }: { children: React.ReactNode }) {
   );
 }
 
-function BackButton({ onClick, label = 'Back to home' }: { onClick: () => void; label?: string }) {
+function BackButton({ onClick, label = 'Home' }: { onClick: () => void; label?: string }) {
   return (
-    <button
-      onClick={onClick}
-      className="flex items-center gap-2 text-base text-ink-400 hover:text-brand transition-colors mb-10 group cursor-pointer"
-    >
-      <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+    <button onClick={onClick} className="back-btn mb-10 cursor-pointer" aria-label={`Back to ${label.toLowerCase()}`}>
+      <span className="back-btn-ic" aria-hidden="true"><ArrowLeft className="w-[15px] h-[15px]" strokeWidth={2.4} /></span>
       {label}
     </button>
   );

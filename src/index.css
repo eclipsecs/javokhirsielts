@@ -407,3 +407,21 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 
 /* larger emoji tile for the article header */
 .emoji-tile.emoji-tile-lg { width: 64px; height: 64px; border-radius: 16px; }
+
+/* Back button: a soft pill with the arrow in its own circle */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 5px 16px 5px 5px; border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: var(--ink-800);
+  background: var(--body-800); border: 1px solid var(--body-600);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.back-btn-ic {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
+  background: var(--body-900); border: 1px solid var(--body-600); color: var(--ink-800);
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.back-btn:hover { border-color: var(--ink-400); box-shadow: 0 2px 0 var(--body-600); transform: translateY(-1px); }
+.back-btn:hover .back-btn-ic { background: var(--accent); border-color: var(--accent); color: #16181d; transform: translateX(-2px); }
+.back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.back-btn:active { transform: translateY(0); box-shadow: none; }
