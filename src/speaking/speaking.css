@@ -439,3 +439,4 @@
 @media (max-width:700px){.sp #v-part .p3q h2{font-size:20px;gap:12px}.sp .p3q .ph{padding:16px 0 16px 40px}.sp .p3q .ph::before{left:0}}
 .sp .post.pin b{font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;font-size:13px;display:flex;align-items:center;gap:6px}
 .sp .post.pin b::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 22%,transparent)}
+.sp .ti img.em[src*="/icons/p3/"]{width:36px;height:36px;filter:drop-shadow(0 2px 2px light-dark(#1a2b5a22,#0006))}
