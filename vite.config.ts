@@ -15,6 +15,15 @@ export default defineConfig(({mode}) => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // the Part 3 book is a file of its own; naming it SpeakingPage-… keeps it behind the
+          // Speaking passcode (netlify/edge-functions/platform-lock.ts locks /assets/SpeakingPage-*)
+          chunkFileNames: (c) => (c.name.includes('part3-book') ? 'assets/SpeakingPage-part3-[hash].js' : 'assets/[name]-[hash].js'),
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

@@ -1,0 +1,4 @@
+# Built files carry a fingerprint in their names (index-Cw5mh_qS.js), so a new build gets new names:
+# browsers may keep them for good and never ask again.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -23,16 +23,28 @@ const gated = <T,>(load: () => Promise<T>, path: string) => () => load().then(
     return new Promise<T>(() => {});
   },
 );
-const loadSpeaking = gated(() => import('./speaking/SpeakingPage'), '/speaking');
-const SpeakingPage = lazy(loadSpeaking);
-const loadWriting = gated(() => import('./writing/WritingPage'), '/writing');
-const WritingPage = lazy(loadWriting);
-// warming up on hover must never redirect, so it uses the plain import and ignores a refusal
-const preloadWriting = () => { import('./writing/WritingPage').catch(() => {}); };
+/**
+ * A page loaded on demand. Once its file is in, React gets it at once (a thenable that answers
+ * immediately), so no "Loading…" fallback appears: React 19 keeps a shown fallback up for at
+ * least 300 ms, which made an already-downloaded platform wait for nothing.
+ */
+function onDemand<T extends { default: React.ComponentType<any> }>(load: () => Promise<T>, path: string) {
+  let mod: T | undefined;
+  const fetch = () => load().then(m => (mod = m));
+  const Page = lazy(() => (mod ? ({ then: (ok: (m: T) => void) => ok(mod!) } as unknown as Promise<T>) : gated(fetch, path)()));
+  // warming up (hover, click, or landing on the address) must never redirect: a refusal is ignored
+  const warm = () => { if (!mod) fetch().catch(() => {}); };
+  return [Page, warm] as const;
+}
+const [SpeakingPage, preloadSpeaking] = onDemand(() => import('./speaking/SpeakingPage'), '/speaking');
+const [WritingPage, preloadWriting] = onDemand(() => import('./writing/WritingPage'), '/writing');
 const loadMarkdown = () => import('./Markdown');
 const Markdown = lazy(loadMarkdown);
-/** Start fetching the Speaking Platform as soon as someone points at a link to it, so it opens instantly. */
-const preloadSpeaking = () => { import('./speaking/SpeakingPage').catch(() => {}); };
+// opened straight on a platform's address: fetch it now, while React is still starting
+if (typeof window !== 'undefined') {
+  if (window.location.pathname === '/speaking') preloadSpeaking();
+  else if (window.location.pathname === '/writing') preloadWriting();
+}
 /** Props for an in-site link: a plain click stays in the app; cmd/ctrl/shift/middle click opens a new tab as usual. */
 const inApp = (href: string, go: () => void) => ({
   href,
@@ -368,11 +380,13 @@ const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }
 );
 
 export default function App() {
-  const [currentSlug, setCurrentSlug] = useState<string | null>(null);
-  const [showResources, setShowResources] = useState<boolean>(false);
-  const [showActivities, setShowActivities] = useState<boolean>(false);
-  const [showSpeaking, setShowSpeaking] = useState<boolean>(false);
-  const [showWriting, setShowWriting] = useState<boolean>(false);
+  // read the address once, so the first render is already the right page
+  const [startPath] = useState(() => (typeof window === 'undefined' ? '' : window.location.pathname.replace('/', '')));
+  const [currentSlug, setCurrentSlug] = useState<string | null>(() => (startPath && articles.find(a => a.slug === startPath) ? startPath : null));
+  const [showResources, setShowResources] = useState<boolean>(startPath === 'essential');
+  const [showActivities, setShowActivities] = useState<boolean>(startPath === 'activities');
+  const [showSpeaking, setShowSpeaking] = useState<boolean>(startPath === 'speaking');
+  const [showWriting, setShowWriting] = useState<boolean>(startPath === 'writing');
   const [selectedActivityDate, setSelectedActivityDate] = useState<string | undefined>(
     () => Object.keys(activityData).sort().reverse()[0]
   );
@@ -391,12 +405,13 @@ export default function App() {
   }, [darkMode]);
 
   // Handle browser back button + initial route
+  // the address the app is showing; kept up to date by go() too, so Back from a page opened by a click is seen
+  const lastPath = useRef(typeof window === 'undefined' ? '/' : window.location.pathname);
   useEffect(() => {
-    let last = window.location.pathname;
     const applyPath = () => {
       // Back or Forward off the speaking app: load the page afresh, as go() does, so its listeners go with it
-      if (last === '/speaking' && window.location.pathname !== '/speaking') { window.location.reload(); return; }
-      last = window.location.pathname;
+      if (lastPath.current === '/speaking' && window.location.pathname !== '/speaking') { window.location.reload(); return; }
+      lastPath.current = window.location.pathname;
       const path = window.location.pathname.replace('/', '');
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
@@ -413,6 +428,7 @@ export default function App() {
     // The speaking app keeps its own listeners, so leaving it loads the next page afresh
     if (window.location.pathname === '/speaking' && path !== '/speaking') { window.location.assign(path); return; }
     window.history.pushState({}, '', path);
+    lastPath.current = path;
     window.scrollTo(0, 0);
   };
   useEffect(() => {
@@ -421,6 +437,7 @@ export default function App() {
   }, []);
 
   const navigateToSpeaking = () => {
+    preloadSpeaking();
     setCurrentSlug(null);
     setShowResources(false);
     setShowActivities(false);
@@ -429,6 +446,7 @@ export default function App() {
     go('/speaking');
   };
   const navigateToWriting = () => {
+    preloadWriting();
     setCurrentSlug(null);
     setShowResources(false);
     setShowActivities(false);
@@ -676,7 +694,7 @@ export default function App() {
 
         <main className="w-full flex justify-center pt-12 md:pt-16 pb-24">
           <div className="mx-auto max-w-[1280px] w-full px-4 md:px-6">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {showWriting ? (
                 <motion.div key="writing" {...pageMotion}>
                   <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the writing platform…</p>}>

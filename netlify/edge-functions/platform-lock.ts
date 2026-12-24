@@ -71,7 +71,16 @@ export default async function platformLock(req: Request, context: Context) {
   if (!code) return isFile ? new Response('Locked', { status: 401 }) : gate(platform, url, 'This platform is not open yet.', 503);
 
   const good = await token(platform, code);
-  if (same(cookie(req, COOKIE), good)) return context.next();
+  if (same(cookie(req, COOKIE), good)) {
+    if (!isFile) return context.next();
+    // an unlocked platform file: the student's browser may keep it (its name changes with every build),
+    // but 'private' stops any shared cache on the way from storing it for people without the passcode
+    const res = await context.next();
+    if (!res.ok) return res;
+    const headers = new Headers(res.headers);
+    headers.set('cache-control', 'private, max-age=31536000, immutable');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  }
   if (isFile) return new Response('Locked', { status: 401, headers: { 'cache-control': 'no-store' } });
 
   if (req.method === 'POST') {

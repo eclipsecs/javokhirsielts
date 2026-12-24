@@ -185,7 +185,8 @@ const kb=o=>{const rw=r=>`<div class="p3r">${r.map(y=>`<div class="ph"><b><span>
 const P3={};txt('dP').split(/^\?/m).slice(1).forEach(b=>{const l=b.trim().split('\n');P3[l[0].trim()]=pk(l.slice(1))});
 const kit=q=>{const o=P3[q];return o?`<details class="p3k" open><summary>Ideas, vocabulary and grammar</summary>${kb(o)}</details>`:''};
 /* the Part 3 book (#part3): topics with every question; a question starting with ! is an examiner follow-up */
-const BK=txt('dB').split(/^@/m).slice(1).map(b=>{const[h,...r]=b.split(/^\?/m),[e,n,g]=h.trim().split('|');return{e,n,g,q:r.map(x=>{const l=x.trim().split('\n'),o=pk(l.slice(1));o.f=l[0][0]==='!';o.t=l[0].replace(/^!/,'').trim();return o})}});
+// the Part 3 book is its own file (part3-book.txt): fetched when Part 3 opens, or quietly once the app is idle
+let BK=null,bkp=null;const loadBK=()=>bkp||(bkp=import('./part3-book.txt?raw').then(m=>{BK=m.default.trim().split(/^@/m).slice(1).map(b=>{const[h,...r]=b.split(/^\?/m),[e,n,g]=h.trim().split('|');return{e,n,g,q:r.map(x=>{const l=x.trim().split('\n'),o=pk(l.slice(1));o.f=l[0][0]==='!';o.t=l[0].replace(/^!/,'').trim();return o})}});return BK}).catch(e=>{bkp=null;throw e}));
 const bico=c=>`<svg class="em" aria-hidden="true"><use href="#e-${c}"/></svg>`;
 // 3D icons for Part 3 topics; a topic without one keeps its emoji
 const P3IC={Jobs:'jobs','Music Events':'music-events'},tico=x=>P3IC[x.n]?`<img class="em" src="/img/icons/p3/${P3IC[x.n]}.webp?v=1" alt="" aria-hidden="true">`:bico(x.e);
@@ -265,9 +266,10 @@ document.addEventListener('input',e=>{if(e.target.id==='pf')lim=12},true);
 
 /* routes */
 let jump=null,seen=0;
-function route(){stop();const v=location.hash.slice(1)||'home',m=v.match(/^topic-(\d+)$/);
+function route(){if(!document.getElementById('v-home'))return; // the platform is not on screen (the visitor left it): nothing to update
+stop();const v=location.hash.slice(1)||'home',m=v.match(/^topic-(\d+)$/);
  document.querySelectorAll('#hd a').forEach(a=>a.getAttribute('href')==='#'+(m?'topics':/^words-/.test(v)?'chunks':/^part3-/.test(v)?'part3':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(m&&T[m[1]-1]){const q=jump;jump=null;t=m[1]-1;q?step(...q):openT(t)}else if(v==='part3'){p3list();show('v-part')}else if(/^part3-\d+$/.test(v)&&BK[v.slice(6)-1]){p3topic(+v.slice(6));show('v-part')}else if(/^part-\d$/.test(v)){part(+v.slice(5));show('v-part')}else if(v==='topics'){board();show('v-topics')}else if(v==='questions'){if(!$('ql').innerHTML)list();show('v-q')}else if(v==='phrases'){book();show('v-p')}else if(/^words-[1-9]$/.test(v)){words(+v.slice(6));show('v-part')}else if(v==='chunks'){chunks();show('v-c')}else{home();show('v-home')}backTo(v);scrollTo(0,0)}
+ if(m&&T[m[1]-1]){const q=jump;jump=null;t=m[1]-1;q?step(...q):openT(t)}else if((v==='part3'||/^part3-\d+$/.test(v))&&!BK){$('v-part').innerHTML='<p class="lead p3wait">Opening Part 3…</p>';show('v-part');loadBK().then(()=>{if(location.hash.slice(1)===v)route()},()=>{$('v-part').innerHTML='<p class="lead">Part 3 could not load. Please check your connection and try again.</p>'})}else if(v==='part3'){p3list();show('v-part')}else if(/^part3-\d+$/.test(v)&&BK[v.slice(6)-1]){p3topic(+v.slice(6));show('v-part')}else if(/^part-\d$/.test(v)){part(+v.slice(5));show('v-part')}else if(v==='topics'){board();show('v-topics')}else if(v==='questions'){if(!$('ql').innerHTML)list();show('v-q')}else if(v==='phrases'){book();show('v-p')}else if(/^words-[1-9]$/.test(v)){words(+v.slice(6));show('v-part')}else if(v==='chunks'){chunks();show('v-c')}else{home();show('v-home')}backTo(v);scrollTo(0,0)}
 // where the back button leads from each page: a topic to Topics, a word group to Chunks, everything else to the platform's home
 let up=null;function backTo(v){up=/^topic-\d+$/.test(v)?['#topics','Topics']:/^part3-\d+$/.test(v)?['#part3','Part 3']:/^words-/.test(v)?['#chunks','Chunks']:v==='home'?null:['','Speaking'];$('sbk').hidden=!up;$('top').hidden=v==='home';$('sbk').classList.toggle('nar',/^topic-/.test(v));if(up){$('bkl').textContent=up[1];$('sbb').setAttribute('aria-label','Back to '+up[1])}}
 function goUp(){if(!up)return;if(up[0])location.hash=up[0];else{history.pushState(null,'',location.pathname+location.search);route()}}
@@ -383,6 +385,8 @@ mq.addEventListener('change',label);new MutationObserver(label).observe(document
 addEventListener('hashchange',route);document.querySelectorAll('#hd a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route()}));
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='find')board();if(i==='qf')list();if(i==='pf')book();if(i==='ps'){sec=e.target.value;$('pf').value='';book()}if(i==='notes'){notes[T[t].n+(cd||'')]=e.target.value;save()}});
 route();
+// fetch the Part 3 book in the background once things are quiet, so Part 3 opens instantly later
+setTimeout(()=>{(window.requestIdleCallback||(f=>f()))(()=>loadBK().catch(()=>{}))},2500);
 /* logo: hops now and then, when the page changes, and when you point at it */
 const lgs=$('lgs'),hop=()=>{if(document.hidden||lgs.classList.contains('hop'))return;lgs.classList.add('hop');setTimeout(()=>lgs.classList.remove('hop'),1250)};
 // once the entrance has played, switch it off so it does not replay after each hop
