@@ -189,7 +189,7 @@ const BK=txt('dB').split(/^@/m).slice(1).map(b=>{const[h,...r]=b.split(/^\?/m),[
 const bico=c=>`<svg class="em" aria-hidden="true"><use href="#e-${c}"/></svg>`;
 function p3list(){const nq=BK.reduce((n,x)=>n+x.q.length,0),sec=(g,h)=>{const w=BK.map((x,i)=>[x,i]).filter(([x])=>x.g===g);return w.length?`<section class="cg"><div class="gh"><h2>${h}</h2></div><div class="cgrid">${w.map(([x,i])=>`<a href="#part3-${i+1}" class="tc"><span class="ti" aria-hidden="true">${bico(x.e)}</span><span class="tn"><span>${x.n}</span><small>${x.q.length} questions</small></span></a>`).join('')}</div></section>`:''};
  $('v-part').innerHTML=`<div class="chd"><div><p class="kick">${BK.length} topics · ${nq} questions</p><h1><img class="em" src="/img/icons/part3.webp?v=1" alt="" aria-hidden="true"> Part 3</h1><p class="lead">Ideas to build your answer, natural vocabulary with Uzbek translations, and grammar structures for every question.</p></div></div>${sec('main','Main set')}${sec('extra','Extra set')}`}
-function p3topic(n){const x=BK[n-1],nb=(j,l)=>BK[j]?`<a class="go" href="#part3-${j+1}">${l}: ${BK[j].n}</a>`:'<span></span>';
+function p3topic(n){const x=BK[n-1],nb=(j,l)=>BK[j]?`<a class="p3b${l==='Next'?' nx':''}" href="#part3-${j+1}"><span class="p3a" aria-hidden="true">${l==='Next'?'→':'←'}</span><span class="ti" aria-hidden="true">${bico(BK[j].e)}</span><span class="p3t"><small>${l} topic</small><b>${BK[j].n}</b></span></a>`:'<span></span>';
  $('v-part').innerHTML=`<div class="chd"><div><p class="kick">Part 3 · Topic ${n} of ${BK.length}</p><h1>${bico(x.e)} ${x.n}</h1><p class="lead">${x.q.length} questions. Read the ideas, say the phrases aloud, then answer each question in your own words.</p></div></div>${x.q.map((o,j)=>`<article class="p3q"><h2><span class="p3n">${String(j+1).padStart(2,'0')}</span><span>${o.t}${o.f?' <em class="p3f">Examiner follow-up</em>':''}</span></h2>${kb(o)}</article>`).join('')}<nav class="p3nav" aria-label="Other topics">${nb(n-2,'Previous')}${nb(n,'Next')}</nav>`}
 const ID=[{n:'Everyday idioms',r:txt('dI').split('\n').map(y=>y.split('|'))},...SEC('dJ'),...G.map((g,i)=>({n:'From the topics: '+g,r:T.filter(x=>x.g===i).flatMap(x=>x.ids.map(v=>[v[0],v[1],dot(v[2])]))}))];
 const WD=T.map(x=>({n:x.n,r:x.w.map((w,i)=>[w[0],w[1],x.we[i]])}));
@@ -280,7 +280,7 @@ const steps=x=>(D[x.n]||[]).length,here=()=>{const i=STOPS.findIndex(y=>!full(y.
 const PH=['#2f7de1','#1689b8','#127f8c','#3b6fae','#2a9d8f','#1e5fbf','#4a64c4','#1c9ac9'],rn=s=>{const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
 let pid=0;
 // topics with their own illustrated poster; the name is still written on top (white, or the colour given after the picture)
-const PART={Family:'/img/posters/family.webp',Homes:'/img/posters/homes.webp','Older people and retirement':'/img/posters/older-people.webp','Pets and animals':'/img/posters/pets.webp',Happiness:'/img/posters/happiness.webp',Buildings:'/img/posters/buildings.webp',Neighbours:['/img/posters/neighbours.webp','#3d2f28'],Celebrities:'/img/posters/celebrities.webp'};
+const PART={'Part 3':'/img/posters/part3.webp?v=1',Family:'/img/posters/family.webp',Homes:'/img/posters/homes.webp','Older people and retirement':'/img/posters/older-people.webp','Pets and animals':'/img/posters/pets.webp',Happiness:'/img/posters/happiness.webp',Buildings:'/img/posters/buildings.webp',Neighbours:['/img/posters/neighbours.webp','#3d2f28'],Celebrities:'/img/posters/celebrities.webp'};
 // a small isometric city under the poster's name; k picks the city, dusk makes it a night one
 function poster(k,name,hue,dusk,big){let o='';const id='pg'+pid++,w=17,q=8.5;for(let r=0;r<4;r++)for(let c=0;c<4;c++){const s=rn(k*31+r*7+c*3+1),h=14+s*44*(1-(r+c)/14),x=75+(c-r)*w,y=132+(c+r)*q,P=(a,f)=>`<path d="M${a.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${f}"/>`,t=y-h;
  o+=P([[x-w+2,t],[x,t+q-1],[x,y+q-1],[x-w+2,y]],dusk?'#1b1c2c':'#d9d4df')+P([[x+w-2,t],[x,t+q-1],[x,y+q-1],[x+w-2,y]],dusk?'#272940':'#f0ecf2')+P([[x,t-q+1],[x+w-2,t],[x,t+q-1],[x-w+2,t]],s>.62?hue:dusk?'#3a3d5c':'#fff');
@@ -307,7 +307,7 @@ function cover(i,c){const h=PH[(i*3)%8],n=i%2,id='cv'+i;return`<svg viewBox="0 0
 function home(){
  $('hn').textContent=T.length;
  {// the road: warm up, all 92 topics in order, exam day
-  const end=(n,t,c,p)=>`<a class="post" href="#part-${p}"><span class="pv">${poster(p,n,c,p)}</span><b>${n}</b><small>${t}</small></a>`,all=[end('Warm up','Useful starters','#3aa0e8',0),...STOPS.map(tpost),end('Exam day','Mixed questions','#1a4f9c',9)];
+  const end=(n,t,c,p)=>`<a class="post" href="#part-${p}"><span class="pv">${poster(p,n,c,p)}</span><b>${n}</b><small>${t}</small></a>`,all=[`<a class="post pin" href="#part3"><span class="pv">${poster(0,'Part 3','#2f7de1',0)}</span><b>Important</b><small>Ideas, words and grammar</small></a>`,end('Warm up','Useful starters','#3aa0e8',0),...STOPS.map(tpost),end('Exam day','Mixed questions','#1a4f9c',9)];
   $('po1').innerHTML=all.join('')}
  if(!$('trks').innerHTML){// 21 phrases a day, mixed; a phrase comes back only after all the others have had their turn
   const all=new Map(PB.slice().reverse().flatMap(p=>p[1]).flatMap(x=>x.r).map(y=>[y[0],y])),days=LEARNT.length/21,day=Math.floor(Date.now()/864e5)%days;
