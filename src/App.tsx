@@ -348,7 +348,7 @@ const PIN_TAG = '<g class="pin-tag"><rect x="8" y="180" width="55" height="17" r
 const withPinTag = (svg: string) => svg.replace(/<\/svg>$/, PIN_TAG + '</svg>');
 
 /** home links drawn as 3D icons (public/img/icons) instead of Twemoji */
-const ICONS_3D = new Set(['writing-platform', 'telegram']);
+const ICONS_3D = new Set(['writing-platform', 'telegram', 'youtube', 'course-shop']);
 
 const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }) => (
   <img src={ICONS_3D.has(code) ? `/img/icons/${code}.webp` : `/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
@@ -876,7 +876,7 @@ export default function App() {
                           { e: 'writing-platform', t: 'Writing Platform', d: 'Task 1 and Task 2 lessons with band 8+ model answers', href: '/writing', on: navigateToWriting },
                           { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
                           { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
-                          { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
+                          { e: 'course-shop', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
                         ].map(x => {
                           const inner = (
                             <>
