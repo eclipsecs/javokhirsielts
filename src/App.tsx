@@ -13,6 +13,9 @@ import {
 import { articles } from './content/articles';
 const loadSpeaking = () => import('./speaking/SpeakingPage');
 const SpeakingPage = lazy(loadSpeaking);
+const loadWriting = () => import('./writing/WritingPage');
+const WritingPage = lazy(loadWriting);
+const preloadWriting = () => { void loadWriting(); };
 const loadMarkdown = () => import('./Markdown');
 const Markdown = lazy(loadMarkdown);
 /** Start fetching the Speaking Platform as soon as someone points at a link to it, so it opens instantly. */
@@ -353,6 +356,7 @@ export default function App() {
   const [showResources, setShowResources] = useState<boolean>(false);
   const [showActivities, setShowActivities] = useState<boolean>(false);
   const [showSpeaking, setShowSpeaking] = useState<boolean>(false);
+  const [showWriting, setShowWriting] = useState<boolean>(false);
   const [selectedActivityDate, setSelectedActivityDate] = useState<string | undefined>(
     () => Object.keys(activityData).sort().reverse()[0]
   );
@@ -381,6 +385,7 @@ export default function App() {
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
       setShowSpeaking(path === 'speaking');
+      setShowWriting(path === 'writing');
       setCurrentSlug(path && articles.find(a => a.slug === path) ? path : null);
     };
     window.addEventListener('popstate', applyPath);
@@ -403,22 +408,35 @@ export default function App() {
     setCurrentSlug(null);
     setShowResources(false);
     setShowActivities(false);
+    setShowWriting(false);
     setShowSpeaking(true);
     go('/speaking');
   };
+  const navigateToWriting = () => {
+    setCurrentSlug(null);
+    setShowResources(false);
+    setShowActivities(false);
+    setShowWriting(true);
+    go('/writing');
+    // already on the platform: tell it the #view went away, so it shows its home
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  };
   const navigate = (slug: string | null) => {
+    setShowWriting(false);
     setShowResources(false);
     setShowActivities(false);
     setCurrentSlug(slug);
     go(slug ? `/${slug}` : '/');
   };
   const navigateToResources = () => {
+    setShowWriting(false);
     setCurrentSlug(null);
     setShowActivities(false);
     setShowResources(true);
     go('/essential');
   };
   const navigateToActivities = () => {
+    setShowWriting(false);
     setCurrentSlug(null);
     setShowResources(false);
     setShowActivities(true);
@@ -624,11 +642,12 @@ export default function App() {
           <nav
             aria-label="Main"
             className={`topnav flex gap-1 md:ml-auto order-3 md:order-none w-full md:w-auto justify-between md:justify-end ${
-              !showResources && !showActivities && !showSpeaking && !currentSlug ? 'invisible max-md:hidden' : ''
+              !showResources && !showActivities && !showSpeaking && !showWriting && !currentSlug ? 'invisible max-md:hidden' : ''
             }`}
           >
             <a {...inApp('/', () => navigate(null))} className="brush cursor-pointer" aria-current={currentSlug ? 'page' : undefined}>Articles</a>
             <a {...inApp('/speaking', navigateToSpeaking)} onPointerEnter={preloadSpeaking} onFocus={preloadSpeaking} className="brush" aria-current={showSpeaking ? 'page' : undefined}>Speaking</a>
+            <a {...inApp('/writing', navigateToWriting)} onPointerEnter={preloadWriting} onFocus={preloadWriting} className="brush" aria-current={showWriting ? 'page' : undefined}>Writing</a>
           </nav>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -642,7 +661,13 @@ export default function App() {
         <main className="w-full flex justify-center pt-12 md:pt-16 pb-24">
           <div className="mx-auto max-w-[1280px] w-full px-4 md:px-6">
             <AnimatePresence mode="wait">
-              {showSpeaking ? (
+              {showWriting ? (
+                <motion.div key="writing" {...pageMotion}>
+                  <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the writing platform…</p>}>
+                    <WritingPage />
+                  </Suspense>
+                </motion.div>
+              ) : showSpeaking ? (
                 <motion.div key="speaking" {...pageMotion}>
                   <Suspense fallback={<p className="text-ink-300 py-24 text-center">Loading the speaking practice…</p>}>
                     <SpeakingPage />
@@ -845,6 +870,7 @@ export default function App() {
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
                           { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
+                          { e: '270d', t: 'Writing Platform', d: 'Task 1 and Task 2 lessons with band 8+ model answers', href: '/writing', on: navigateToWriting },
                           { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
                           { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
                           { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
@@ -859,7 +885,7 @@ export default function App() {
                             </>
                           );
                           return 'on' in x && x.on ? (
-                            <a key={x.t} href={x.href} onPointerEnter={x.href === '/speaking' ? preloadSpeaking : undefined} onFocus={x.href === '/speaking' ? preloadSpeaking : undefined} {...inApp(x.href, x.on!)} className="group flex items-center gap-[15px] min-h-16">{inner}</a>
+                            <a key={x.t} href={x.href} onPointerEnter={x.href === '/speaking' ? preloadSpeaking : x.href === '/writing' ? preloadWriting : undefined} onFocus={x.href === '/speaking' ? preloadSpeaking : x.href === '/writing' ? preloadWriting : undefined} {...inApp(x.href, x.on!)} className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           ) : (
                             <a key={x.t} href={x.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-[15px] min-h-16">{inner}</a>
                           );
