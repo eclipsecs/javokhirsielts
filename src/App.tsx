@@ -138,16 +138,6 @@ function timeAgo(dateStr: string) {
   return `${years} year${years === 1 ? '' : 's'} ago`;
 }
 
-const ordinal = (n: number) => {
-  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
-};
-function longDate(dateStr: string) {
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return dateStr;
-  return `${d.toLocaleDateString('en-US', { month: 'short' })} ${ordinal(d.getDate())} ${d.getFullYear()}`;
-}
-
 /**
  * A pinned page is a timeline of short notes. In its .md file each note starts with
  * "## Title" and a "date: Mon D, YYYY" line; anything above the first note is the intro.
@@ -177,10 +167,9 @@ function gapLabel(newer: string, older: string) {
 }
 
 function Shorts({ md }: { md: string }) {
-  const { intro, notes } = parseShorts(md);
+  const { notes } = parseShorts(md);
   return (
     <>
-      {intro && <p className="shorts-intro">{intro}</p>}
       <ol className="shorts">
         {notes.map((s, i) => {
           const gap = i > 0 ? gapLabel(notes[i - 1].date, s.date) : '';
@@ -199,6 +188,12 @@ function Shorts({ md }: { md: string }) {
   );
 }
 
+/** "Nov 28, 2026" */
+function pubDate(dateStr: string) {
+  const d = new Date(dateStr);
+  return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 /** "── LABEL ─────────" divider used for groups in the sidebar */
 function Divider({ children }: { children: React.ReactNode }) {
   return (
@@ -206,29 +201,6 @@ function Divider({ children }: { children: React.ReactNode }) {
       <span className="whitespace-nowrap">{children}</span>
       <span className="flex-1 h-px bg-body-600 ml-2" />
     </div>
-  );
-}
-
-function BackButton({ onClick, label = 'Home' }: { onClick: () => void; label?: string }) {
-  // Escape goes back too, unless someone is typing in a field
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key !== 'Escape' || e.defaultPrevented || t.closest('input, textarea, select, [contenteditable="true"]')) return;
-      onClick();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClick]);
-  return (
-    <button onClick={onClick} className="back-btn group mb-10 cursor-pointer" aria-label={`Back to ${label.toLowerCase()}`} aria-keyshortcuts="Escape">
-      <span className="back-btn-ic" aria-hidden="true"><ArrowLeft className="w-[18px] h-[18px]" strokeWidth={2.5} /></span>
-      <span className="flex flex-col items-start leading-none">
-        <small className="text-[12.5px] text-ink-300 mb-[5px]">Back to</small>
-        <span className="brush text-[16px] font-semibold text-ink-800">{label}</span>
-      </span>
-      <kbd className="back-btn-key max-md:hidden" aria-hidden="true">esc</kbd>
-    </button>
   );
 }
 
@@ -675,7 +647,6 @@ export default function App() {
               ) : showResources ? (
                 /* ======================================== FILES */
                 <motion.div key="resources" {...pageMotion} className="max-w-4xl">
-                  <BackButton onClick={() => navigate(null)} />
                   <header className="mb-12">
                     <p className="kick">Free downloads</p>
                     <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold leading-[1.12] tracking-[-0.01em] mb-5">Essential Files</h1>
@@ -797,7 +768,6 @@ export default function App() {
               ) : showActivities ? (
                 /* =================================== ACTIVITIES */
                 <motion.div key="activities" {...pageMotion} className="max-w-4xl">
-                  <BackButton onClick={() => navigate(null)} />
                   <header className="mb-12">
                     <p className="kick">What I’ve been up to</p>
                     <h1 className="font-head text-[clamp(36px,4.6vw,48px)] font-bold leading-[1.12] tracking-[-0.01em] mb-5">My Activities</h1>
@@ -932,43 +902,27 @@ export default function App() {
                 /* ====================================== ARTICLE */
                 <motion.div key="article" {...pageMotion}>
                   <div ref={progressRef} className="read-progress" aria-hidden="true" />
-                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_240px] gap-12 xl:gap-24">
-                    <div className="min-w-0 max-w-[720px]">
-                      <BackButton onClick={() => navigate(null)} />
-
+                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,720px)_minmax(0,1fr)] gap-12 xl:gap-16">
+                    <div className="min-w-0 w-full max-w-[720px] mx-auto lg:col-start-2">
                       <article ref={articleRef}>
+                        {currentArticle && (
+                          <header className="art-head">
+                            <p className="kick">{readMinutes(articleBody)} min read</p>
+                            <h1 className="art-title">
+                              <Emoji code={emojiFor(currentArticle.slug)} className="art-emoji" />
+                              {currentArticle.title}
+                            </h1>
+                            {(currentArticle.pinned ? parseShorts(articleBody).intro : currentArticle.description) && (
+                              <p className="art-sub">{currentArticle.pinned ? parseShorts(articleBody).intro : currentArticle.description}</p>
+                            )}
+                            <p className="art-pub"><span>Published</span><time>{pubDate(currentArticle.date)}</time></p>
+                          </header>
+                        )}
                         {currentArticle?.pinned ? (
-                          <>
-                            <h1 className="shorts-h1">{currentArticle.title}</h1>
-                            <Suspense fallback={<div className="min-h-[60vh]" />}>
-                              <Shorts md={articleBody} />
-                            </Suspense>
-                          </>
+                          <Suspense fallback={<div className="min-h-[60vh]" />}>
+                            <Shorts md={articleBody} />
+                          </Suspense>
                         ) : (<>
-                        <header className="mb-10">
-                          <div className="flex items-center gap-4 mb-7">
-                            <span className="emoji-tile emoji-tile-lg" aria-hidden="true">
-                              <Emoji code={emojiFor(currentArticle?.slug || '')} className="w-[34px] h-[34px]" />
-                            </span>
-                            <span className="flex flex-col">
-                              <span className="kick !mb-0 !text-[13px]">Article</span>
-                              <span className="text-[15px] text-ink-300">{readMinutes(articleBody)} min read</span>
-                            </span>
-                          </div>
-                          <h1 className="font-head text-[clamp(34px,4.6vw,52px)] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 text-ink-800">
-                            {currentArticle?.title}
-                          </h1>
-                          {currentArticle && (
-                            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] text-ink-300">
-                              <time>{longDate(currentArticle.date)}</time>
-                              <span aria-hidden="true">·</span>
-                              <span>{timeAgo(currentArticle.date)}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>by Umerov Javokhir</span>
-                            </p>
-                          )}
-                        </header>
-                        <div className="h-px bg-body-600 mb-10" />
 
                         <div className="markdown-content">
                           <Suspense fallback={<div className="min-h-[60vh]" />}>
@@ -1011,13 +965,8 @@ export default function App() {
                       )}
                     </div>
 
-                    <aside className="hidden lg:block">
+                    <aside className="hidden lg:block max-w-[240px]">
                       <div className="sticky top-8 flex flex-col gap-10 pt-[68px]">
-                        {currentArticle && (
-                          <div className="post pointer-events-none w-[150px]" aria-hidden="true">
-                            <span className="pv" dangerouslySetInnerHTML={{ __html: posterSvg(currentIndex, currentArticle.title, posterHue(currentIndex), currentArticle.slug) }} />
-                          </div>
-                        )}
                         {articleHeadings.length > 1 && (
                           <nav aria-label="On this page">
                             <p className="kick !text-[13px] !mb-3">On this page</p>
@@ -1036,12 +985,6 @@ export default function App() {
                             </ul>
                           </nav>
                         )}
-                        <button
-                          onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}
-                          className="self-start inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-800 transition-colors cursor-pointer"
-                        >
-                          <ArrowLeft className="w-4 h-4 rotate-90" /> Back to top
-                        </button>
                       </div>
                     </aside>
                   </div>

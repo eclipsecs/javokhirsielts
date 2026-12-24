@@ -139,6 +139,8 @@ export interface Article {
   date: string;
   slug: string;
   content?: string;
+  /** One or two sentences shown in grey under the title on the article page. */
+  description?: string;
   isNew?: boolean;
   image?: string;
   /** Pinned pieces come first in All articles, in the order listed, with a pin on the poster. */
