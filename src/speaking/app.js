@@ -265,6 +265,8 @@ const steps=x=>(D[x.n]||[]).length,here=()=>{const i=STOPS.findIndex(y=>!full(y.
 /* home */
 const PH=['#2f7de1','#1689b8','#127f8c','#3b6fae','#2a9d8f','#1e5fbf','#4a64c4','#1c9ac9'],rn=s=>{const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
 let pid=0;
+// topics with their own illustrated poster; the name is still written on top (white, or the colour given after the picture)
+const PART={Family:'/img/posters/family.webp',Homes:'/img/posters/homes.webp','Older people and retirement':'/img/posters/older-people.webp','Pets and animals':'/img/posters/pets.webp',Happiness:'/img/posters/happiness.webp',Buildings:'/img/posters/buildings.webp',Neighbours:['/img/posters/neighbours.webp','#3d2f28'],Celebrities:'/img/posters/celebrities.webp'};
 // a small isometric city under the poster's name; k picks the city, dusk makes it a night one
 function poster(k,name,hue,dusk,big){let o='';const id='pg'+pid++,w=17,q=8.5;for(let r=0;r<4;r++)for(let c=0;c<4;c++){const s=rn(k*31+r*7+c*3+1),h=14+s*44*(1-(r+c)/14),x=75+(c-r)*w,y=132+(c+r)*q,P=(a,f)=>`<path d="M${a.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${f}"/>`,t=y-h;
  o+=P([[x-w+2,t],[x,t+q-1],[x,y+q-1],[x-w+2,y]],dusk?'#1b1c2c':'#d9d4df')+P([[x+w-2,t],[x,t+q-1],[x,y+q-1],[x+w-2,y]],dusk?'#272940':'#f0ecf2')+P([[x,t-q+1],[x+w-2,t],[x,t+q-1],[x-w+2,t]],s>.62?hue:dusk?'#3a3d5c':'#fff');
@@ -272,6 +274,7 @@ function poster(k,name,hue,dusk,big){let o='';const id='pg'+pid++,w=17,q=8.5;for
  if(on)o+=`<path d="${on}" fill="${dusk?'#ffd27a':hue}"/>`;if(off)o+=`<path d="${off}" fill="#0002"/>`}
  const L=[];for(const x of name.toUpperCase().split(' ')){const l=L[L.length-1];l&&(l+' '+x).length<=12?L[L.length-1]+=' '+x:L.push(x)}
  const f=Math.min(big?40:L.length>2?16:22,178/Math.max(...L.map(l=>l.length)));
+ const art=[].concat(PART[name]||[]);if(art[0])return`<svg viewBox="0 0 150 206" aria-hidden="true"><image href="${art[0]}" width="150" height="206" preserveAspectRatio="xMidYMid slice"/><g font-family="Inter,sans-serif" font-weight="800" fill="${art[1]||'#fff'}" text-anchor="middle" letter-spacing="-.5">${L.map((l,i)=>`<text x="75" y="${(big?42:26)+i*(f+1)}" font-size="${f.toFixed(1)}">${l}</text>`).join('')}</g></svg>`;
  return`<svg viewBox="0 0 150 206" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${hue}"/><stop offset="1" stop-color="${dusk?'#12131f':'#eaf3ff'}"/></linearGradient></defs><path fill="url(#${id})" d="M0 0h150v206H0z"/><circle cx="${(28+rn(k+5)*94).toFixed(1)}" cy="${(L.length>2?84:76+rn(k+8)*10).toFixed(1)}" r="${dusk?11:L.length>2?14:17}" fill="${dusk?'#fff3d0':'#ffffffb0'}"/>${o}<g font-family="Inter,sans-serif" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="-.5">${L.map((l,i)=>`<text x="75" y="${(big?42:26)+i*(f+1)}" font-size="${f.toFixed(1)}">${l}</text>`).join('')}</g></svg>`}
 // one topic as a poster; it opens that topic and nothing else
 const tpost=y=>{const i=STOPS.indexOf(y),n=y.x.n;return`<a class="post${full(n)?' ok':''}" href="#topic-${y.j+1}"><span class="pv">${poster(100+i,n,PH[(y.k+i)%8],i%2)}</span><b>${n}</b></a>`};
