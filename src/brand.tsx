@@ -90,7 +90,7 @@ const POSTER_IMAGE: Record<string, string> = {
 const POSTER_ART: Record<string, string> = {
   'addiction-and-brain': '/img/posters/addiction.svg',
   'coherent-paragraph': '/img/posters/coherent.svg',
-  'about-me': '/img/posters/about.svg',
+  'about-me': '/img/posters/about-me.webp',
   'my-ielts-score': '/img/posters/ielts-score.svg',
   'my-career': '/img/posters/career.svg',
   'coming-soon-1': '/img/posters/soon-1.svg',

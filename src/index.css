@@ -498,3 +498,17 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 }
 /* the shelf without its panel: no outline, no tint, just the posters on their ledge, then space before the grid */
 .shelf, .dark .shelf { --sx: 12px; margin: 14px 0 22px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+
+/* ---------- Pinned pages: a timeline of short notes ---------- */
+.shorts-h1 { font: 600 clamp(36px, 4.6vw, 48px)/1.1 var(--font-head); letter-spacing: -0.02em; color: var(--ink-800); margin: 0 0 22px; }
+.shorts-intro { font-size: 18px; line-height: 1.65; color: var(--ink-500, var(--ink-300)); margin: 0 0 64px; max-width: 620px; }
+.shorts { list-style: none; margin: 0; padding: 0; }
+.short { position: relative; padding: 0 0 56px 32px; }
+.short::before { content: ""; position: absolute; left: 0; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .7; }
+.short::after { content: ""; position: absolute; left: 3px; top: 26px; bottom: 6px; border-left: 1.5px dashed var(--body-500, var(--body-600)); }
+.short-date { font: 400 15px/1.5 var(--font-mono); color: var(--ink-300); margin-bottom: 14px; }
+.short-date span { color: var(--ink-400, var(--ink-300)); }
+.short-title { font: 500 clamp(28px, 3.4vw, 34px)/1.2 "Fraunces", Georgia, serif; letter-spacing: -0.01em; color: var(--kick); margin: 0 0 26px; scroll-margin-top: 90px; }
+.dark .short-title { color: var(--accent); }
+.short .markdown-content > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .short { padding-left: 22px; } }

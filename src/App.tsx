@@ -148,6 +148,57 @@ function longDate(dateStr: string) {
   return `${d.toLocaleDateString('en-US', { month: 'short' })} ${ordinal(d.getDate())} ${d.getFullYear()}`;
 }
 
+/**
+ * A pinned page is a timeline of short notes. In its .md file each note starts with
+ * "## Title" and a "date: Mon D, YYYY" line; anything above the first note is the intro.
+ */
+type Short = { title: string; date: string; body: string };
+function parseShorts(md: string): { intro: string; notes: Short[] } {
+  const [head, ...parts] = md.replace(/^#\s.*\n?/, '').split(/^##\s+/m);
+  const notes = parts.map(p => {
+    const [first, ...rest] = p.split('\n');
+    let body = rest.join('\n'), date = '';
+    body = body.replace(/^\s*date:\s*(.+)\s*$/im, (_, d) => { date = d.trim(); return ''; });
+    return { title: first.trim(), date, body: body.trim() };
+  });
+  return { intro: head.trim(), notes };
+}
+/** "(about 2 months earlier)" between two notes, like a changelog */
+function gapLabel(newer: string, older: string) {
+  const a = new Date(newer).getTime(), b = new Date(older).getTime();
+  if (isNaN(a) || isNaN(b) || a <= b) return '';
+  const days = Math.round((a - b) / 86_400_000);
+  const n = (v: number, u: string) => `${v} ${u}${v === 1 ? '' : 's'} earlier`;
+  if (days < 14) return n(days, 'day');
+  if (days < 30) return n(Math.round(days / 7), 'week');
+  const months = days / 30.44, m = Math.round(months);
+  if (m < 24) return (Math.abs(months - m) > .15 ? 'about ' : '') + n(m, 'month');
+  return 'about ' + n(Math.round(days / 365.25), 'year');
+}
+
+function Shorts({ md }: { md: string }) {
+  const { intro, notes } = parseShorts(md);
+  return (
+    <>
+      {intro && <p className="shorts-intro">{intro}</p>}
+      <ol className="shorts">
+        {notes.map((s, i) => {
+          const gap = i > 0 ? gapLabel(notes[i - 1].date, s.date) : '';
+          return (
+            <li key={i} className="short">
+              {s.date && <div className="short-date"><time>{s.date}</time>{gap && <span> ({gap})</span>}</div>}
+              <h2 className="short-title" id={slugify(s.title)}>{s.title}</h2>
+              <div className="markdown-content">
+                <Markdown components={{ img: ({ node, ...props }) => <img {...props} loading="lazy" decoding="async" /> }}>{s.body}</Markdown>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
 /** "── LABEL ─────────" divider used for groups in the sidebar */
 function Divider({ children }: { children: React.ReactNode }) {
   return (
@@ -886,6 +937,14 @@ export default function App() {
                       <BackButton onClick={() => navigate(null)} />
 
                       <article ref={articleRef}>
+                        {currentArticle?.pinned ? (
+                          <>
+                            <h1 className="shorts-h1">{currentArticle.title}</h1>
+                            <Suspense fallback={<div className="min-h-[60vh]" />}>
+                              <Shorts md={articleBody} />
+                            </Suspense>
+                          </>
+                        ) : (<>
                         <header className="mb-10">
                           <div className="flex items-center gap-4 mb-7">
                             <span className="emoji-tile emoji-tile-lg" aria-hidden="true">
@@ -927,6 +986,7 @@ export default function App() {
                           </Markdown>
                           </Suspense>
                         </div>
+                        </>)}
                       </article>
 
                       {(prevArticle || nextArticle) && (
