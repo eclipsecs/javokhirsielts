@@ -5,8 +5,11 @@
  * the two pages, and the files that hold their content (the SpeakingPage / WritingPage
  * bundles and their styles). The rest of the site stays public.
  *
- * The passcode lives in the Netlify environment variable SITE_PASSCODE. Changing it there
- * (and redeploying) locks everyone out again, because the cookie holds a hash of it.
+ * Each platform has its own passcode, set in Netlify's environment variables:
+ *   Speaking: SPEAKING_PASSCODE (or SITE_PASSCODE, the original single passcode)
+ *   Writing:  WRITING_PASSCODE
+ * Each gets its own cookie, so opening one does not open the other. Changing a passcode
+ * (and redeploying) locks everyone out of that platform, because the cookie holds a hash of it.
  * Local `npm run dev` does not run this file, so the lock only exists on Netlify.
  */
 
@@ -22,16 +25,20 @@ export const config = {
   ],
 };
 
-const COOKIE = 'platform_pass';
 const DAYS = 30;
 const LOCKED_FILE = /^\/assets\/(?:SpeakingPage|WritingPage|speaking)-/;
+
+type Platform = 'speaking' | 'writing';
+const which = (path: string): Platform => (/^\/(?:writing|assets\/WritingPage-)/.test(path) ? 'writing' : 'speaking');
+const NAME: Record<Platform, string> = { speaking: 'Speaking Platform', writing: 'Writing Platform' };
+const passcodeFor = (p: Platform) => (p === 'writing' ? env('WRITING_PASSCODE') : env('SPEAKING_PASSCODE') || env('SITE_PASSCODE'));
 
 type Context = { next: () => Promise<Response> };
 // Netlify's runtime global; read through globalThis so the project's type check doesn't need Netlify's types
 const env = (k: string): string => (globalThis as any).Netlify?.env?.get(k) ?? '';
 
-async function token(code: string) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`javokhirsielts:${code}`));
+async function token(p: Platform, code: string) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`javokhirsielts:${p}:${code}`));
   return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -53,20 +60,22 @@ function cookie(req: Request, name: string) {
 
 export default async function platformLock(req: Request, context: Context) {
   const url = new URL(req.url);
-  const code = env('SITE_PASSCODE');
+  const platform = which(url.pathname);
+  const COOKIE = `${platform}_pass`;
+  const code = passcodeFor(platform);
   const isFile = LOCKED_FILE.test(url.pathname);
 
-  // no passcode set on Netlify: stay locked rather than open
-  if (!code) return isFile ? new Response('Locked', { status: 401 }) : gate(url, 'The platforms are not open yet.', 503);
+  // no passcode set on Netlify for this platform: stay locked rather than open
+  if (!code) return isFile ? new Response('Locked', { status: 401 }) : gate(platform, url, 'This platform is not open yet.', 503);
 
-  const good = await token(code);
+  const good = await token(platform, code);
   if (same(cookie(req, COOKIE), good)) return context.next();
   if (isFile) return new Response('Locked', { status: 401, headers: { 'cache-control': 'no-store' } });
 
   if (req.method === 'POST') {
     const form = await req.formData().catch(() => null);
     const tried = String(form?.get('passcode') ?? '').trim();
-    if (tried && same(await token(tried), good)) {
+    if (tried && same(await token(platform, tried), good)) {
       return new Response(null, {
         status: 303,
         headers: {
@@ -77,15 +86,15 @@ export default async function platformLock(req: Request, context: Context) {
       });
     }
     await new Promise(r => setTimeout(r, 900)); // slows down guessing
-    return gate(url, 'That passcode is not right. Please try again.', 401);
+    return gate(platform, url, 'That passcode is not right. Please try again.', 401);
   }
-  return gate(url, '', 401);
+  return gate(platform, url, '', 401);
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-function gate(url: URL, error: string, status: number) {
-  const name = url.pathname.startsWith('/writing') ? 'Writing Platform' : 'Speaking Platform';
+function gate(platform: Platform, url: URL, error: string, status: number) {
+  const name = NAME[platform];
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${name} · Javokhir's IELTS</title>
 <style>
@@ -106,7 +115,7 @@ button:hover{filter:brightness(1.07)}button:active{transform:translateY(2px);box
 a{display:inline-block;margin-top:22px;color:var(--sub);font-size:14px;text-decoration:none}a:hover{color:var(--blue)}
 </style></head><body><main>
 <p class="k">Students only</p><h1>${name}</h1>
-<p>Enter the passcode your teacher gave you to open the Speaking and Writing platforms.</p>
+<p>Enter the passcode your teacher gave you to open the ${name}.</p>
 <form method="post" action="${esc(url.pathname + url.search)}">
 <label for="pc">Passcode</label>
 <input id="pc" name="passcode" type="password" autocomplete="current-password" required autofocus>
