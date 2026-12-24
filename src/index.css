@@ -455,3 +455,46 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 .dark .foot-year { color: var(--accent); }
 .foot-brand { gap: 10px; }
 .foot-brand .foot-name { margin-left: -4px; }
+
+
+/* ---- the pinned shelf: a soft panel in the site blue, posters standing on a ledge ---- */
+.shelf {
+  --sx: 16px; --gx: 20px;
+  position: relative; margin: 14px calc(var(--sx) * -1) 14px; padding: 20px var(--sx) 14px; border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--highlight) 38%, var(--body-900)) 0%, var(--body-900) 92%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, var(--body-700)), 0 1px 2px color-mix(in srgb, #000 5%, transparent);
+}
+.dark .shelf {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--body-900)) 0%, var(--body-900) 92%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, var(--body-700));
+}
+.shelf .posters { margin-top: 0; }
+.shelf-row { column-gap: var(--gx); }
+/* the ledge: one piece under each poster, stretched over the gaps so the row reads as one continuous board */
+.ledge {
+  display: block; position: relative; z-index: 1; height: 11px; margin: 0 calc(var(--gx) / -2);
+  background: linear-gradient(180deg, #f1f5fb 0%, #cfd8ea 45%, #aebad3 100%);
+  box-shadow: inset 0 1px 0 #fff, 0 7px 10px -5px color-mix(in srgb, #0a1a3a 30%, transparent);
+}
+.dark .ledge {
+  background: linear-gradient(180deg, #343b52 0%, #262c3e 55%, #1c2130 100%);
+  box-shadow: inset 0 1px 0 #454e6a, 0 7px 10px -5px #000;
+}
+.shelf-row .post:nth-child(5n+1) .ledge { margin-left: calc(var(--sx) * -1 + 6px); border-radius: 4px 0 0 4px; }
+.shelf-row .post:nth-child(5n) .ledge, .shelf-row .post:last-child .ledge { margin-right: calc(var(--sx) * -1 + 6px); border-radius: 0 4px 4px 0; }
+.shelf-row .post b { margin-top: 14px; }
+@media (max-width: 1100px) { .shelf { --gx: 14px; } }
+@media (max-width: 760px) {
+  .shelf { --gx: 12px; }
+  .shelf-row .post:nth-child(n) .ledge { margin: 0 calc(var(--gx) / -2); border-radius: 0; }
+  .shelf-row .post:nth-child(3n+1) .ledge { margin-left: calc(var(--sx) * -1 + 6px); border-radius: 4px 0 0 4px; }
+  .shelf-row .post:nth-child(3n) .ledge, .shelf-row .post:last-child .ledge { margin-right: calc(var(--sx) * -1 + 6px); border-radius: 0 4px 4px 0; }
+}
+/* on the shelf, hovering one poster fades the others but never the ledge, so the board stays whole */
+@media (hover: hover) {
+  .shelf-row:has(.post:hover) .post:not(:hover) { opacity: 1; filter: none; }
+  .shelf-row .post > .pv, .shelf-row .post > b { transition: opacity 0.25s, filter 0.25s; }
+  .shelf-row:has(.post:hover) .post:not(:hover) > :is(.pv, b) { opacity: 0.38; filter: grayscale(0.55); }
+}
+/* the shelf without its panel: no outline, no tint, just the posters on their ledge, then space before the grid */
+.shelf, .dark .shelf { --sx: 12px; margin: 14px 0 22px; padding: 0; border-radius: 0; background: none; box-shadow: none; }

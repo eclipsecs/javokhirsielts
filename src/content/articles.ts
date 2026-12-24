@@ -1,4 +1,9 @@
 // Import your markdown files as raw strings
+import aboutMeContent from './posts/about-me.md?raw';
+import myIeltsScoreContent from './posts/my-ielts-score.md?raw';
+import myCareerContent from './posts/my-career.md?raw';
+import comingSoon1Content from './posts/coming-soon-1.md?raw';
+import comingSoon2Content from './posts/coming-soon-2.md?raw';
 import abidingByStereotypesContent from './posts/abiding-by-stereotypes.md?raw';
 import aiAndFeedbackContent from './posts/ai-and-feedback.md?raw';
 import annualReview2025Content from './posts/annual-review-2025.md?raw';
@@ -136,6 +141,8 @@ export interface Article {
   content?: string;
   isNew?: boolean;
   image?: string;
+  /** Pinned pieces come first in All articles, in the order listed, with a pin on the poster. */
+  pinned?: boolean;
 }
 
 // Helper to parse date string to comparable value
@@ -178,6 +185,41 @@ const parseDate = (dateStr: string): number => {
 
 // Raw articles data (unsorted)
 const rawArticles: Omit<Article, 'isNew'>[] = [
+  {
+    title: "About me",
+    date: "Dec 25, 2026",
+    slug: "about-me",
+    content: aboutMeContent,
+    pinned: true
+  },
+  {
+    title: "My IELTS score",
+    date: "Dec 25, 2026",
+    slug: "my-ielts-score",
+    content: myIeltsScoreContent,
+    pinned: true
+  },
+  {
+    title: "My Career",
+    date: "Dec 25, 2026",
+    slug: "my-career",
+    content: myCareerContent,
+    pinned: true
+  },
+  {
+    title: "Coming soon",
+    date: "Dec 25, 2026",
+    slug: "coming-soon-1",
+    content: comingSoon1Content,
+    pinned: true
+  },
+  {
+    title: "Coming soon",
+    date: "Dec 25, 2026",
+    slug: "coming-soon-2",
+    content: comingSoon2Content,
+    pinned: true
+  },
   {
     title: "Addiction and the Brain",
     date: "Aug 26, 2026",
@@ -956,9 +998,13 @@ const rawArticles: Omit<Article, 'isNew'>[] = [
 ];
 
 // Sort articles by date (newest first) and add 'isNew' to the latest article
-export const articles: Article[] = rawArticles
-  .sort((a, b) => parseDate(b.date) - parseDate(a.date))
-  .map((article, index) => ({
-    ...article,
-    isNew: index === 0
-  }));
+// Pinned pieces first, in the order they are listed; then the rest, newest first, the newest one marked "new"
+const pinnedArticles = rawArticles.filter(a => a.pinned);
+const datedArticles = rawArticles
+  .filter(a => !a.pinned)
+  .sort((a, b) => parseDate(b.date) - parseDate(a.date));
+
+export const articles: Article[] = [
+  ...pinnedArticles.map(article => ({ ...article, isNew: false })),
+  ...datedArticles.map((article, index) => ({ ...article, isNew: index === 0 })),
+];

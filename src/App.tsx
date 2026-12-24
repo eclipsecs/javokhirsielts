@@ -85,6 +85,11 @@ const ARTICLE_EMOJI: Record<string, string> = {
   'addiction-and-brain': '1f9e0', 'sin-free-life': '1f64f', 'road-to-band-9': '1f3c6',
   'band-9-street': '1f6e3',
   'coherent-paragraph': '1f9e9',
+  'about-me': '1f331',
+  'my-ielts-score': '1f3c6',
+  'my-career': '1f680',
+  'coming-soon-1': '23f3',
+  'coming-soon-2': '23f3',
   'modern-i-know-everything-generation': '1f92f', 'abiding-by-stereotypes': '1f465', 'ai-and-feedback': '1f3af',
   'annual-review-2026': '1f4c5', 'being-pious': '1f319', 'courses-vs-selfstudy': '2696', 'days-of-japan': '2708',
   'education-pathto-humanity': '1f393', 'how-to-write-an-essay': '270d', 'human-confrontation': '1f4c8',
@@ -309,6 +314,13 @@ const PICK_HEADINGS: Record<PickCategory, [string, string]> = {
 };
 
 /** Twemoji icon, taken from the speaking page. */
+/** A "Pinned" tag drawn inside a poster, at its bottom left: a white pill with a blue pin. */
+const PIN_TAG = '<g class="pin-tag"><rect x="8" y="180" width="55" height="17" rx="8.5" fill="#fff" fill-opacity=".94"/>'
+  + '<g transform="translate(12.4 183.3) scale(.45)" fill="none" stroke="#1a5bb0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+  + '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></g>'
+  + '<text x="25.6" y="191.4" font-family="Inter, sans-serif" font-weight="800" font-size="7.6" letter-spacing=".6" fill="#1a5bb0">PINNED</text></g>';
+const withPinTag = (svg: string) => svg.replace(/<\/svg>$/, PIN_TAG + '</svg>');
+
 const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }) => (
   <img src={`/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
 );
@@ -833,18 +845,31 @@ export default function App() {
                         <h2 className="sec-h">All articles <Emoji code="1f4da" /></h2>
                         <span className="sec-h whitespace-nowrap">{articles.length} Articles <Emoji code="1f4dd" /></span>
                       </div>
-                      <div className="posters">
-                        {articles.map((article, i) => (
-                          <a key={article.slug} {...inApp(`/${article.slug}`, () => navigate(article.slug))} className="post cursor-pointer">
+                      {/* pinned pieces stand on their own shelf; the rest follow in the usual grid */}
+                      {(() => {
+                        const card = (article: typeof articles[number], i: number) => (
+                          <a key={article.slug} {...inApp(`/${article.slug}`, () => navigate(article.slug))} className={`post cursor-pointer${article.pinned ? ' pinned' : ''}`}>
                             <span
                               className="pv"
-                              dangerouslySetInnerHTML={{ __html: posterSvg(i, article.title, posterHue(i), article.slug) }}
+                              dangerouslySetInnerHTML={{ __html: article.pinned ? withPinTag(posterSvg(i, article.title, posterHue(i), article.slug)) : posterSvg(i, article.title, posterHue(i), article.slug) }}
                             />
+                            {article.pinned && <span className="ledge" aria-hidden="true" />}
                             <b>{article.title}{article.isNew && <span className="ml-1.5 px-1.5 py-px rounded bg-highlight text-[11px] font-bold uppercase tracking-wider text-[#16181d] align-[1px]">new</span>}</b>
-                            <small>{timeAgo(article.date)}</small>
+                            {!article.pinned && <small>{timeAgo(article.date)}</small>}
                           </a>
-                        ))}
-                      </div>
+                        );
+                        const pinned = articles.filter(a => a.pinned).length;
+                        return (
+                          <>
+                            {pinned > 0 && (
+                              <div className="shelf" role="group" aria-label="Pinned">
+                                <div className="posters shelf-row">{articles.slice(0, pinned).map((a, i) => card(a, i))}</div>
+                              </div>
+                            )}
+                            <div className="posters">{articles.slice(pinned).map((a, i) => card(a, i + pinned))}</div>
+                          </>
+                        );
+                      })()}
                     </section>
 
                     <div className="max-md:mt-7">
