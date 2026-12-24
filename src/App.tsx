@@ -347,8 +347,11 @@ const PIN_TAG = '<g class="pin-tag"><rect x="8" y="180" width="55" height="17" r
   + '<text x="25.6" y="191.4" font-family="Inter, sans-serif" font-weight="800" font-size="7.6" letter-spacing=".6" fill="#1a5bb0">PINNED</text></g>';
 const withPinTag = (svg: string) => svg.replace(/<\/svg>$/, PIN_TAG + '</svg>');
 
+/** home links drawn as 3D icons (public/img/icons) instead of Twemoji */
+const ICONS_3D = new Set(['writing-platform', 'telegram']);
+
 const Emoji = ({ code, className = 'emo' }: { code: string; className?: string }) => (
-  <img src={`/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
+  <img src={ICONS_3D.has(code) ? `/img/icons/${code}.webp` : `/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
 );
 
 export default function App() {
@@ -870,14 +873,14 @@ export default function App() {
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
                           { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
-                          { e: '270d', t: 'Writing Platform', d: 'Task 1 and Task 2 lessons with band 8+ model answers', href: '/writing', on: navigateToWriting },
+                          { e: 'writing-platform', t: 'Writing Platform', d: 'Task 1 and Task 2 lessons with band 8+ model answers', href: '/writing', on: navigateToWriting },
                           { e: 'telegram', t: 'Telegram', d: 'Daily tips on @javokhirsielts', href: 'https://t.me/javokhirsielts' },
                           { e: 'youtube', t: 'YouTube', d: 'Video lessons and tips', href: 'https://www.youtube.com/@javokhirsielts' },
                           { e: '2615', t: 'Course shop', d: 'My IELTS courses', href: 'https://buymeacoffee.com/umerovjavokhir' },
                         ].map(x => {
                           const inner = (
                             <>
-                              <span className="emoji-tile" aria-hidden="true">{x.e === 'logo' ? <LogoMark className="w-[28px] h-[28px] text-ink-800" /> : <Emoji code={x.e} className="w-[27px] h-[27px]" />}</span>
+                              <span className="emoji-tile" aria-hidden="true">{x.e === 'logo' ? <LogoMark className="w-[28px] h-[28px] text-ink-800" /> : <Emoji code={x.e} className={ICONS_3D.has(x.e) ? 'w-[36px] h-[36px]' : 'w-[27px] h-[27px]'} />}</span>
                               <span className="flex flex-col items-start gap-0.5">
                                 <span className="brush text-lg font-medium leading-snug text-ink-800">{x.t}</span>
                                 <small className="text-[14.5px] leading-snug text-ink-300">{x.d}</small>

@@ -90,6 +90,14 @@ export const picks: Pick[] = [
   },
   {
     category: 'article',
+    title: 'The Real Reason You Argue with the People You Love the Most',
+    creator: 'David Robson · New Scientist',
+    readTime: '5 min read',
+    cover: 'https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322546139.jpg',
+    url: 'https://www.newscientist.com/article/2591748-the-real-reason-you-argue-with-the-people-you-love-the-most/',
+  },
+  {
+    category: 'article',
     title: 'Does Gravity Create Reality?',
     creator: 'New Scientist',
     readTime: '7 min read',
