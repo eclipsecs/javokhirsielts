@@ -3,7 +3,7 @@
  *
  * Runs on Netlify before anything is sent, so locked content never reaches the browser:
  * the two pages, and the files that hold their content (the SpeakingPage / WritingPage
- * bundles and their styles). The rest of the site stays public.
+ * bundles). Shared stylesheets stay public: they hold no lesson content. The rest of the site stays public.
  *
  * Each platform has its own passcode, set in Netlify's environment variables:
  *   Speaking: SPEAKING_PASSCODE (or SITE_PASSCODE, the original single passcode)
@@ -21,12 +21,12 @@ export const config = {
     '/writing/*',
     '/assets/SpeakingPage-*',
     '/assets/WritingPage-*',
-    '/assets/speaking-*',
+    // not speaking-*.css: it is only styling, and the Writing platform loads it too
   ],
 };
 
 const DAYS = 30;
-const LOCKED_FILE = /^\/assets\/(?:SpeakingPage|WritingPage|speaking)-/;
+const LOCKED_FILE = /^\/assets\/(?:SpeakingPage|WritingPage)-/;
 
 type Platform = 'speaking' | 'writing';
 const which = (path: string): Platform => (/^\/(?:writing|assets\/WritingPage-)/.test(path) ? 'writing' : 'speaking');
