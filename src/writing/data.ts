@@ -19,12 +19,13 @@ export type Phrase = { p: string; ex: string };
 
 export type Task1Lesson = {
   id: string; name: string; sub: string; hue: number;
-  /** an illustrated cover for the road: the picture, and the colour of the title written on it */
+  /** a cover for the road: the picture, and the colour of the text written on it */
   cover?: [string, string];
   intro: string; steps: Step[]; language: Phrase[]; traps: string[]; model: Model;
 };
 export type Task2Lesson = {
   id: string; name: string; sub: string; hue: number;
+  cover?: [string, string];
   intro: string; spot: string[]; position: string; steps: Step[]; tips: string[]; model: Model;
 };
 export type Criterion = { code: string; name: string; what: string; b7: string; b9: string };
@@ -33,7 +34,7 @@ export type Criterion = { code: string; name: string; what: string; b7: string; 
 
 export const TASK1: Task1Lesson[] = [
   {
-    id: 'line', name: 'Line graph', sub: 'Change over time', hue: 212, cover: ['/img/posters/w-line-graph.webp', '#1a5bb0'],
+    id: 'line', name: 'Line graph', sub: 'Change over time', hue: 212, cover: ['/img/posters/w-line-graph.webp?v=3', '#fff'],
     intro: 'A line graph shows how one or more things change over a period of time. The examiner wants to see that you can spot the big trends, compare the lines, and support what you say with the right figures, not that you can read out every number.',
     steps: [
       { t: 'Introduction', d: 'One sentence that paraphrases the task: what is measured, where, and over which period. Never copy the question word for word.' },
@@ -69,7 +70,7 @@ export const TASK1: Task1Lesson[] = [
     },
   },
   {
-    id: 'bar', name: 'Bar chart', sub: 'Compare categories', hue: 198, cover: ['/img/posters/w-bar-chart.webp', '#1a5bb0'],
+    id: 'bar', name: 'Bar chart', sub: 'Compare categories', hue: 198, cover: ['/img/posters/w-bar-chart.webp?v=3', '#fff'],
     intro: 'A bar chart compares categories, sometimes at two or more points in time. Your job is to rank them, find the biggest and smallest, and show what changed. Group similar bars together rather than describing them one at a time.',
     steps: [
       { t: 'Introduction', d: 'Paraphrase what is compared, in which groups and in which years.' },
@@ -105,7 +106,7 @@ export const TASK1: Task1Lesson[] = [
     },
   },
   {
-    id: 'pie', name: 'Pie chart', sub: 'Parts of a whole', hue: 226, cover: ['/img/posters/w-pie-chart.webp', '#1a5bb0'],
+    id: 'pie', name: 'Pie chart', sub: 'Parts of a whole', hue: 226, cover: ['/img/posters/w-pie-chart.webp?v=3', '#fff'],
     intro: 'A pie chart shows how a whole is divided into parts. Fractions are your best friend here: "a quarter", "just over a third" and "almost half" sound far more natural than a list of percentages.',
     steps: [
       { t: 'Introduction', d: 'Paraphrase what the whole is (spending, energy, time) and the years or groups.' },
@@ -141,7 +142,7 @@ export const TASK1: Task1Lesson[] = [
     },
   },
   {
-    id: 'table', name: 'Table', sub: 'Lots of numbers', hue: 240,
+    id: 'table', name: 'Table', sub: 'Lots of numbers', hue: 240, cover: ['/img/posters/w-table.webp?v=3', '#fff'],
     intro: 'A table gives you many numbers and no picture, so selecting is the real skill. Look for the highest and lowest values, the biggest changes and any exceptions, and leave the rest out.',
     steps: [
       { t: 'Introduction', d: 'Paraphrase every column the table measures, with its units.' },
@@ -178,7 +179,7 @@ export const TASK1: Task1Lesson[] = [
     },
   },
   {
-    id: 'map', name: 'Map', sub: 'Then and now', hue: 186,
+    id: 'map', name: 'Map', sub: 'Then and now', hue: 186, cover: ['/img/posters/w-map.webp?v=3', '#fff'],
     intro: 'Map tasks show how a place changed. There are no numbers, so the marks come from accurate language of place (north of, alongside, in the centre) and of change, mostly in the passive: was built, has been replaced, was extended.',
     steps: [
       { t: 'Introduction', d: 'Paraphrase the place and the two dates.' },
@@ -214,7 +215,7 @@ export const TASK1: Task1Lesson[] = [
     },
   },
   {
-    id: 'process', name: 'Process', sub: 'Step by step', hue: 170,
+    id: 'process', name: 'Process', sub: 'Step by step', hue: 170, cover: ['/img/posters/w-process.webp?v=3', '#fff'],
     intro: 'A process diagram shows how something is made or how something works, stage by stage. Count the stages, say where it starts and ends, and use sequencing words and the passive to walk the reader through it.',
     steps: [
       { t: 'Introduction', d: 'Paraphrase what the process produces or does.' },
@@ -254,7 +255,7 @@ export const TASK1: Task1Lesson[] = [
 
 export const TASK2: Task2Lesson[] = [
   {
-    id: 'opinion', name: 'Opinion', sub: 'Agree or disagree', hue: 214,
+    id: 'opinion', name: 'Opinion', sub: 'Agree or disagree', hue: 214, cover: ['/img/posters/w-opinion.webp?v=3', '#fff'],
     intro: 'An opinion essay asks how far you agree with a statement. Band 7+ needs a clear position from the first paragraph to the last. Sitting on the fence ("there are good points on both sides") is the most common reason for a low Task Response score.',
     spot: ['To what extent do you agree or disagree?', 'Do you agree or disagree?', 'Is this a positive or negative development?'],
     position: 'Choose a side, or "largely agree", and state it in the introduction. Every body paragraph then supports it, and the third answers the other side and shows why it is weaker.',
@@ -282,7 +283,7 @@ export const TASK2: Task2Lesson[] = [
     },
   },
   {
-    id: 'discussion', name: 'Discussion', sub: 'Both views + yours', hue: 200,
+    id: 'discussion', name: 'Discussion', sub: 'Both views + yours', hue: 200, cover: ['/img/posters/w-discussion.webp?v=3', '#fff'],
     intro: 'A discussion essay gives two opposing views. You must explain both fairly and then give your own opinion. Many candidates forget the opinion, or hide it in the last sentence: band 7+ needs it stated clearly in the introduction too.',
     spot: ['Discuss both views and give your own opinion.', 'Some people think…, while others believe…'],
     position: 'Say in the introduction which view you support. Body 1 explains the view you disagree with, Body 2 the view you hold, and Body 3 gives your own reasoning and answers the first view.',
@@ -310,7 +311,7 @@ export const TASK2: Task2Lesson[] = [
     },
   },
   {
-    id: 'advantages', name: 'Advantages', sub: 'Outweigh or not', hue: 230,
+    id: 'advantages', name: 'Advantages', sub: 'Outweigh or not', hue: 230, cover: ['/img/posters/w-advantages.webp?v=3', '#fff'],
     intro: 'This essay asks about the advantages and disadvantages of a trend. Read the question carefully: "Do the advantages outweigh the disadvantages?" needs a judgement, while "Discuss the advantages and disadvantages" needs both sides only.',
     spot: ['Do the advantages outweigh the disadvantages?', 'What are the advantages and disadvantages?', 'Is this a positive or negative development?'],
     position: 'If the question asks which outweighs, say so in the introduction. Spend two paragraphs on the stronger side, and the third on the weaker side, showing why it matters less.',
@@ -338,7 +339,7 @@ export const TASK2: Task2Lesson[] = [
     },
   },
   {
-    id: 'problem', name: 'Problem–solution', sub: 'Causes and fixes', hue: 190,
+    id: 'problem', name: 'Problem–solution', sub: 'Causes and fixes', hue: 190, cover: ['/img/posters/w-problem.webp?v=3', '#fff'],
     intro: 'This essay asks you to explain a problem and propose solutions. The best answers link each solution to a cause, so the reader can see why it would work. Vague solutions ("the government should do something") score low.',
     spot: ['What are the causes of this problem, and what measures could be taken?', 'What problems does this cause? How can they be solved?'],
     position: 'There is no opinion to give, but you still need a clear thesis: name the main causes and the main solutions in the introduction.',
@@ -366,7 +367,7 @@ export const TASK2: Task2Lesson[] = [
     },
   },
   {
-    id: 'two-part', name: 'Two-part question', sub: 'Answer both', hue: 222,
+    id: 'two-part', name: 'Two-part question', sub: 'Answer both', hue: 222, cover: ['/img/posters/w-two-part.webp?v=3', '#fff'],
     intro: 'A two-part question asks two direct questions, often "why" and "is it positive or negative". You must answer both, and answer them fully. Ignoring or underdeveloping one part caps Task Response at band 5 or 6.',
     spot: ['Why is this the case? Is this a positive or negative development?', 'What are the reasons? What can be done?'],
     position: 'Answer both questions briefly in the introduction, so the examiner knows your answers from the start. Then give each question its own paragraph or two.',

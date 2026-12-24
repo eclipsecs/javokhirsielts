@@ -24,17 +24,16 @@ const Marked = ({ text }: { text: string }) => (
 );
 const words = (m: Model) => m.paras.map(p => p.text.replace(/\[\[|\]\]/g, '')).join(' ').split(/\s+/).filter(Boolean).length;
 
-/** a lesson's own illustrated cover, with its title written on top in the given colour (same layout as the posters) */
-function coverSvg(url: string, name: string, colour: string) {
-  let L: string[] = [];
-  for (const x of name.toUpperCase().split(' ')) {
-    const l = L[L.length - 1];
-    if (l && (l + ' ' + x).length <= 12) L[L.length - 1] += ' ' + x; else L.push(x);
-  }
-  const f = Math.min(L.length > 1 ? 16 : 19, 168 / Math.max(...L.map(l => l.length)));
+/** a lesson's cover: the illustration on its deep colour, with the card text top left in the given colour */
+function coverSvg(url: string, name: string, task: 1 | 2, colour: string) {
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const t = (y: number, size: number, weight: number, text: string, extra = '') =>
+    `<text x="12" y="${y}" font-family="Hanken Grotesk, Inter, sans-serif" font-size="${size}" font-weight="${weight}" fill="${colour}" ${extra}>${esc(text)}</text>`;
   return `<svg viewBox="0 0 150 206" aria-hidden="true"><image href="${url}" width="150" height="206" preserveAspectRatio="xMidYMid slice"/>`
-    + L.map((l, j) => `<text x="75" y="${(34 + j * f * 1.08).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="${f.toFixed(1)}" fill="${colour}" letter-spacing="-.4">${esc(l)}</text>`).join('')
+    + t(19, 5, 800, "JAVOKHIR'S IELTS", 'letter-spacing=".6" opacity=".8"')
+    + t(41, 22, 800, 'IELTS', 'letter-spacing="-.5"')
+    + t(53.5, 9, 500, `Writing Task ${task}`, 'opacity=".92"')
+    + t(65, 9, 500, name, 'opacity=".92"')
     + `</svg>`;
 }
 
@@ -104,8 +103,8 @@ export default function WritingPage() {
 
 function Home() {
   const road = useMemo(() => [
-    ...TASK1.map((l, i) => ({ href: `#task1/${l.id}`, name: l.name, sub: `Task 1 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, l.cover[1]) : posterSvg(i, l.name, l.hue) })),
-    ...TASK2.map((l, i) => ({ href: `#task2/${l.id}`, name: l.name, sub: `Task 2 · ${l.sub}`, svg: posterSvg(i + 6, l.name, l.hue) })),
+    ...TASK1.map((l, i) => ({ href: `#task1/${l.id}`, name: l.name, sub: `Task 1 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 1, l.cover[1]) : posterSvg(i, l.name, l.hue) })),
+    ...TASK2.map((l, i) => ({ href: `#task2/${l.id}`, name: l.name, sub: `Task 2 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 2, l.cover[1]) : posterSvg(i + 6, l.name, l.hue) })),
   ], []);
   return (
     <section className="wrap">
