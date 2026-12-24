@@ -11,15 +11,28 @@ import {
   PenLine, BookOpen, Lightbulb, GraduationCap, Feather, MessageSquareQuote, Brain, Globe2, Activity, Rss, Layers, ArrowRight,
 } from 'lucide-react';
 import { articles } from './content/articles';
-const loadSpeaking = () => import('./speaking/SpeakingPage');
+// On Netlify the two platforms sit behind a passcode (netlify/edge-functions/platform-lock.ts): until it is entered,
+// their files are refused. Then opening one loads the page itself, so the passcode screen shows.
+const gated = <T,>(load: () => Promise<T>, path: string) => () => load().then(
+  m => { sessionStorage.removeItem('gate'); return m; },
+  err => {
+    // just redirected and it still failed (e.g. offline): give up rather than reload forever
+    if (Date.now() - Number(sessionStorage.getItem('gate') || 0) < 10000) throw err;
+    sessionStorage.setItem('gate', String(Date.now()));
+    window.location.assign(path);
+    return new Promise<T>(() => {});
+  },
+);
+const loadSpeaking = gated(() => import('./speaking/SpeakingPage'), '/speaking');
 const SpeakingPage = lazy(loadSpeaking);
-const loadWriting = () => import('./writing/WritingPage');
+const loadWriting = gated(() => import('./writing/WritingPage'), '/writing');
 const WritingPage = lazy(loadWriting);
-const preloadWriting = () => { void loadWriting(); };
+// warming up on hover must never redirect, so it uses the plain import and ignores a refusal
+const preloadWriting = () => { import('./writing/WritingPage').catch(() => {}); };
 const loadMarkdown = () => import('./Markdown');
 const Markdown = lazy(loadMarkdown);
 /** Start fetching the Speaking Platform as soon as someone points at a link to it, so it opens instantly. */
-const preloadSpeaking = () => { void loadSpeaking(); };
+const preloadSpeaking = () => { import('./speaking/SpeakingPage').catch(() => {}); };
 /** Props for an in-site link: a plain click stays in the app; cmd/ctrl/shift/middle click opens a new tab as usual. */
 const inApp = (href: string, go: () => void) => ({
   href,
