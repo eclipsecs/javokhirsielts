@@ -805,9 +805,6 @@ export default function App() {
                   {/* Content grid */}
                   <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_391px] md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] gap-8">
                     <section className="flex flex-col gap-3.5">
-                      <div className="flex justify-between items-baseline flex-wrap gap-4 text-base min-h-[26px]">
-                        <h2 className="text-ink-400 font-semibold">{articles.length} Articles <Emoji code="1f4dd" /></h2>
-                      </div>
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
                           { e: 'logo', t: 'Speaking Platform', d: '92 topics, a model answer for every question', href: '/speaking', on: navigateToSpeaking },
@@ -833,7 +830,8 @@ export default function App() {
                       </nav>
 
                       <div className="flex justify-between items-baseline gap-4 mt-6 mb-1">
-                        <h2 className="text-base text-ink-400 font-semibold">All articles <Emoji code="1f4da" /></h2>
+                        <h2 className="sec-h">All articles <Emoji code="1f4da" /></h2>
+                        <span className="sec-h whitespace-nowrap">{articles.length} Articles <Emoji code="1f4dd" /></span>
                       </div>
                       <div className="posters">
                         {articles.map((article, i) => (
@@ -969,9 +967,26 @@ export default function App() {
         </main>
 
         <footer className="w-full max-w-7xl px-6 md:px-8 pb-12 mt-8">
-          <div className="pt-8 border-t border-body-700 flex flex-wrap justify-between gap-4 text-sm text-ink-200">
-            <p>© {new Date().getFullYear()} Javokhir</p>
-            <p className="font-mono">Samarkand, UZ</p>
+          <div className="pt-8 border-t border-body-700 flex flex-wrap justify-between items-center gap-4 text-sm text-ink-300">
+            <a {...inApp('/', () => { navigate(null); window.scrollTo({ top: 0, behavior: 'smooth' }); })} className="foot-brand group cursor-pointer" aria-label="Javokhir's IELTS, back to the top">
+              <span className="foot-tile" aria-hidden="true"><LogoMark className="w-[19px] h-[19px] text-ink-800" /></span>
+              <span className="foot-year"><span aria-hidden="true">©</span><span className="sr-only">Copyright</span> {new Date().getFullYear()}</span>
+              <span className="foot-name text-ink-800 font-medium">Javokhir</span>
+            </a>
+            <p className="foot-loc">
+              <svg viewBox="0 0 24 24" className="foot-pin" aria-hidden="true"><path d="M12 22s7-6.2 7-12.2A7 7 0 0 0 5 9.8C5 15.8 12 22 12 22z" fill="currentColor" /><circle cx="12" cy="9.8" r="2.6" fill="var(--body-800)" /></svg>
+              Samarqand, Uzbekistan
+              <svg viewBox="0 0 30 20" className="foot-flag" role="img" aria-label="Flag of Uzbekistan">
+                <rect width="30" height="20" fill="#fff" />
+                <rect width="30" height="6.4" fill="#0099b5" />
+                <rect y="13.6" width="30" height="6.4" fill="#1eb53a" />
+                <rect y="6.4" width="30" height=".7" fill="#ce1126" />
+                <rect y="12.9" width="30" height=".7" fill="#ce1126" />
+                <circle cx="4.6" cy="3.2" r="2.2" fill="#fff" />
+                <circle cx="5.5" cy="3.2" r="1.9" fill="#0099b5" />
+                <g fill="#fff"><circle cx="9" cy="2" r=".5" /><circle cx="10.6" cy="2" r=".5" /><circle cx="12.2" cy="2" r=".5" /><circle cx="9" cy="3.4" r=".5" /><circle cx="10.6" cy="3.4" r=".5" /><circle cx="12.2" cy="3.4" r=".5" /><circle cx="10.6" cy="4.8" r=".5" /><circle cx="12.2" cy="4.8" r=".5" /></g>
+              </svg>
+            </p>
           </div>
         </footer>
       </div>
