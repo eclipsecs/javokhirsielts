@@ -209,7 +209,7 @@ function board(){const n=T.filter(x=>full(x.n)).length,raw=$('find').value.trim(
   nav+=`<button data-cat="g${i}"><span>${g}</span><b>${d}/${w.length}</b></button>`;out+=`<section class="cg" id="g${i}"><div class="gh"><h2>${g} ${em(g)}</h2></div><div class="cgrid">${w.map(([x,j])=>tcard(x,j)).join('')}</div></section>`});
  $('cats').innerHTML=nav;$('block').innerHTML=out||'<p>No topic matches. Try another word.</p>';$('fq').textContent=f?`Topics matching “${raw}”`:'';requestAnimationFrame(spy)}
 function spy(){const s=[...document.querySelectorAll('#block .grp')];let c=s[0];for(const x of s)if(x.getBoundingClientRect().top<(innerWidth>860?140:200))c=x;document.querySelectorAll('#cats button').forEach(b=>{const on=c&&b.dataset.cat===c.id;b.classList.toggle('on',on);if(on&&innerWidth<=860&&b.parentElement.scrollWidth>b.parentElement.clientWidth)b.parentElement.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})})}
-addEventListener('scroll',()=>{if(!$('v-topics').hidden)spy()},{passive:true});
+addEventListener('scroll',()=>{if($('v-topics')?.hidden===false)spy()},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)$(b.dataset.cat)?.scrollIntoView({behavior:'smooth'})});
 const norm=s=>s.toLowerCase().replace(/'/g,'’');
 function list(){$('qt').innerHTML=[1,2,3].map(i=>`<button data-l="${i}" aria-pressed="${i===lp}">Part ${i}</button>`).join('');const f=norm($('qf').value.trim());

@@ -372,7 +372,11 @@ export default function App() {
 
   // Handle browser back button + initial route
   useEffect(() => {
+    let last = window.location.pathname;
     const applyPath = () => {
+      // Back or Forward off the speaking app: load the page afresh, as go() does, so its listeners go with it
+      if (last === '/speaking' && window.location.pathname !== '/speaking') { window.location.reload(); return; }
+      last = window.location.pathname;
       const path = window.location.pathname.replace('/', '');
       setShowResources(path === 'essential');
       setShowActivities(path === 'activities');
@@ -836,7 +840,7 @@ export default function App() {
                   </div>
 
                   {/* Content grid */}
-                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_391px] md:grid-cols-[minmax(0,1fr)_minmax(260px,34%)] gap-8">
+                  <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(280px,30%)] xl:grid-cols-[minmax(0,1fr)_391px] gap-8">
                     <section className="flex flex-col gap-3.5">
                       <nav aria-label="Main sections" className="flex flex-col">
                         {[
@@ -893,7 +897,7 @@ export default function App() {
                       })()}
                     </section>
 
-                    <div className="max-md:mt-7">
+                    <div className="max-lg:mt-7">
                       <Sidebar />
                     </div>
                   </div>

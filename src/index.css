@@ -522,3 +522,4 @@ del.scratch { display: inline-block; transform: rotate(-7deg); color: var(--ink-
 .art-pub { display: flex; justify-content: flex-end; align-items: baseline; gap: 10px; margin: 40px 0 0; font: 400 17px/1.4 var(--font-head); }
 .art-pub span { color: var(--ink-300); }
 .art-pub time { color: var(--ink-800); }
+
