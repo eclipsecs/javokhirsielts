@@ -15,7 +15,7 @@ import {
 
 /** a Twemoji code, or the name of one of the platform's 3D icons in /img/icons */
 const Emo = ({ code, className = 'em' }: { code: string; className?: string }) => (
-  <img src={code.startsWith('writing-') ? `/img/icons/${code}.webp` : `/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
+  <img src={code.startsWith('wr/') ? `/img/icons/${code}.webp?v=1` : code.startsWith('writing-') ? `/img/icons/${code}.webp` : `/img/emoji/${code}.svg`} alt="" aria-hidden="true" className={className} />
 );
 
 /** "[[words]]" in a model answer is band 8+ language: shown highlighted */
@@ -135,7 +135,7 @@ function Home() {
           <ul className="wr-check">
             {CHECKLIST.map(c => (
               <li key={c.t}>
-                <span className="ti" aria-hidden="true"><Emo code={c.e} /></span>
+                <span className="ti" aria-hidden="true"><Emo code={c.e} className={c.e.startsWith('wr/') ? 'em em3d' : 'em'} /></span>
                 <span><b>{c.t}</b><small>{c.d}</small></span>
               </li>
             ))}

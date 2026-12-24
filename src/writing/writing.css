@@ -130,3 +130,4 @@
   .wr .wr-para{grid-template-columns:minmax(0,1fr);gap:4px}
   .wr .wr-para p:last-child{font-size:16.5px}
 }
+.wr .wr-check .ti img.em3d{width:36px;height:36px;filter:drop-shadow(0 2px 2px light-dark(#1a2b5a22,#0006))}

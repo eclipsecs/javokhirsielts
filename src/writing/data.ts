@@ -540,10 +540,10 @@ export const ERRORS: Fix[] = [
 /* ================================================================ HOME */
 
 export const CHECKLIST = [
-  { e: '1f3af', t: 'Answer every part', d: 'Underline each question before you plan' },
-  { e: '1f9ed', t: 'Take a clear position', d: 'In the introduction and the conclusion' },
-  { e: '1f9e9', t: 'One idea per paragraph', d: 'Explain it, then support it' },
-  { e: '1f4c8', t: 'Write a Task 1 overview', d: 'No overview, no band 6+' },
-  { e: '270d', t: 'Leave five minutes', d: 'To check articles, plurals and spelling' },
-  { e: '23f3', t: 'Task 2 first', d: 'It is worth twice as many marks' },
+  { e: 'wr/pencil', t: 'Answer every part', d: 'Underline each question before you plan' },
+  { e: 'wr/compass', t: 'Take a clear position', d: 'In the introduction and the conclusion' },
+  { e: 'wr/scales', t: 'One idea per paragraph', d: 'Explain it, then support it' },
+  { e: 'wr/pie', t: 'Write a Task 1 overview', d: 'No overview, no band 6+' },
+  { e: 'wr/hourglass', t: 'Leave five minutes', d: 'To check articles, plurals and spelling' },
+  { e: 'wr/clock', t: 'Task 2 first', d: 'It is worth twice as many marks' },
 ];
