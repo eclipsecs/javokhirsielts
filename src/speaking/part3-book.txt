@@ -482,7 +482,7 @@ V digital detox|raqamli detoks, telefondan dam olish|I do a digital detox one da
 G Instead of..., people now...|... o'rniga odamlar endi ...|Instead of reading, people now watch short videos.
 G It has become much easier to...|... qilish ancha osonlashdi|It has become much easier to learn new skills online.
 G This has both upsides and downsides|buning ham yaxshi, ham yomon tomonlari bor|This has both upsides and downsides.
-@1f31f|Fame and Children|main
+@1f31f|Fame|main
 ?What are the advantages and disadvantages of being a famous child?
 I Advantages: money, opportunities and early experience.
 I Disadvantages: no privacy, pressure and missing a normal childhood.
@@ -531,6 +531,66 @@ V hard graft|mashaqqatli mehnat|Talent without hard graft goes nowhere.
 G Talent helps, but...|iste'dod yordam beradi, lekin ...|Talent helps, but it's not enough.
 G Some people become famous simply because...|ba'zilar shunchaki ... uchun mashhur bo'lishadi|Some people become famous simply because they're controversial.
 G In the long run, ...|uzoq muddatda|In the long run, only talented people stay famous.
+?Why do so many people want to be famous?
+I Money and comfort: fame often brings wealth, invitations and a life without everyday worries.
+I Recognition: people want to feel that they matter and that strangers admire what they do.
+I Social media makes fame look easy and glamorous, so young people see it as a realistic career.
+V crave attention|e'tiborga tashna bo'lmoq|Some people simply crave attention and will do anything to get it.
+V a household name|hamma biladigan nom|Within a year, the singer had become a household name.
+V the limelight|diqqat markazi|She has been in the limelight since she was a teenager.
+V instant fame|bir zumda kelgan shuhrat|Talent shows promise instant fame, but it rarely lasts.
+V a glamorous lifestyle|hashamatli hayot tarzi|Teenagers see the glamorous lifestyle, not the hard work behind it.
+G What drives this is...|buning sababi ...|What drives this is a deep need to be noticed.
+G It's not so much X as Y|bu X emas, ko'proq Y|It's not so much the money as the recognition that attracts them.
+G The thing is, ...|gap shundaki, ...|The thing is, fame looks far easier on Instagram than it really is.
+?Do famous people have a responsibility to be good role models?
+I Yes: millions of children copy the way celebrities speak, dress and behave.
+I On the other hand, they are ordinary people who never agreed to raise other people's children.
+I I think the responsibility is greatest for people whose fans are mainly teenagers.
+V a role model|ibrat namunasi|For many boys, a footballer is their first role model.
+V set an example|o'rnak bo'lmoq|Stars who talk openly about mental health set a good example.
+V impressionable|ta'sirga tez beriluvchan|Teenagers are at a very impressionable age.
+V be held to a higher standard|yuqoriroq talab qo'yilmoq|Public figures are held to a higher standard than the rest of us.
+V a public figure|jamoat arbobi, taniqli shaxs|Once you become a public figure, your private life is news.
+G Whether they like it or not, ...|xohlaydimi, yo'qmi, ...|Whether they like it or not, celebrities influence young people.
+G It would be unfair to expect...|... ni kutish adolatsizlik bo'lardi|It would be unfair to expect every singer to be a saint.
+G The more influence you have, the more...|ta'siring qancha ko'p bo'lsa, shuncha ...|The more influence you have, the more careful you should be.
+?Do celebrities deserve privacy?
+I Yes: being famous for your work does not mean your family and health belong to the public.
+I But people who sell their private lives to magazines or social media can't complain when the public is curious.
+I The line should be drawn at children, homes and medical issues.
+V invade someone's privacy|kimningdir shaxsiy hayotiga aralashmoq|Photographers invaded the actor's privacy at his own wedding.
+V the paparazzi|paparatsilar (fotograf-ta'qibchilar)|The paparazzi followed her car for hours.
+V be in the public eye|jamoatchilik nigohida bo'lmoq|Politicians are always in the public eye.
+V draw the line|chegara qo'ymoq|I draw the line at publishing photos of their children.
+V a price to pay|to'lanadigan narx, evaz|Losing your privacy is the price you pay for fame.
+G Just because..., it doesn't mean...|... ekan, bu ... degani emas|Just because she's famous, it doesn't mean she has no right to privacy.
+G There should be a clear line between... and...|... va ... o'rtasida aniq chegara bo'lishi kerak|There should be a clear line between public work and private life.
+G To some extent, ...|ma'lum darajada|To some extent, intrusion comes with the job.
+?How has social media changed what it means to be famous?
+I In the past, fame came through TV, film or sport; now anyone with a phone can build an audience.
+I Fame is faster but shorter: a video can go viral overnight and be forgotten in a week.
+I Influencers are famous to a niche group, so fame has become smaller and more personal.
+V go viral|tez tarqalib ketmoq, mashhur bo'lmoq|His cooking video went viral and he gained a million followers.
+V an influencer|influenser, ta'sir o'tkazuvchi blogger|Influencers earn money by advertising products.
+V a following|muxlislar, obunachilar doirasi|She has a huge following on TikTok.
+V short-lived|qisqa umrli|Internet fame is often short-lived.
+V gatekeepers|darvozabonlar (tanlovni hal qiluvchilar)|Social media removed the old gatekeepers like TV producers.
+G Whereas in the past..., these days...|o'tmishda ... bo'lsa, hozir ...|Whereas in the past you needed a TV channel, these days you need a phone.
+G Not only has it..., but it has also...|nafaqat ..., balki ...|Not only has it made fame easier, but it has also made it shorter.
+G In a sense, ...|bir ma'noda|In a sense, everyone is a little bit famous now.
+?Are celebrities paid too much?
+I Many people think so: a footballer can earn more in a week than a nurse in ten years.
+I But their salaries come from the market: they bring in millions through tickets, adverts and sales.
+I The real problem is not that stars earn a lot, but that essential workers earn so little.
+V a huge salary|ulkan maosh|Top athletes earn huge salaries.
+V essential workers|muhim kasb egalari (shifokor, o'qituvchi)|Essential workers kept the country running during the pandemic.
+V supply and demand|talab va taklif|Their pay is simply a matter of supply and demand.
+V generate revenue|daromad keltirmoq|A famous player generates revenue through shirt sales.
+V out of proportion|me'yordan tashqari, nomutanosib|Some salaries seem completely out of proportion.
+G It's hard to justify...|... ni oqlash qiyin|It's hard to justify paying an actor more than a surgeon.
+G From an economic point of view, ...|iqtisodiy nuqtai nazardan|From an economic point of view, they earn what they bring in.
+G What bothers me more is...|meni ko'proq bezovta qiladigani ...|What bothers me more is how little teachers earn.
 ?!Should there be stricter rules about children working in entertainment?
 I Yes: limits on working hours and guaranteed time for school.
 I Their earnings should be protected for when they grow up.
@@ -543,6 +603,103 @@ V regulate|tartibga solmoq|Governments should regulate family vlogs.
 G There should be clear rules about...|... haqida aniq qoidalar bo'lishi kerak|There should be clear rules about school time.
 G Children's well-being must come before...|bolalarning farovonligi ... dan ustun turishi kerak|Children's well-being must come before profit.
 G Without such rules, ...|bunday qoidalarsiz|Without such rules, children can be exploited.
+?!Does fame usually make people happy?
+I It brings money and opportunities, which remove many everyday worries.
+I But constant attention, criticism and loss of privacy cause stress and loneliness.
+I Many famous people say their happiest years were before they became well known.
+V the downside of fame|shuhratning salbiy tomoni|The downside of fame is that you can never relax in public.
+V under constant scrutiny|doimiy kuzatuv ostida|Stars live under constant scrutiny.
+V burn out|charchab, holdan toymoq|Many young pop stars burn out by the age of twenty-five.
+V keep your feet on the ground|kamtar, oyog'i yerda bo'lmoq|Good friends help you keep your feet on the ground.
+V money can't buy happiness|baxtni pulga sotib olib bo'lmaydi|Celebrity stories prove that money can't buy happiness.
+G It may seem that..., but in reality...|go'yo ... tuyuladi, lekin aslida ...|It may seem that stars have perfect lives, but in reality many are lonely.
+G Judging by..., ...|... ga qaraganda|Judging by their interviews, fame is often a burden.
+G I'd say it depends on how...|bu qanday ... ga bog'liq deyman|I'd say it depends on how well they handle the pressure.
+@1f476|Children|main
+?How is childhood today different from childhood in the past?
+I Children today spend more time indoors with screens; in the past they played outside until dark.
+I They have more toys, more clubs and more information, but less freedom to explore alone.
+I Parents are more involved and more protective than my grandparents' generation was.
+V carefree|beg'am, tashvishsiz|My parents had a carefree childhood in the village.
+V screen time|ekran qarshisidagi vaqt|Screen time has replaced outdoor play for many children.
+V roam freely|erkin kezmoq|In the past, children could roam freely around the neighbourhood.
+V structured activities|tartibli mashg'ulotlar (to'garaklar)|Today's children have a timetable full of structured activities.
+V overprotective|haddan tashqari ehtiyotkor|Many modern parents are overprotective.
+G Back in my parents' day, ...|ota-onam davrida ...|Back in my parents' day, children made their own toys.
+G Children used to..., whereas now they...|bolalar avval ... edi, hozir esa ...|Children used to play outside, whereas now they play online.
+G On the whole, ...|umuman olganda|On the whole, childhood is safer but less free.
+?Should children help with housework?
+I Yes: chores teach responsibility, independence and respect for the people who look after them.
+I The tasks should match their age: a five-year-old can tidy toys, a teenager can cook a simple meal.
+I Chores should not take time from homework or sleep.
+V do chores|uy yumushlarini bajarmoq|My little brother does chores to earn pocket money.
+V pull your weight|o'z ulushini qo'shmoq|Everyone in our family is expected to pull their weight.
+V life skills|hayotiy ko'nikmalar|Cooking and cleaning are basic life skills.
+V age-appropriate|yoshga mos|Parents should give age-appropriate tasks.
+V instil a sense of responsibility|mas'uliyat hissini singdirmoq|Chores instil a sense of responsibility.
+G It's important that children learn to...|bolalar ... ni o'rganishi muhim|It's important that children learn to look after themselves.
+G As long as..., ...|... ekan, ...|As long as it doesn't affect their studies, chores are good for them.
+G By the time they leave home, they should...|uydan ketguncha ular ... kerak|By the time they leave home, they should be able to cook.
+?At what age should children have their own mobile phone?
+I Many parents give a phone at around eleven, when children start travelling to school alone.
+I A basic phone for calls is fine earlier; a smartphone with the internet should come later.
+I The age matters less than the rules: time limits, no phones at night and parental controls.
+V parental controls|ota-ona nazorati sozlamalari|We set up parental controls on my sister's phone.
+V peer pressure|tengdoshlar bosimi|Children ask for phones because of peer pressure.
+V be glued to a screen|ekranga yopishib qolmoq|Some kids are glued to their screens all day.
+V keep in touch|aloqada bo'lmoq|A phone helps parents keep in touch with their children.
+V exposure to|... ta'siriga duch kelish|Smartphones increase children's exposure to harmful content.
+G I'd say around the age of...|men ... yosh atrofida deyman|I'd say around the age of twelve is sensible.
+G It's less about... and more about...|bu ... haqida emas, ko'proq ... haqida|It's less about age and more about maturity.
+G Provided that..., ...|... sharti bilan|Provided that parents set limits, a phone can be useful.
+?Do children today have too much homework?
+I In many schools, yes: children study six hours and then do another three at home.
+I Some homework is useful because it builds discipline and reviews the lesson.
+I Too much homework causes stress and leaves no time for play, sport or family.
+V a heavy workload|og'ir yuklama|Pupils in exam years have a heavy workload.
+V be under pressure|bosim ostida bo'lmoq|Children are under pressure to get top marks.
+V downtime|dam olish vaqti|Kids need downtime to rest their brains.
+V rote learning|yod olish, yodlash|Too much homework is just rote learning.
+V strike a balance|muvozanat topmoq|Schools should strike a balance between study and rest.
+G There's a fine line between... and...|... va ... o'rtasida nozik chegara bor|There's a fine line between practice and overload.
+G What matters is not how much... but...|muhimi qancha ... emas, balki ...|What matters is not how much homework they get, but how useful it is.
+G If children had less homework, they would...|bolalar kamroq uy vazifa olganida, ular ... edi|If children had less homework, they would sleep better.
+?Why is it important for children to play outside?
+I Physical health: running, climbing and fresh air build strong bodies and reduce obesity.
+I Social skills: playing with other children teaches sharing, rules and solving arguments.
+I Creativity and confidence: outdoor play has no instructions, so children invent their own games.
+V fresh air|toza havo|An hour in the fresh air helps children sleep.
+V let off steam|ortiqcha energiyani chiqarmoq|After school, kids need to let off steam.
+V hands-on|amaliy, qo'l bilan|Outdoor play is a hands-on way of learning.
+V a sedentary lifestyle|kam harakatli hayot tarzi|A sedentary lifestyle starts in childhood.
+V take risks|tavakkal qilmoq|Climbing trees teaches children to take small risks.
+G Not only does it..., it also...|bu nafaqat ..., balki ...|Not only does it keep them fit, it also teaches teamwork.
+G Children who play outside tend to...|tashqarida o'ynaydigan bolalar ... ga moyil|Children who play outside tend to be more confident.
+G That's something a screen can never...|buni ekran hech qachon ... olmaydi|That's something a screen can never teach.
+?Are parents today too protective of their children?
+I Often yes: many parents drive their children everywhere and check their phones constantly.
+I The reason is fear: of traffic, strangers and the news they read online.
+I Overprotected children may find it harder to make decisions and cope with failure as adults.
+V helicopter parents|vertolyot ota-onalar (haddan ortiq nazoratchi)|Helicopter parents watch their children's every move.
+V wrap someone in cotton wool|kimnidir paxtaga o'rab asramoq|You can't wrap children in cotton wool forever.
+V stand on their own two feet|o'z oyog'ida turmoq|Children must learn to stand on their own two feet.
+V learn the hard way|achchiq tajribadan o'rganmoq|Sometimes kids need to learn the hard way.
+V resilience|chidamlilik, qiyinchilikka bardosh|Small failures build resilience.
+G It's understandable that..., but...|... tushunarli, lekin ...|It's understandable that parents worry, but children need freedom.
+G If parents do everything for them, children will never...|agar ota-onalar hammasini qilsa, bolalar hech qachon ...|If parents do everything for them, children will never learn.
+G I'm not saying..., but...|... demoqchi emasman, lekin ...|I'm not saying we should ignore dangers, but we shouldn't exaggerate them.
+?What role do grandparents play in bringing up children in your country?
+I In Uzbekistan the role is huge: many families live together, so grandparents help raise the children.
+I They pass on traditions, stories, values and often the native language.
+I Sometimes there are disagreements, because grandparents spoil children or follow old ideas.
+V an extended family|katta oila (bir necha avlod)|I grew up in an extended family with my grandparents.
+V bring up|tarbiyalamoq|My grandmother helped bring me up.
+V pass on|o'tkazmoq, yetkazmoq|Grandparents pass on family traditions.
+V spoil|erkalatib buzmoq|Grandparents tend to spoil their grandchildren.
+V a generation gap|avlodlar farqi|There's sometimes a generation gap in parenting ideas.
+G In our culture, it's quite common for...|madaniyatimizda ... odatiy hol|In our culture, it's quite common for three generations to live together.
+G Thanks to..., children...|... tufayli bolalar ...|Thanks to their grandparents, children learn the old traditions.
+G The only downside is that...|yagona kamchiligi shundaki ...|The only downside is that they sometimes spoil the kids.
 ?!Is it fair for parents to post their children's lives online?
 I A few family photos are harmless and natural.
 I But constant posting removes the child's privacy and choice.
@@ -555,7 +712,19 @@ V for good|butunlay, umrbod|Once it's online, it's there for good.
 G It's fine to..., but...|... qilish mayli, lekin ...|It's fine to share a birthday photo, but not every moment.
 G Parents should ask themselves whether...|ota-onalar o'zlaridan ... yoki yo'qligini so'rashlari kerak|Parents should ask themselves whether the child would agree.
 G What worries me is that...|meni xavotirga soladigan narsa ...|What worries me is that it's permanent.
-@1f3cb|Having a Rest, Doing Exercise|main
+?!Should children be paid for doing chores?
+I Some parents say yes, because it teaches the value of money and work.
+I Others feel helping the family should not need a reward.
+I A compromise: basic tasks are free, extra jobs can earn pocket money.
+V pocket money|cho'ntak puli|I got pocket money for washing the car.
+V the value of money|pulning qadri|Earning teaches the value of money.
+V an incentive|rag'bat|Money can be a good incentive.
+V a sense of duty|burch hissi|Children should help out of a sense of duty.
+V a compromise|murosa|We found a compromise in our family.
+G On the one hand..., on the other...|bir tomondan ..., boshqa tomondan ...|On the one hand, payment motivates; on the other, it can make children selfish.
+G A middle ground would be...|o'rta yo'l ... bo'lardi|A middle ground would be to pay only for extra tasks.
+G I'm in favour of... as long as...|... sharti bilan ... tarafdoriman|I'm in favour of paying them as long as basic chores are free.
+@1f9d8|Having a Rest|main
 ?Why is it difficult for some people to relax?
 I Work follows them home: emails and messages never stop.
 I Pressure and worries about money, family or exams.
@@ -592,6 +761,91 @@ V manual work|jismoniy mehnat|People who do manual work need physical rest.
 G I'd argue that... is more important, because...|men ... muhimroq deb hisoblayman, chunki ...|I'd argue that mental rest is more important, because stress affects everything.
 G You can't really separate... from...|... ni ... dan ajratib bo'lmaydi|You can't really separate the mind from the body.
 G It depends on what kind of work...|qanday ish ekaniga bog'liq|It depends on what kind of work you do.
+?What is the place where people spend most of their time in their home?
+I The living room: families watch TV, eat and talk there.
+I The kitchen, especially in Uzbek homes where food brings people together.
+I Young people often spend most time in their bedroom with a laptop.
+V the heart of the home|uyning yuragi|In our house, the kitchen is the heart of the home.
+V gather|yig'ilmoq|We gather around the table every evening.
+V cosy|shinam|Our living room is small but cosy.
+V hang out|vaqt o'tkazmoq|Teenagers hang out in their rooms.
+V a dastarkhan|dasturxon|Guests always sit around the dastarkhan.
+G In most homes, it's probably...|ko'p uylarda bu, ehtimol, ...|In most homes, it's probably the living room.
+G That's where...|aynan o'sha yerda ...|That's where we eat, talk and watch TV.
+G It varies with age:...|bu yoshga qarab farq qiladi:...|It varies with age: teenagers prefer their bedrooms.
+?How do people in your country usually relax?
+I Families relax together: long dinners, visiting relatives and drinking tea for hours.
+I Young people relax online, watching videos, gaming or chatting with friends.
+I At weekends many go to the mountains or to a dacha outside the city.
+V unwind|charchoqni yozmoq, bo'shashmoq|After work, I unwind with a cup of green tea.
+V chill out|dam olmoq, hordiq chiqarmoq|Teenagers chill out by gaming with friends.
+V a get-together|yig'ilish, uchrashuv|Family get-togethers are how most Uzbeks relax.
+V get away from it all|hamma narsadan uzoqlashmoq|We go to Chimgan to get away from it all.
+V take it easy|bamaylixotir bo'lmoq|On Sundays, my parents take it easy at home.
+G For most people, relaxing means...|ko'pchilik uchun dam olish ... demak|For most people, relaxing means spending time with family.
+G It varies a lot depending on...|bu ... ga qarab juda farq qiladi|It varies a lot depending on age.
+G What's typical here is...|bu yerda odatiy narsa ...|What's typical here is a long dinner with relatives.
+?Do young people and older people relax in different ways?
+I Older people prefer calm activities: gardening, walks, TV and conversations with neighbours.
+I Young people prefer activity and technology: sports, games, social media and going out.
+I Both value time with family, especially during holidays.
+V a laid-back activity|sokin, bamaylixotir mashg'ulot|Gardening is a laid-back activity my grandfather loves.
+V a night out|kechki ko'ngilochar sayr|Students prefer a night out with friends.
+V a homebody|uyda o'tirishni yoqtiruvchi odam|My father is a real homebody.
+V scroll through|varaqlab ko'rmoq|Young people relax by scrolling through social media.
+V switch off|o'zini uzib qo'ymoq (miyani dam oldirmoq)|My mother switches off by reading novels.
+G Generally speaking, older people tend to...|umuman olganda, kattalar ... ga moyil|Generally speaking, older people tend to relax quietly.
+G Young people, by contrast, ...|yoshlar esa, aksincha, ...|Young people, by contrast, need excitement.
+G There's more in common than you might think: ...|o'ylaganingizdan ko'ra ko'proq umumiylik bor|There's more in common than you might think: everyone loves a good meal.
+?Is doing nothing a waste of time?
+I No: the brain needs rest to process information and recover from stress.
+I Many good ideas come when we stop working, for example in the shower or on a walk.
+I But too much idleness can make people feel unproductive and low.
+V recharge your batteries|kuch to'plamoq|Doing nothing for an hour helps me recharge my batteries.
+V idle|bekorchi, ishsiz|Being idle all weekend makes me feel worse.
+V daydream|xayol surmoq|Children need time to daydream.
+V a breathing space|nafas rostlash fursati|A quiet evening gives me a breathing space.
+V be productive|samarali bo'lmoq|We're under pressure to be productive every minute.
+G Far from being a waste of time, ...|vaqtni behuda o'tkazish bo'lishdan yiroq ...|Far from being a waste of time, rest makes us more creative.
+G There's a difference between resting and...|dam olish va ... o'rtasida farq bor|There's a difference between resting and being lazy.
+G In moderation, ...|me'yorida|In moderation, doing nothing is healthy.
+?How important are holidays for people's well-being?
+I Very important: a real break reduces stress and prevents burnout.
+I Holidays give time for family and new experiences that we remember for years.
+I Even a short trip or a few days off at home can make a big difference.
+V burnout|charchab holdan toyish|Without holidays, many workers suffer from burnout.
+V a change of scene|muhit almashinuvi|Sometimes all you need is a change of scene.
+V well-being|farovonlik, sog'lik holati|Holidays improve mental well-being.
+V come back refreshed|tetiklashib qaytmoq|I always come back refreshed after the mountains.
+V time off|ishdan bo'sh vaqt|Workers here don't get enough time off.
+G I'd go as far as to say...|hatto ... deyishgacha borardim|I'd go as far as to say holidays are a health need, not a luxury.
+G After a break, people tend to...|tanaffusdan keyin odamlar ... ga moyil|After a break, people tend to work better.
+G It doesn't have to be...|bu ... bo'lishi shart emas|It doesn't have to be an expensive trip.
+?Does technology help people relax or make it harder?
+I It helps: music, films, meditation apps and video calls with family.
+I It hurts: notifications, work emails at night and endless scrolling keep the brain busy.
+I The key is using technology consciously and switching it off before sleep.
+V notifications|bildirishnomalar|Constant notifications make it impossible to relax.
+V always on|doimo aloqada|Smartphones keep us always on.
+V a digital detox|raqamli detoks (texnologiyadan tanaffus)|I try a digital detox every Sunday.
+V blur the line|chegarani xiralashtirmoq|Phones blur the line between work and rest.
+V mindless scrolling|bemaqsad varaqlash|Mindless scrolling isn't real relaxation.
+G It's a double-edged sword: ...|bu ikki tig'li qilich|Technology is a double-edged sword: it entertains but exhausts.
+G The problem isn't the technology itself but...|muammo texnologiyaning o'zida emas, balki ...|The problem isn't the technology itself but how we use it.
+G Unless we..., we'll...|agar biz ... qilmasak, biz ...|Unless we set limits, we'll never truly rest.
+?!Do people today have less free time than in the past?
+I In some ways yes: longer working hours and phones that keep us connected.
+I In other ways no: machines do housework faster than before.
+I The real change is that free time is broken into short moments filled by screens.
+V time-saving devices|vaqtni tejaydigan qurilmalar|Washing machines are time-saving devices.
+V blur the line|chegarani xiralashtirmoq|Phones blur the line between work and rest.
+V packed schedule|zich jadval|Children have packed schedules of courses.
+V spare time|bo'sh vaqt|I spend my spare time reading.
+V feel rushed|shoshilinchlik his qilmoq|People feel rushed all the time.
+G It's not so much that... as that...|gap ... da emas, ko'proq ... da|It's not so much that we have less time as that we waste it.
+G Compared with our grandparents, ...|bobolarimiz bilan solishtirganda|Compared with our grandparents, we have more machines but less calm.
+G Paradoxically, ...|g'alati tomoni shundaki|Paradoxically, technology saves time but takes it too.
+@1f3cb|Doing Exercise|main
 ?Do people in your country exercise after work?
 I More and more, especially young people in cities: gyms and football are popular.
 I Many people walk in parks in the evening.
@@ -616,30 +870,78 @@ V sleep soundly|qattiq, tinch uxlamoq|I sleep soundly after training.
 G Apart from the obvious physical benefits, ...|aniq jismoniy foydalaridan tashqari|Apart from the obvious physical benefits, it clears your head.
 G Not only does it..., but it also...|u nafaqat ..., balki ...|Not only does it keep you fit, but it also reduces stress.
 G Studies show that...|tadqiqotlar ko'rsatadiki ...|Studies show that exercise improves memory.
-?What is the place where people spend most of their time in their home?
-I The living room: families watch TV, eat and talk there.
-I The kitchen, especially in Uzbek homes where food brings people together.
-I Young people often spend most time in their bedroom with a laptop.
-V the heart of the home|uyning yuragi|In our house, the kitchen is the heart of the home.
-V gather|yig'ilmoq|We gather around the table every evening.
-V cosy|shinam|Our living room is small but cosy.
-V hang out|vaqt o'tkazmoq|Teenagers hang out in their rooms.
-V a dastarkhan|dasturxon|Guests always sit around the dastarkhan.
-G In most homes, it's probably...|ko'p uylarda bu, ehtimol, ...|In most homes, it's probably the living room.
-G That's where...|aynan o'sha yerda ...|That's where we eat, talk and watch TV.
-G It varies with age:...|bu yoshga qarab farq qiladi:...|It varies with age: teenagers prefer their bedrooms.
-?!Do people today have less free time than in the past?
-I In some ways yes: longer working hours and phones that keep us connected.
-I In other ways no: machines do housework faster than before.
-I The real change is that free time is broken into short moments filled by screens.
-V time-saving devices|vaqtni tejaydigan qurilmalar|Washing machines are time-saving devices.
-V blur the line|chegarani xiralashtirmoq|Phones blur the line between work and rest.
-V packed schedule|zich jadval|Children have packed schedules of courses.
-V spare time|bo'sh vaqt|I spend my spare time reading.
-V feel rushed|shoshilinchlik his qilmoq|People feel rushed all the time.
-G It's not so much that... as that...|gap ... da emas, ko'proq ... da|It's not so much that we have less time as that we waste it.
-G Compared with our grandparents, ...|bobolarimiz bilan solishtirganda|Compared with our grandparents, we have more machines but less calm.
-G Paradoxically, ...|g'alati tomoni shundaki|Paradoxically, technology saves time but takes it too.
+?Why don't some people exercise regularly?
+I Lack of time: long working hours and family duties leave little energy.
+I Lack of motivation: exercise feels boring or hard, and the results come slowly.
+I Cost and access: gyms are expensive and some areas have no parks or safe places to run.
+V a sedentary job|o'tirib ishlanadigan ish|Office workers with sedentary jobs need exercise most.
+V lack motivation|motivatsiyasi yetishmaslik|Many people lack motivation after a long day.
+V make excuses|bahona qilmoq|It's easy to make excuses not to exercise.
+V get into the habit of|... odatini orttirmoq|Once you get into the habit of running, it's easier.
+V a gym membership|sport zal a'zoligi|A gym membership costs a lot here.
+G The main reason, I think, is...|asosiy sabab, menimcha, ...|The main reason, I think, is lack of time.
+G Even if..., many people still...|... bo'lsa ham, ko'p odamlar baribir ...|Even if they know it's healthy, many people still avoid exercise.
+G It's not that they don't want to; it's that...|ular xohlamagani emas, gap shundaki ...|It's not that they don't want to; it's that they're exhausted.
+?Is it better to exercise at a gym or outdoors?
+I The gym offers equipment, trainers and good conditions in any weather.
+I Outdoors is free, has fresh air and is more interesting than a treadmill.
+I The best choice is the one you will actually keep doing.
+V a personal trainer|shaxsiy murabbiy|A personal trainer keeps you motivated.
+V in all weathers|har qanday ob-havoda|The gym lets you train in all weathers.
+V the great outdoors|ochiq tabiat|I prefer jogging in the great outdoors.
+V a treadmill|yugurish yo'lakchasi (trenajyor)|Running on a treadmill bores me.
+V stick with it|davom ettirmoq, tashlab qo'ymaslik|The key is to find a sport you can stick with.
+G It largely depends on...|bu asosan ... ga bog'liq|It largely depends on your goals.
+G While the gym..., the outdoors...|sport zal ... bo'lsa, ochiq havo ...|While the gym is convenient, the outdoors is inspiring.
+G Personally, I'd go for...|shaxsan men ... ni tanlagan bo'lardim|Personally, I'd go for running in the park.
+?Should physical education be compulsory at school?
+I Yes: it is often the only regular exercise many children get.
+I PE teaches teamwork, discipline and healthy habits for life.
+I But lessons should offer different sports, so children who dislike football still enjoy moving.
+V compulsory|majburiy|PE is compulsory in Uzbek schools.
+V lifelong habits|umrbod odatlar|PE should build lifelong habits.
+V team spirit|jamoaviy ruh|Team sports develop team spirit.
+V childhood obesity|bolalik semizligi|Childhood obesity is rising in many countries.
+V cater for|... ga moslashmoq, e'tiborga olmoq|PE should cater for all abilities.
+G I'm all for... as long as...|... sharti bilan ... ni to'liq qo'llayman|I'm all for compulsory PE as long as it's fun.
+G For many children, it's the only...|ko'p bolalar uchun bu yagona ...|For many children, it's the only exercise they do.
+G Rather than forcing..., schools should...|... ni majburlash o'rniga maktablar ...|Rather than forcing one sport, schools should offer choice.
+?How can governments encourage people to exercise more?
+I Build free facilities: parks, cycle lanes and outdoor gyms in every district.
+I Run campaigns and events such as city marathons and free sports days.
+I Support PE in schools and offer tax benefits for companies with sports programmes.
+V public facilities|jamoat inshootlari|We need more public sports facilities.
+V cycle lanes|velosiped yo'laklari|Safe cycle lanes encourage people to ride.
+V a public health campaign|jamoat salomatligi kampaniyasi|A public health campaign can change habits.
+V subsidise|subsidiya bermoq, arzonlashtirmoq|The state could subsidise gym memberships.
+V get people moving|odamlarni harakatlantirmoq|Free events get people moving.
+G The most effective step would be to...|eng samarali qadam ... bo'lardi|The most effective step would be to build parks.
+G If exercise were cheaper and easier, people would...|agar mashq arzonroq va osonroq bo'lsa, odamlar ... edi|If exercise were cheaper and easier, people would do more of it.
+G Rather than lecturing people, ...|odamlarga nasihat qilish o'rniga ...|Rather than lecturing people, governments should make sport accessible.
+?What kinds of exercise are popular in your country?
+I Football is by far the most popular sport, especially among boys and men.
+I Wrestling, boxing and martial arts are traditional and Uzbekistan wins many medals in them.
+I Among women and older people, walking, fitness classes and yoga are growing.
+V by far the most popular|eng mashhuri, boshqalardan ancha oldinda|Football is by far the most popular sport here.
+V martial arts|yakkakurash sport turlari|Martial arts are very popular with Uzbek children.
+V a craze|qisqa muddatli ommaviy qiziqish|Padel is becoming a craze in Tashkent.
+V a national sport|milliy sport turi|Kurash is our national sport.
+V on the rise|o'sib bormoqda|Women's fitness is on the rise.
+G Without a doubt, the most popular is...|shubhasiz, eng mashhuri ...|Without a doubt, the most popular is football.
+G In recent years, there has been a growing interest in...|so'nggi yillarda ... ga qiziqish ortib bormoqda|In recent years, there has been a growing interest in running.
+G Not to mention...|... ni aytmasa ham bo'ladi|Not to mention boxing, where we win world titles.
+?Do fitness apps and smartwatches really help people get fit?
+I They help: tracking steps and progress is motivating, and reminders build habits.
+I Many people lose interest after a few weeks, so the device ends up in a drawer.
+I They work best for people who already want to change.
+V track your progress|natijangizni kuzatmoq|My watch tracks my progress every day.
+V a step count|qadamlar soni|I aim for a step count of ten thousand.
+V a gimmick|nayrang, foydasiz yangilik|For some people, a fitness tracker is just a gimmick.
+V hold yourself accountable|o'zingizdan hisob so'ramoq|Apps help you hold yourself accountable.
+V the novelty wears off|yangilik tuyg'usi o'tib ketadi|The novelty wears off after a month.
+G They can be useful, provided that...|... sharti bilan foydali bo'lishi mumkin|They can be useful, provided that you actually use them.
+G A device alone won't...|faqat qurilmaning o'zi ... qilmaydi|A device alone won't make you fit.
+G In my experience, ...|tajribamda|In my experience, the app motivated me for two months.
 ?!Should companies be responsible for their employees' health and fitness?
 I Partly: healthy workers are more productive and take fewer sick days.
 I Companies can offer gym discounts, breaks and reasonable hours.
@@ -652,7 +954,19 @@ V a personal responsibility|shaxsiy mas'uliyat|Fitness is mainly a personal resp
 G To some extent, yes, because...|ma'lum darajada ha, chunki ...|To some extent, yes, because they benefit too.
 G The least they can do is...|ular hech bo'lmaganda ... qilishlari mumkin|The least they can do is avoid unpaid overtime.
 G Ultimately, ...|oxir-oqibat|Ultimately, it's up to each person.
-@1f9f8|New and Old Things, Toys|main
+?!Should older people be encouraged to exercise?
+I Yes: exercise keeps joints flexible, strengthens the heart and reduces the risk of falls.
+I It also prevents loneliness when done in groups, such as morning walks or dance classes.
+I The exercise should be gentle and suited to their health.
+V stay active|faol qolmoq|My grandfather stays active by walking every morning.
+V low-impact exercise|bo'g'imlarga yengil mashq|Swimming is a great low-impact exercise.
+V mobility|harakatchanlik|Exercise keeps older people's mobility.
+V ward off|oldini olmoq|Regular walks help ward off illness.
+V age gracefully|chiroyli qarimoq|Exercise helps people age gracefully.
+G It's never too late to...|... qilish uchun hech qachon kech emas|It's never too late to start exercising.
+G The benefits are both physical and...|foydasi ham jismoniy, ham ...|The benefits are both physical and social.
+G As long as it's..., ...|... bo'lsa ...|As long as it's gentle, exercise is good at any age.
+@1f570|Old and New Things|main
 ?Do you think that keeping old things in a family is a great way to connect with the past?
 I Yes: objects like photos, jewellery or a grandfather's watch carry stories.
 I They help children understand where the family comes from.
@@ -677,42 +991,6 @@ V declutter|ortiqcha narsalardan tozalamoq|I try to declutter my room every spri
 G One reason is that...; another is that...|bir sababi ...; yana biri ...|One reason is that they're sentimental; another is that they hate waste.
 G They grew up at a time when...|ular ... bo'lgan davrda o'sishgan|They grew up at a time when nothing was thrown away.
 G It feels as if...|go'yo ... kabi tuyuladi|It feels as if they're throwing away memories.
-?How have people's shopping habits changed in recent decades?
-I From markets and small shops to supermarkets and malls.
-I Online shopping with home delivery has exploded.
-I Payment has changed: cards, QR codes and paying in instalments.
-V online shopping|internet orqali xarid|Online shopping has become part of daily life.
-V home delivery|uyga yetkazib berish|Everything from food to furniture comes by home delivery.
-V cashless|naqd pulsiz|Most payments are now cashless.
-V in instalments|bo'lib-bo'lib to'lab|Many people buy phones in instalments.
-V impulse buying|o'ylamasdan, birdaniga xarid qilish|Apps encourage impulse buying.
-G Whereas people used to..., now they...|ilgari odamlar ..., hozir esa ...|Whereas people used to go to the bazaar, now they order online.
-G The biggest change has been...|eng katta o'zgarish ... bo'ldi|The biggest change has been delivery apps.
-G has/have + become + adjective|... bo'lib qoldi|Shopping has become faster and more convenient.
-?How has the way people buy things changed?
-I Phones are now the shop: people compare prices and read reviews before buying.
-I Payment is instant with apps and cards.
-I Fewer people bargain at markets.
-V compare prices|narxlarni solishtirmoq|I compare prices on three apps before buying.
-V read reviews|sharhlarni o'qimoq|People read reviews instead of asking the seller.
-V bargain|savdolashmoq|My grandmother still loves to bargain at the bazaar.
-V with a tap|bir bosish bilan|You can pay with a tap of your phone.
-V marketplace|onlayn savdo maydoni|Uzum Market is a popular marketplace here.
-G These days, before buying anything, people...|hozir biror narsa sotib olishdan oldin odamlar ...|These days, before buying anything, people check online.
-G It's much easier to... than it used to be|... ilgarigidan ancha osonroq|It's much easier to return things than it used to be.
-G One thing that hasn't changed is...|o'zgarmagan narsa ...|One thing that hasn't changed is the love of a good discount.
-?How do shops attract customers?
-I Discounts, sales and loyalty cards.
-I Attractive window displays, music and pleasant smells.
-I Advertising on social media and using influencers.
-V a discount|chegirma|Shops offer a ten per cent discount on Fridays.
-V a loyalty card|doimiy mijoz kartasi|I collect points on my loyalty card.
-V a window display|vitrina bezagi|A bright window display catches your eye.
-V eye-catching|ko'zni tortadigan|Eye-catching packaging sells more.
-V buy one, get one free|bittasini olsang, ikkinchisi tekin|Supermarkets love "buy one, get one free".
-G One common strategy is to...|keng tarqalgan usullardan biri ...|One common strategy is to put sweets near the till.
-G They also try to make customers feel...|ular mijozlarni ... his qildirishga ham harakat qilishadi|They also try to make customers feel special.
-G By + -ing, shops...|... qilish orqali do'konlar ...|By playing slow music, shops make people stay longer.
 ?What makes people buy new things?
 I Real need: something breaks or wears out.
 I Advertising and trends make people want the latest model.
@@ -725,6 +1003,91 @@ V be tempted|vasvasaga tushmoq|I was tempted by the sale.
 G Sometimes it's because..., but more often...|ba'zan ... sababli, lekin ko'pincha ...|Sometimes it's because of need, but more often it's desire.
 G Advertising makes people believe that...|reklama odamlarni ... ga ishontiradi|Advertising makes people believe that new means better.
 G Even if..., people still...|hatto ... bo'lsa ham, odamlar baribir ...|Even if their phone works, people still upgrade.
+?What are the differences between the things that people keep today and the things that people kept in the past?
+I In the past: letters, printed photos, diaries and handmade objects.
+I Today: digital files, photos in the cloud and messages.
+I Past objects were fewer but more precious; today we keep much more but value it less.
+V keepsakes|esdalik buyumlar|My mother keeps old keepsakes in a box.
+V stored in the cloud|bulutli xotirada saqlangan|My photos are stored in the cloud.
+V physical objects|moddiy buyumlar|People used to keep more physical objects.
+V handwritten letters|qo'lda yozilgan xatlar|My grandparents kept handwritten letters.
+V disposable|bir martalik, ishlatib tashlanadigan|Today many things are disposable.
+G In the past, people tended to keep..., whereas now...|ilgari odamlar ... ni saqlashardi, endi esa ...|In the past, people tended to keep letters, whereas now they keep screenshots.
+G The main difference is that...|asosiy farq shundaki ...|The main difference is that most things are digital now.
+G Because..., people valued them more|... bo'lgani uchun odamlar ularni ko'proq qadrlashardi|Because photos were rare, people valued them more.
+?As well as family photographs, what are some other things that people keep in their family for a long time?
+I Jewellery, watches and wedding items.
+I Documents: certificates, letters and diplomas.
+I Traditional items like suzani, dishes and carpets.
+V jewellery|zargarlik buyumlari|My grandmother's jewellery is kept for the brides of the family.
+V embroidery|kashtachilik|A hand-made suzani is a beautiful piece of embroidery.
+V documents|hujjatlar|We keep my grandfather's war documents.
+V priceless|bebaho|Some things are priceless to the family.
+V a chest|sandiq|Old things are kept in a wooden chest.
+G Apart from photos, many families keep...|suratlardan tashqari ko'p oilalar ... ni saqlashadi|Apart from photos, many families keep jewellery.
+G Things like... are often kept because...|... kabi narsalar ko'pincha ... uchun saqlanadi|Things like dishes are often kept because they were used at weddings.
+G In my family, we still have...|bizning oilada hali ham ... bor|In my family, we still have my great-grandmother's carpet.
+?In your culture, what sorts of things do people pass down from generation to generation?
+I Suzani, carpets and traditional clothes like chapan and doppi.
+I Jewellery, especially for daughters and brides.
+I Recipes, traditions and family values, not just objects.
+V pass down|avloddan avlodga qoldirmoq|Suzani are passed down to daughters.
+V a doppi|do'ppi|My grandfather's doppi is very old.
+V a dowry|sep|Embroidered items are part of a bride's dowry.
+V a family recipe|oilaviy retsept|Our plov is a family recipe.
+V values|qadriyatlar|The most important things passed down are values.
+G In Uzbekistan, it's traditional to...|O'zbekistonda ... an'anaviy|In Uzbekistan, it's traditional to give suzani to brides.
+G Not only objects but also... are passed down|nafaqat buyumlar, balki ... ham avloddan avlodga o'tadi|Not only objects but also recipes are passed down.
+G These things are treasured because...|bu narsalar ... uchun qadrlanadi|These things are treasured because they connect generations.
+?Why do people replace things that still work, like phones?
+I Advertising and status: the newest model shows that you are successful and up to date.
+I Real improvements: better cameras, longer battery life and faster software.
+I Companies design products that slow down or stop receiving updates after a few years.
+V the latest model|eng so'nggi model|He buys the latest model every September.
+V a status symbol|maqom ramzi|An expensive phone is a status symbol for teenagers.
+V planned obsolescence|rejalashtirilgan eskirish|Planned obsolescence forces people to upgrade.
+V upgrade|yangilamoq, yangisiga almashtirmoq|I upgraded my laptop because it was too slow.
+V keep up with the Joneses|boshqalardan qolmaslikka urinmoq|Some people just want to keep up with the Joneses.
+G Part of the reason is..., but there's also...|sababning bir qismi ..., lekin ... ham bor|Part of the reason is fashion, but there's also real progress.
+G Even though..., people still feel the need to...|... bo'lsa ham, odamlar baribir ... ehtiyojini his qiladi|Even though their phone works, people still feel the need to upgrade.
+G It's hard to resist when...|... bo'lganda qarshilik qilish qiyin|It's hard to resist when everyone around you has a new one.
+?Why are vintage and antique items popular?
+I They are unique: an old watch or chair has a story that a factory product doesn't.
+I Quality: older furniture and tools were often built to last.
+I Nostalgia and fashion: vintage clothes and vinyl records are trendy among young people again.
+V one of a kind|yagona, betakror|Every antique is one of a kind.
+V built to last|uzoq xizmat qilishga mo'ljallangan|My grandfather's tools were built to last.
+V nostalgia|o'tmishni sog'inish|Vinyl records sell well because of nostalgia.
+V a flea market|eski buyumlar bozori|I found this lamp at a flea market.
+V make a comeback|qaytadan urfga kirmoq|Film cameras are making a comeback.
+G What makes them special is...|ularni maxsus qiladigan narsa ...|What makes them special is the history behind them.
+G There's something about... that...|... da qandaydir ... bor|There's something about old books that new ones can't match.
+G Ironically, ...|ajabki, kinoyali tarzda|Ironically, the oldest things are now the most fashionable.
+?!Is it better to repair old things or replace them with new ones?
+I Repairing is cheaper and better for the environment.
+I But many modern products are designed to be hard to repair.
+I If repair costs nearly as much as new, replacing can make sense.
+V fix|tuzatmoq|My father fixes everything himself.
+V throwaway culture|ishlatib tashlash madaniyati|We live in a throwaway culture.
+V built to last|uzoq xizmat qiladigan qilib yasalgan|Old Soviet fridges were built to last.
+V spare parts|ehtiyot qismlar|It's hard to find spare parts.
+V environmentally friendly|atrof-muhitga zararsiz|Repairing is more environmentally friendly.
+G Wherever possible, ...|iloji boricha|Wherever possible, I repair things.
+G It only makes sense to replace something if...|biror narsani faqat ... bo'lsagina almashtirish mantiqli|It only makes sense to replace something if repairs are too expensive.
+G Sadly, many products are made so that...|afsuski, ko'p mahsulotlar ... qilib ishlab chiqariladi|Sadly, many products are made so that they can't be fixed.
+?!Do we live in a throwaway society?
+I Yes: cheap clothes, plastic packaging and electronics are thrown away after a short time.
+I Repairing often costs more than buying new, so people stop fixing things.
+I Attitudes are changing slowly, with second-hand apps and repair cafés becoming popular.
+V a throwaway society|bir marta ishlatib tashlaydigan jamiyat|We have become a throwaway society.
+V single-use|bir martalik|Single-use plastic is everywhere.
+V second-hand|ishlatilgan, qo'lda bo'lgan|I buy second-hand books online.
+V fast fashion|tez moda (arzon, tez eskiradigan kiyim)|Fast fashion fills landfills with clothes.
+V landfill|chiqindi poligoni|Most old phones end up in landfill.
+G Compared with our grandparents, we...|bobolarimizga qaraganda biz ...|Compared with our grandparents, we throw away far more.
+G It's cheaper to..., which is why...|... arzonroq, shuning uchun ...|It's cheaper to buy new, which is why few people repair.
+G Things are starting to change, though: ...|vaziyat o'zgara boshladi, lekin|Things are starting to change, though: second-hand shopping is growing.
+@1f9f8|Toys|main
 ?Why do all children like toys?
 I Toys are fun and let children use their imagination.
 I Playing is how children learn: building, pretending and solving problems.
@@ -749,6 +1112,78 @@ V independent|mustaqil|Parents want children to become independent.
 G There's nothing wrong with..., as long as...|... da yomon narsa yo'q, ... ekan|There's nothing wrong with it, as long as it doesn't stop them making friends.
 G Most children eventually...|ko'pchilik bolalar oxir-oqibat ...|Most children eventually leave the toy at home.
 G Forcing them to... could...|ularni ... ga majburlash ... mumkin|Forcing them to give it up could upset them.
+?How are children's toys today different from toys in the past?
+I In the past toys were simple and often homemade: wooden cars, dolls made of cloth, balls.
+I Today many toys are electronic, with lights, sounds and apps.
+I Toys are also cheaper and more plentiful, so children own far more of them.
+V homemade|uyda yasalgan|My grandfather played with homemade wooden toys.
+V high-tech|yuqori texnologiyali|High-tech toys can talk and move.
+V mass-produced|ommaviy ishlab chiqarilgan|Mass-produced plastic toys are cheap.
+V a far cry from|... dan juda uzoq, butunlay farqli|Today's robot toys are a far cry from a wooden horse.
+V use your imagination|tasavvuringizni ishlatmoq|Simple toys made children use their imagination.
+G Whereas toys used to be..., these days they...|o'yinchoqlar avval ... edi, hozir esa ...|Whereas toys used to be simple, these days they're computers.
+G Children back then had to..., while today...|o'sha paytdagi bolalar ... kerak edi, bugun esa ...|Children back then had to invent games, while today the toy does it for them.
+G The biggest change is probably...|eng katta o'zgarish, ehtimol, ...|The biggest change is probably the number of toys.
+?Can toys help children learn?
+I Yes: puzzles, building blocks and board games develop logic, patience and problem-solving.
+I Dolls and role-play toys teach empathy, language and social skills.
+I The learning comes from playing with others; a toy alone is not a teacher.
+V educational toys|ta'limiy o'yinchoqlar|Parents spend a fortune on educational toys.
+V problem-solving|muammolarni hal qilish|Puzzles develop problem-solving skills.
+V fine motor skills|mayda motorika (qo'l mahorati)|Lego improves fine motor skills.
+V role-play|rolli o'yin|Role-play with dolls helps children express feelings.
+V learn through play|o'yin orqali o'rganmoq|Young children learn through play.
+G The best toys are the ones that...|eng yaxshi o'yinchoqlar ... qiladiganlaridir|The best toys are the ones that make children think.
+G Without realising it, children...|o'zlari sezmagan holda bolalar ...|Without realising it, children practise maths with blocks.
+G It's not the toy itself but...|bu o'yinchoqning o'zi emas, balki ...|It's not the toy itself but how children play with it.
+?Should boys and girls play with different toys?
+I No: all children benefit from building, caring, creating and moving.
+I Shops still divide toys into blue and pink, which limits children's interests.
+I Children should choose freely; many girls love construction sets and many boys love cooking toys.
+V gender stereotypes|gender stereotiplari|Toy adverts reinforce gender stereotypes.
+V pigeonhole|qolipga solmoq|We shouldn't pigeonhole children by gender.
+V reinforce|kuchaytirmoq, mustahkamlamoq|Pink toys reinforce old ideas.
+V a wide range of|keng turdagi|Children should try a wide range of toys.
+V broaden their horizons|dunyoqarashini kengaytirmoq|Different toys broaden their horizons.
+G There's no reason why... shouldn't...|... ning ... qilmasligi uchun hech qanday sabab yo'q|There's no reason why girls shouldn't play with cars.
+G Children should be free to...|bolalar ... da erkin bo'lishi kerak|Children should be free to choose their toys.
+G What's worrying is that...|tashvishlanarlisi shundaki ...|What's worrying is that shops still separate them.
+?Are video games replacing traditional toys?
+I To a large extent, yes: tablets and consoles take up much of children's play time.
+I Games can be social and creative, for example building worlds with friends online.
+I But physical toys and outdoor play develop the body and real-life social skills.
+V screen-based|ekranga asoslangan|Screen-based play is replacing physical play.
+V a console|o'yin pristavkasi|He wanted a console for his birthday.
+V hands-on play|qo'l bilan, amaliy o'yin|Children still need hands-on play.
+V addictive|odatga aylantiruvchi, qaramlik keltiruvchi|Some games are designed to be addictive.
+V go out of fashion|urfdan chiqmoq|Board games never really go out of fashion.
+G To a certain extent, ...|ma'lum darajada|To a certain extent, games have replaced toys.
+G That said, ...|shunday bo'lsa-da|That said, Lego is still hugely popular.
+G Ideally, children would...|ideal holatda, bolalar ...|Ideally, children would have a mix of both.
+?Do children today have too many toys?
+I Many do: birthdays, holidays and relatives mean rooms full of toys that are rarely used.
+I With too many choices, children get bored quickly and value nothing.
+I Fewer, better toys encourage deeper play and creativity.
+V spoilt for choice|tanlov haddan ortiq ko'p|Kids today are spoilt for choice.
+V lose interest|qiziqishni yo'qotmoq|He loses interest in a new toy within a day.
+V less is more|kamroq — ko'proq demak|With toys, less is more.
+V clutter|tartibsizlik, keraksiz narsalar uyumi|The house is full of toy clutter.
+V instant gratification|darhol qoniqish|Lots of toys teach instant gratification.
+G The more toys they have, the less...|o'yinchoqlari qancha ko'p bo'lsa, shuncha kam ...|The more toys they have, the less they value each one.
+G I've noticed that...|men ... ni payqadim|I've noticed that my nephew plays with boxes more than toys.
+G It would be better if parents...|ota-onalar ... qilsa yaxshiroq bo'lardi|It would be better if parents bought fewer, better toys.
+?How does advertising influence the toys children want?
+I TV and YouTube adverts make toys look exciting, so children beg for them.
+I Cartoons and films create characters that then appear on toys, clothes and food.
+I Unboxing videos are adverts in disguise, and young children can't tell the difference.
+V pester power|bolalarning ota-onadan talab qilish kuchi|Adverts rely on pester power.
+V merchandise|brend mahsulotlari (personaj tushirilgan)|Every new cartoon brings new merchandise.
+V target children|bolalarni nishonga olmoq|Many adverts target children directly.
+V unboxing videos|qadoqni ochish videolari|Kids watch unboxing videos for hours.
+V in disguise|niqoblangan, yashirin|Many videos are advertising in disguise.
+G Children are especially vulnerable because...|bolalar ayniqsa himoyasiz, chunki ...|Children are especially vulnerable because they believe what they see.
+G As soon as..., children...|... bilanoq bolalar ...|As soon as a film comes out, children want the toys.
+G There should be stricter rules on...|... bo'yicha qattiqroq qoidalar bo'lishi kerak|There should be stricter rules on adverts aimed at kids.
 ?!Are expensive toys better for children's development than simple ones?
 I No: simple toys like blocks and balls often encourage more imagination.
 I Expensive electronic toys can do the thinking for the child.
@@ -761,18 +1196,18 @@ V quality time|mazmunli birga o'tkazilgan vaqt|Children need quality time more t
 G Not necessarily; in fact, ...|shart emas; aslida ...|Not necessarily; in fact, simple toys are often better.
 G The more a toy does, the less...|o'yinchoq qanchalik ko'p ish qilsa, shunchalik kam ...|The more a toy does, the less the child does.
 G What really matters is...|chindan muhim narsa ...|What really matters is how they play.
-?!Is it better to repair old things or replace them with new ones?
-I Repairing is cheaper and better for the environment.
-I But many modern products are designed to be hard to repair.
-I If repair costs nearly as much as new, replacing can make sense.
-V fix|tuzatmoq|My father fixes everything himself.
-V throwaway culture|ishlatib tashlash madaniyati|We live in a throwaway culture.
-V built to last|uzoq xizmat qiladigan qilib yasalgan|Old Soviet fridges were built to last.
-V spare parts|ehtiyot qismlar|It's hard to find spare parts.
-V environmentally friendly|atrof-muhitga zararsiz|Repairing is more environmentally friendly.
-G Wherever possible, ...|iloji boricha|Wherever possible, I repair things.
-G It only makes sense to replace something if...|biror narsani faqat ... bo'lsagina almashtirish mantiqli|It only makes sense to replace something if repairs are too expensive.
-G Sadly, many products are made so that...|afsuski, ko'p mahsulotlar ... qilib ishlab chiqariladi|Sadly, many products are made so that they can't be fixed.
+?!Why do some adults collect toys?
+I Nostalgia: toys remind them of a happy childhood.
+I Investment: rare figures or cars can become very valuable.
+I It's a hobby that connects them with a community of other collectors.
+V a collector's item|kolleksiya buyumi|Original Star Wars figures are collector's items.
+V a limited edition|cheklangan nashr|He only buys limited editions.
+V relive your childhood|bolaligingizni qayta yashamoq|Collecting lets adults relive their childhood.
+V go up in value|qimmatlashmoq|Some old toys have gone up in value.
+V a niche hobby|tor doiradagi qiziqish|Toy collecting is a niche hobby.
+G For many, it's a way of...|ko'pchilik uchun bu ... usuli|For many, it's a way of remembering childhood.
+G Believe it or not, ...|ishonasizmi, yo'qmi|Believe it or not, some toys sell for thousands of dollars.
+G There's nothing wrong with... as long as...|... sharti bilan ... da yomon narsa yo'q|There's nothing wrong with collecting as long as it's affordable.
 @1f604|Smiling|main
 ?Do you think people who like to smile are more friendly?
 I Usually, yes: a smile makes people seem open and approachable.
@@ -943,7 +1378,7 @@ V nuanced|nozik jihatlarni hisobga oladigan|Life decisions need nuanced advice.
 G It can be useful for..., although...|u ... uchun foydali bo'lishi mumkin, garchi ...|It can be useful for planning, although it makes mistakes.
 G I wouldn't rely on it for...|men ... uchun unga tayanmasdim|I wouldn't rely on it for medical decisions.
 G As AI improves, ...|sun'iy intellekt rivojlangan sari|As AI improves, its advice will get better.
-@1f4bb|Apps or Programs|main
+@1f4bb|Apps|main
 ?What are the drawbacks of having too many apps?
 I They slow down the phone and use storage and battery.
 I Constant notifications are distracting.
@@ -1028,19 +1463,7 @@ V harmful|zararli|Some content is harmful for children.
 G Not until they're old enough to...|ular ... ga yetarlicha katta bo'lmaguncha emas|Not until they're old enough to understand the risks.
 G If they do use them, ...|agar ishlatishsa, ...|If they do use them, parents should set rules.
 G Banning them completely might...|ularni butunlay taqiqlash ... mumkin|Banning them completely might make them more attractive.
-@2708|Working Abroad, Travelling|main
-?Why do people like travelling?
-I To see new places, cultures and food.
-I To relax and escape everyday routine.
-I To learn about themselves and become more open-minded.
-V broaden your horizons|dunyoqarashni kengaytirmoq|Travel broadens your horizons.
-V a change of scenery|muhitni o'zgartirish|Sometimes you just need a change of scenery.
-V off the beaten track|odamlar kam boradigan joylarga|I like going off the beaten track.
-V soak up the atmosphere|muhitdan bahramand bo'lmoq|I love soaking up the atmosphere of old cities.
-V open-minded|ochiq fikrli|Travelling makes people more open-minded.
-G There are many reasons, but the main one is...|sabablar ko'p, lekin asosiysi ...|There are many reasons, but the main one is curiosity.
-G Travelling allows people to...|sayohat odamlarga ... imkonini beradi|Travelling allows people to forget their worries.
-G For me personally, ...|shaxsan men uchun|For me personally, it's about food.
+@1f30d|Working Abroad|main
 ?What jobs can people do abroad for a short period of time?
 I Seasonal work: farms, hotels and tourist resorts.
 I Teaching English, au pair work or volunteering.
@@ -1065,6 +1488,66 @@ V homesick|vatanni sog'ingan|Many workers feel homesick.
 G Overall, it's positive, but...|umuman olganda ijobiy, lekin ...|Overall, it's positive, but it has a cost.
 G On the one hand, ...; on the other hand, ...|bir tomondan, ...; boshqa tomondan, ...|On the one hand, people earn more; on the other, families suffer.
 G Ideally, people should be able to... and then...|ideal holatda odamlar ... va keyin ... olishi kerak|Ideally, people should be able to work abroad and then return with new skills.
+?Why do people want to work abroad?
+I Higher salaries: a builder in Korea or a nurse in Germany earns many times more than at home.
+I Career growth: international experience, new skills and a better CV.
+I Adventure and lifestyle: living in a new culture and learning a language.
+V a higher standard of living|yuqoriroq turmush darajasi|People move for a higher standard of living.
+V send money home|uyga pul jo'natmoq|Many Uzbeks in Russia send money home every month.
+V career prospects|martaba istiqbollari|Working in Dubai improved his career prospects.
+V gain experience|tajriba orttirmoq|She went to London to gain international experience.
+V a fresh start|yangi boshlanish|For some, moving abroad is a fresh start.
+G The main pull factor is...|asosiy jalb qiluvchi omil ...|The main pull factor is money.
+G For many families in my country, ...|mamlakatimizdagi ko'p oilalar uchun ...|For many families in my country, a relative abroad is their main income.
+G It's not only about money; ...|gap faqat pulda emas|It's not only about money; it's about opportunity.
+?What effect does working abroad have on families?
+I Positive: money sent home pays for education, houses and healthcare.
+I Negative: children grow up without a parent, and couples live apart for years.
+I Video calls help, but they can't replace being together.
+V remittances|chet eldan yuboriladigan pul o'tkazmalari|Remittances make up a big part of our economy.
+V live apart|alohida yashamoq|Many couples live apart for years.
+V make sacrifices|qurbonlik qilmoq|Parents make huge sacrifices for their children.
+V emotional toll|ruhiy zarba, og'irlik|Separation takes an emotional toll.
+V keep in touch|aloqada bo'lmoq|Families keep in touch through video calls.
+G It's a trade-off between... and...|bu ... va ... o'rtasidagi tanlov|It's a trade-off between money and family time.
+G While the money..., the absence...|pul ... bo'lsa-da, yo'qlik ...|While the money helps, the absence hurts.
+G Children whose parents work abroad often...|ota-onasi chet elda ishlaydigan bolalar ko'pincha ...|Children whose parents work abroad often live with grandparents.
+?Is it bad for a country when skilled people go abroad?
+I In the short term, yes: the country loses doctors, engineers and teachers it trained.
+I But money sent home supports the economy, and some people return with new skills.
+I The solution is to make staying more attractive, with better pay and conditions.
+V brain drain|aql-idrok ketishi (mutaxassislar oqimi)|Brain drain is a serious problem for developing countries.
+V skilled workers|malakali ishchilar|Germany needs skilled workers.
+V return home|vatanga qaytmoq|More young specialists now return home.
+V invest in|... ga sarmoya kiritmoq|The state invests in their education.
+V retain talent|iqtidorni saqlab qolmoq|Companies need to retain talent.
+G In the long run, however, ...|biroq uzoq muddatda|In the long run, however, returning workers bring new ideas.
+G Unless conditions improve, ...|sharoit yaxshilanmasa, ...|Unless conditions improve, the best graduates will keep leaving.
+G It's a loss, but not necessarily a permanent one.|bu yo'qotish, lekin doimiy bo'lishi shart emas|Brain drain is a loss, but not necessarily a permanent one.
+?What skills do people need to work successfully in another country?
+I Language skills are the most important, both for work and daily life.
+I Adaptability and openness to different customs and ways of working.
+I Professional qualifications that are recognised abroad.
+V adaptability|moslashuvchanlik|Adaptability is key when you move abroad.
+V culture shock|madaniy shok|Most people experience culture shock at first.
+V recognised qualifications|tan olingan malaka hujjatlari|Doctors need recognised qualifications.
+V fit in|moslashmoq, o'z o'rnini topmoq|It took him a year to fit in.
+V open-minded|ochiq fikrli|Open-minded people adapt faster.
+G Above all, you need...|eng avvalo sizga ... kerak|Above all, you need a good level of the language.
+G Without..., it's almost impossible to...|... siz ... deyarli imkonsiz|Without the language, it's almost impossible to get a good job.
+G People who are... tend to adapt more easily.|... odamlar osonroq moslashadi|People who are open-minded tend to adapt more easily.
+?Will remote work reduce the need to move abroad for work?
+I Partly: programmers and designers can now earn foreign salaries from home.
+I But many jobs need physical presence: building, nursing, farming and hospitality.
+I Time zones, taxes and the wish to experience another culture still make people move.
+V work remotely|masofadan ishlamoq|My friend works remotely for a US company.
+V a digital nomad|raqamli ko'chmanchi|Digital nomads work from anywhere.
+V hands-on jobs|qo'l mehnati talab qiladigan ishlar|Hands-on jobs can't be done online.
+V time zones|vaqt mintaqalari|Different time zones make meetings hard.
+V relocate|ko'chib o'tmoq|Fewer people need to relocate for IT jobs.
+G For certain jobs, ...|ba'zi ishlar uchun|For certain jobs, remote work is already the norm.
+G That said, it will never fully replace...|shunday bo'lsa-da, u hech qachon ... ni to'liq almashtirmaydi|That said, it will never fully replace moving abroad.
+G I expect we'll see more...|... ko'proq bo'lishini kutaman|I expect we'll see more people working for foreign firms from home.
 ?!What problems do people face when they move to work in another country?
 I Language barriers and culture shock.
 I Loneliness and missing family.
@@ -1089,43 +1572,128 @@ V invest in|... ga sarmoya kiritmoq|Returning workers invest in local businesses
 G It could be beneficial, provided that...|... sharti bilan bu foydali bo'lishi mumkin|It could be beneficial, provided that they come back.
 G At the same time, governments should...|shu bilan birga, hukumatlar ... kerak|At the same time, governments should improve jobs at home.
 G If..., the country will...|agar ..., mamlakat ...|If they return, the country will benefit.
-@1f3fa|Old Things, Museums|main
-?What are the differences between the things that people keep today and the things that people kept in the past?
-I In the past: letters, printed photos, diaries and handmade objects.
-I Today: digital files, photos in the cloud and messages.
-I Past objects were fewer but more precious; today we keep much more but value it less.
-V keepsakes|esdalik buyumlar|My mother keeps old keepsakes in a box.
-V stored in the cloud|bulutli xotirada saqlangan|My photos are stored in the cloud.
-V physical objects|moddiy buyumlar|People used to keep more physical objects.
-V handwritten letters|qo'lda yozilgan xatlar|My grandparents kept handwritten letters.
-V disposable|bir martalik, ishlatib tashlanadigan|Today many things are disposable.
-G In the past, people tended to keep..., whereas now...|ilgari odamlar ... ni saqlashardi, endi esa ...|In the past, people tended to keep letters, whereas now they keep screenshots.
-G The main difference is that...|asosiy farq shundaki ...|The main difference is that most things are digital now.
-G Because..., people valued them more|... bo'lgani uchun odamlar ularni ko'proq qadrlashardi|Because photos were rare, people valued them more.
-?As well as family photographs, what are some other things that people keep in their family for a long time?
-I Jewellery, watches and wedding items.
-I Documents: certificates, letters and diplomas.
-I Traditional items like suzani, dishes and carpets.
-V jewellery|zargarlik buyumlari|My grandmother's jewellery is kept for the brides of the family.
-V embroidery|kashtachilik|A hand-made suzani is a beautiful piece of embroidery.
-V documents|hujjatlar|We keep my grandfather's war documents.
-V priceless|bebaho|Some things are priceless to the family.
-V a chest|sandiq|Old things are kept in a wooden chest.
-G Apart from photos, many families keep...|suratlardan tashqari ko'p oilalar ... ni saqlashadi|Apart from photos, many families keep jewellery.
-G Things like... are often kept because...|... kabi narsalar ko'pincha ... uchun saqlanadi|Things like dishes are often kept because they were used at weddings.
-G In my family, we still have...|bizning oilada hali ham ... bor|In my family, we still have my great-grandmother's carpet.
-?In your culture, what sorts of things do people pass down from generation to generation?
-I Suzani, carpets and traditional clothes like chapan and doppi.
-I Jewellery, especially for daughters and brides.
-I Recipes, traditions and family values, not just objects.
-V pass down|avloddan avlodga qoldirmoq|Suzani are passed down to daughters.
-V a doppi|do'ppi|My grandfather's doppi is very old.
-V a dowry|sep|Embroidered items are part of a bride's dowry.
-V a family recipe|oilaviy retsept|Our plov is a family recipe.
-V values|qadriyatlar|The most important things passed down are values.
-G In Uzbekistan, it's traditional to...|O'zbekistonda ... an'anaviy|In Uzbekistan, it's traditional to give suzani to brides.
-G Not only objects but also... are passed down|nafaqat buyumlar, balki ... ham avloddan avlodga o'tadi|Not only objects but also recipes are passed down.
-G These things are treasured because...|bu narsalar ... uchun qadrlanadi|These things are treasured because they connect generations.
+?!Is it better to work abroad when you are young or later in life?
+I Young people adapt faster, have fewer responsibilities and gain experience early.
+I Older people bring more skills and can earn higher salaries abroad.
+I Most agree that the twenties are the easiest time to move.
+V settle down|o'rnashmoq, oila qurmoq|It's harder to move once you settle down.
+V tie someone down|kimnidir bog'lab qo'ymoq|Family and a mortgage tie you down.
+V gain a head start|oldinga chiqib olmoq|Working abroad early gives you a head start.
+V senior positions|yuqori lavozimlar|Experienced people can get senior positions abroad.
+V adapt|moslashmoq|Young people adapt more quickly.
+G The younger you are, the easier it is to...|qancha yosh bo'lsangiz, ... shuncha oson|The younger you are, the easier it is to adapt.
+G Once you have a family, ...|oila qurganingizdan keyin ...|Once you have a family, moving becomes complicated.
+G If I had the chance, I'd...|imkonim bo'lsa, men ... edim|If I had the chance, I'd work abroad for two years now.
+@2708|Travelling|main
+?Why do people like travelling?
+I To see new places, cultures and food.
+I To relax and escape everyday routine.
+I To learn about themselves and become more open-minded.
+V broaden your horizons|dunyoqarashni kengaytirmoq|Travel broadens your horizons.
+V a change of scenery|muhitni o'zgartirish|Sometimes you just need a change of scenery.
+V off the beaten track|odamlar kam boradigan joylarga|I like going off the beaten track.
+V soak up the atmosphere|muhitdan bahramand bo'lmoq|I love soaking up the atmosphere of old cities.
+V open-minded|ochiq fikrli|Travelling makes people more open-minded.
+G There are many reasons, but the main one is...|sabablar ko'p, lekin asosiysi ...|There are many reasons, but the main one is curiosity.
+G Travelling allows people to...|sayohat odamlarga ... imkonini beradi|Travelling allows people to forget their worries.
+G For me personally, ...|shaxsan men uchun|For me personally, it's about food.
+?How has travelling changed compared with the past?
+I It's cheaper and faster: budget airlines and online booking let ordinary families fly.
+I Information is everywhere: maps, reviews and translation apps remove much of the uncertainty.
+I But mass tourism means popular places are crowded and less authentic.
+V budget airlines|arzon aviakompaniyalar|Budget airlines made travel affordable.
+V book online|onlayn bron qilmoq|We book everything online now.
+V mass tourism|ommaviy turizm|Mass tourism has changed old cities.
+V within reach|qo'l yetadigan|Foreign holidays are now within reach for most families.
+V a once-in-a-lifetime trip|umrda bir marta bo'ladigan sayohat|For my grandparents, Mecca was a once-in-a-lifetime trip.
+G Travel used to be..., but now it's...|sayohat avval ... edi, hozir esa ...|Travel used to be a luxury, but now it's normal.
+G Thanks to the internet, ...|internet tufayli|Thanks to the internet, you can plan a trip in an hour.
+G The downside is that...|salbiy tomoni shundaki|The downside is that famous places are packed.
+?Is it better to travel alone or with others?
+I Alone: total freedom, more contact with locals and greater self-confidence.
+I With others: safer, cheaper, and you share memories with people you love.
+I It depends on the trip; I'd travel with friends for fun and alone to learn.
+V at your own pace|o'z sur'atingizda|Travelling alone lets you go at your own pace.
+V step out of your comfort zone|qulaylik doirangizdan chiqmoq|Solo travel pushes you out of your comfort zone.
+V split the cost|xarajatni bo'lishmoq|Friends can split the cost of a hotel.
+V a travel companion|sayohat hamrohi|A good travel companion makes the trip.
+V independence|mustaqillik|Solo trips build independence.
+G Each has its own advantages: ...|har birining o'z afzalliklari bor|Each has its own advantages: freedom or company.
+G If I had to choose, I'd say...|tanlashga to'g'ri kelsa, ... der edim|If I had to choose, I'd say with friends.
+G Travelling alone forces you to...|yolg'iz sayohat sizni ... ga majbur qiladi|Travelling alone forces you to talk to strangers.
+?Does travelling really broaden the mind?
+I Yes: meeting other cultures challenges stereotypes and makes people more tolerant.
+I It teaches practical skills such as planning, problem-solving and communication.
+I But only if you engage; staying in a resort and eating at chains teaches little.
+V broaden the mind|dunyoqarashni kengaytirmoq|They say travel broadens the mind.
+V challenge stereotypes|stereotiplarni sindirmoq|Meeting locals challenges stereotypes.
+V see the world through different eyes|dunyoga boshqacha ko'z bilan qaramoq|Travel teaches you to see the world through different eyes.
+V a tourist bubble|sayyohlik pufagi (mahalliy hayotdan uzilgan)|Some tourists never leave the tourist bubble.
+V immerse yourself in|... ga sho'ng'imoq|Try to immerse yourself in the local culture.
+G It does, but only if...|ha, lekin faqat ... bo'lsa|It does, but only if you meet local people.
+G You can't really understand a culture until...|... gacha madaniyatni chinakam tushuna olmaysiz|You can't really understand a culture until you live it.
+G Simply visiting a place doesn't mean...|shunchaki joyga borish ... degani emas|Simply visiting a place doesn't mean you understand it.
+?What effects does tourism have on local people?
+I Positive: jobs, income for small businesses and money to restore historic sites.
+I Negative: higher prices, crowded streets and traditions turned into shows.
+I In Samarkand and Bukhara tourism has created many jobs but also raised rents.
+V boost the local economy|mahalliy iqtisodiyotni ko'tarmoq|Tourism boosts the local economy.
+V overtourism|haddan ortiq turizm|Venice suffers from overtourism.
+V commercialised|tijoratlashgan|Some festivals have become commercialised.
+V drive up prices|narxlarni oshirib yubormoq|Tourists drive up prices in the old city.
+V preserve traditions|an'analarni saqlamoq|Tourism money helps preserve traditions.
+G On the plus side, ...|ijobiy tomondan|On the plus side, it creates jobs.
+G The challenge is to... without...|vazifa — ... ni ... siz amalga oshirish|The challenge is to attract tourists without losing our identity.
+G Local people sometimes feel that...|mahalliy aholi ba'zan ... deb his qiladi|Local people sometimes feel that the city no longer belongs to them.
+?Do you prefer to plan a trip carefully or travel spontaneously?
+I Planning saves money, avoids stress and makes sure you see the main sights.
+I Spontaneous travel gives surprises and the best stories.
+I A good mix: book the flights and hotel, but leave the days free.
+V plan down to the last detail|eng mayda tafsilotigacha rejalashtirmoq|My mother plans trips down to the last detail.
+V go with the flow|vaziyatga qarab harakat qilmoq|On holiday I like to go with the flow.
+V an itinerary|sayohat rejasi, yo'nalish|We followed a strict itinerary.
+V on the spur of the moment|to'satdan, o'ylamasdan|We went to Khiva on the spur of the moment.
+V leave room for|... uchun joy qoldirmoq|Always leave room for surprises.
+G I tend to..., but I also like to...|men ... ga moyilman, lekin ... ni ham yoqtiraman|I tend to plan, but I also like to explore freely.
+G Some of my best memories came from...|eng yaxshi xotiralarimning ba'zilari ... dan kelgan|Some of my best memories came from unplanned days.
+G The ideal is somewhere in between.|ideal holat — o'rtada|The ideal is somewhere in between.
+?Should people explore their own country before travelling abroad?
+I Many people know Paris better than their own regions, which is a shame.
+I Domestic travel is cheaper, supports the local economy and teaches you about your roots.
+I But foreign travel gives a different perspective, so both are valuable.
+V domestic travel|ichki turizm|Domestic travel is growing in Uzbekistan.
+V hidden gems|yashirin durdonalar|The Fergana Valley is full of hidden gems.
+V your roots|ildizlaringiz|Exploring your country connects you with your roots.
+V a fresh perspective|yangi nuqtai nazar|Foreign travel gives you a fresh perspective.
+V on your doorstep|ostonangizda, yoningizda|There are amazing places right on your doorstep.
+G It's a pity that many people...|ko'p odamlar ... ekani achinarli|It's a pity that many people have never seen Khiva.
+G I'd recommend starting with...|... dan boshlashni tavsiya qilgan bo'lardim|I'd recommend starting with your own country.
+G Ideally, people would do both.|ideal holatda, odamlar ikkalasini ham qilardi|Ideally, people would do both.
+?How has social media changed the way people travel?
+I People choose destinations because of beautiful photos they saw online.
+I Some travel more for the picture than for the experience.
+I Reviews and travel bloggers make planning easier and reveal new places.
+V Instagrammable|Instagram uchun chiroyli|Cafés design Instagrammable interiors.
+V a bucket list|hayotda qilinishi kerak bo'lgan ishlar ro'yxati|Cappadocia is on my bucket list.
+V travel influencers|sayohat blogerlari|Travel influencers promote hotels.
+V show off|maqtanmoq, ko'z-ko'z qilmoq|Some people travel just to show off.
+V reviews|sharhlar|I always read reviews before booking.
+G Places that were once unknown are now...|bir vaqtlar noma'lum bo'lgan joylar endi ...|Places that were once unknown are now crowded.
+G Some people seem more interested in... than in...|ba'zilar ... dan ko'ra ... ga ko'proq qiziqadi|Some people seem more interested in the photo than in the place.
+G Used wisely, it can...|oqilona ishlatilsa, u ... mumkin|Used wisely, it can help you find great places.
+?!Will space travel ever become common for ordinary people?
+I Private companies are already selling short trips, but tickets cost millions.
+I Prices may fall, as they did with flights in the twentieth century.
+I Safety, cost and the environment mean it won't be normal in our lifetime.
+V space tourism|kosmik turizm|Space tourism is just beginning.
+V affordable|hamyonbop|It won't be affordable for decades.
+V a pipe dream|amalga oshmaydigan orzu|For most of us, space travel is a pipe dream.
+V the carbon footprint|uglerod izi|Rocket launches have a huge carbon footprint.
+V in our lifetime|bizning umrimizda|I doubt it will happen in our lifetime.
+G Just as flying was once..., space travel may...|xuddi parvoz bir vaqtlar ... bo'lganidek, kosmik sayohat ...|Just as flying was once a luxury, space travel may become normal.
+G I can't see it happening until...|... gacha bu sodir bo'lishini tasavvur qilolmayman|I can't see it happening until prices drop massively.
+G Who knows? Maybe our grandchildren will...|kim biladi? balki nevaralarimiz ...|Who knows? Maybe our grandchildren will holiday on the Moon.
+@1f3fa|Museums|main
 ?What kinds of things are kept in museums?
 I Historical objects: tools, coins, weapons and clothes.
 I Art: paintings, sculptures and crafts.
@@ -1150,18 +1718,78 @@ V immersive|ichiga tortib oladigan|Some exhibitions use immersive VR.
 G Technology has made museums more...|texnologiya muzeylarni yanada ... qildi|Technology has made museums more engaging.
 G Thanks to..., people can now...|... tufayli odamlar endi ... olishadi|Thanks to virtual tours, people can now visit from home.
 G Some people worry that...|ba'zilar ... deb xavotirlanadi|Some people worry that screens distract from real objects.
-?!Should museums be free for everyone?
-I Yes: culture and history should be open to all, including poorer families.
-I Free entry attracts more visitors, especially young people.
-I But museums need money, so donations or government support are needed.
-V free of charge|bepul|Many museums in London are free of charge.
-V accessible|hamma uchun ochiq, qulay|Culture should be accessible to everyone.
-V funding|moliyalashtirish|Museums depend on government funding.
-V a donation|xayriya|Visitors can leave a donation.
-V maintenance|parvarish, ta'mirlash|Old buildings need expensive maintenance.
-G In principle, yes, but...|prinsip jihatdan ha, lekin ...|In principle, yes, but someone has to pay.
-G A good compromise would be...|yaxshi murosa ... bo'lardi|A good compromise would be free entry for students.
-G If museums were free, ...|agar muzeylar bepul bo'lsa, ...|If museums were free, more families would go.
+?Why do some people visit galleries or museums instead of viewing artworks online?
+I Seeing real art shows size, colour and texture that screens can't.
+I The atmosphere and quiet make it a special experience.
+I It's a social outing with friends or family.
+V up close|yaqindan|You can see the brushstrokes up close.
+V texture|tekstura, sirt|Screens don't show texture.
+V awe-inspiring|hayratlanarli|The real painting was awe-inspiring.
+V a day out|tashqarida o'tkaziladigan kun|A gallery is a nice day out.
+V the real thing|asli|Nothing compares to seeing the real thing.
+G There's no comparison between... and...|... bilan ... ni solishtirib bo'lmaydi|There's no comparison between a photo and the original.
+G Online, you can't...|onlaynda ... olmaysiz|Online, you can't feel the size of a painting.
+G For many people, it's about...|ko'pchilik uchun bu ... haqida|For many people, it's about the experience.
+?Do you think galleries and museums should be free of charge?
+I Free entry makes art accessible to everyone, including students and families.
+I It encourages people to visit more often.
+I But they need money for staff, security and conservation.
+V free admission|bepul kirish|Free admission attracts more visitors.
+V conservation|asrash, saqlash|Conservation of old paintings is expensive.
+V subsidise|subsidiya bermoq|The government should subsidise museums.
+V a token fee|ramziy to'lov|A token fee is fair.
+V discounts|chegirmalar|Students should get discounts.
+G I think they should be free for..., at least|menimcha, hech bo'lmaganda ... uchun bepul bo'lishi kerak|I think they should be free for children, at least.
+G One solution might be...|yechimlardan biri ... bo'lishi mumkin|One solution might be free days once a month.
+G If entry were free, ...|agar kirish bepul bo'lsa, ...|If entry were free, more families would go.
+?Why do people visit museums?
+I To learn: museums show history, science and art in a way books cannot.
+I For the experience: seeing a real ancient object creates a strong emotional connection.
+I Tourism: visitors want to understand the culture of the place they are visiting.
+V bring history to life|tarixni jonlantirmoq|Good museums bring history to life.
+V an exhibit|eksponat|The most popular exhibit is the ancient Quran.
+V broaden your knowledge|bilimingizni kengaytirmoq|Museums broaden your knowledge without exams.
+V cultural heritage|madaniy meros|Museums protect our cultural heritage.
+V awe-inspiring|hayratga soladigan|Seeing the real Registan tiles is awe-inspiring.
+G There's nothing quite like...|... ga teng keladigan narsa yo'q|There's nothing quite like standing in front of a real masterpiece.
+G People go not only to... but also to...|odamlar nafaqat ..., balki ... uchun ham boradi|People go not only to learn but also to relax.
+G What draws people in is...|odamlarni jalb qiladigan narsa ...|What draws people in is the chance to see the real thing.
+?Are school trips to museums valuable?
+I Yes: children remember what they see much better than what they read.
+I Trips make history and science real and spark new interests.
+I They work best when teachers prepare tasks, rather than just walking through halls.
+V a field trip|o'quv sayohati|Our class went on a field trip to the history museum.
+V spark an interest|qiziqish uyg'otmoq|One visit sparked my interest in archaeology.
+V interactive displays|interaktiv ko'rgazmalar|Children love interactive displays.
+V learn first-hand|bevosita o'rganmoq|Pupils learn first-hand about the past.
+V stick in your memory|xotirada qolmoq|A museum trip sticks in your memory.
+G Children are far more likely to remember... than...|bolalar ... ni ... dan ko'ra eslab qolishga ancha moyil|Children are far more likely to remember a mummy than a textbook page.
+G Provided that..., trips can...|... sharti bilan sayohatlar ... mumkin|Provided that teachers prepare well, trips can be very valuable.
+G I still remember...|men hali ham ... ni eslayman|I still remember my first visit to the Amir Temur museum.
+?What makes a museum interesting?
+I Good stories: objects explained through the people who made and used them.
+I Interactive and modern displays: touch screens, sound, reconstructions and VR.
+I Comfortable design: clear signs, places to sit, a café and not too much text.
+V curated|saralab tuzilgan|The exhibition is beautifully curated.
+V immersive|ichiga tortib oluvchi|Immersive exhibitions use light and sound.
+V dull|zerikarli|Rows of objects behind glass can be dull.
+V hands-on exhibits|qo'l bilan ushlab ko'riladigan eksponatlar|Science museums have lots of hands-on exhibits.
+V tell a story|hikoya qilmoq|The best museums tell a story.
+G What makes the difference is...|farqni yaratadigan narsa ...|What makes the difference is how objects are explained.
+G Instead of just..., good museums...|shunchaki ... o'rniga yaxshi muzeylar ...|Instead of just showing objects, good museums explain them.
+G The more interactive it is, the more...|qancha interaktiv bo'lsa, shuncha ...|The more interactive it is, the more children enjoy it.
+?Do museums in your country attract more tourists or local people?
+I Mostly tourists: museums in Samarkand, Bukhara and Khiva are full of foreign visitors.
+I Locals often think they already know their history, so they rarely visit.
+I Schools bring children, and families visit during holidays such as Navruz.
+V a tourist attraction|sayyohlik maskani|The Registan is our main tourist attraction.
+V take something for granted|qadriga yetmaslik|Locals take their heritage for granted.
+V off the beaten track|odatiy yo'nalishdan chetda|Smaller museums are off the beaten track.
+V footfall|tashrif buyuruvchilar oqimi|Museum footfall rises in spring.
+V promote|targ'ib qilmoq|Museums should promote themselves to local families.
+G Ironically, those who live nearby...|ajabki, yaqinda yashovchilar ...|Ironically, those who live nearby visit least.
+G As far as I can tell, ...|bilishimcha|As far as I can tell, most visitors are foreigners.
+G It's a shame that...|... achinarli|It's a shame that locals don't visit more often.
 ?!Will people still visit museums in the future?
 I Yes: seeing real objects is a special experience screens can't replace.
 I Museums will become more interactive to compete with entertainment.
@@ -1174,7 +1802,19 @@ V hands-on|amaliy, qo'l bilan|Hands-on activities bring families in.
 G I'm sure people will still..., because...|odamlar baribir ... deb ishonaman, chunki ...|I'm sure people will still visit, because real objects are magical.
 G They may look different, with more...|ular boshqacha ko'rinishi mumkin, ko'proq ... bilan|They may look different, with more screens.
 G Nothing can replace...|... o'rnini hech narsa bosa olmaydi|Nothing can replace standing in front of a real painting.
-@1f68c|Transportation, Air Pollution|main
+?!Should museums return objects to the countries they came from?
+I Many argue yes, because some objects were taken during wars or colonial rule.
+I Others say large museums can protect and display them to millions of visitors.
+I Each case should be judged on how the object was obtained.
+V artefacts|tarixiy buyumlar, artefaktlar|Many artefacts were taken during the colonial era.
+V return|qaytarmoq|Some museums have started to return stolen objects.
+V the rightful owner|qonuniy egasi|The country is the rightful owner of its treasures.
+V on loan|vaqtincha berilgan|Some objects could be displayed on loan.
+V a sensitive issue|nozik masala|Repatriation is a sensitive issue.
+G If something was taken by force, ...|agar biror narsa kuch bilan olingan bo'lsa, ...|If something was taken by force, it should be returned.
+G A fair solution might be...|adolatli yechim ... bo'lishi mumkin|A fair solution might be long-term loans.
+G It depends on how it was acquired.|bu qanday qo'lga kiritilganiga bog'liq|Ultimately, it depends on how it was acquired.
+@1f68c|Transportation|main
 ?How are transportation systems in rural and urban areas different?
 I Cities have buses, metro, taxis and frequent services.
 I Villages have few buses, so people depend on cars or shared taxis.
@@ -1199,18 +1839,6 @@ V catch on|ommalashmoq|Electric scooters are starting to catch on.
 G Without a doubt, ... are more popular|shubhasiz, ... mashhurroq|Without a doubt, cars are more popular.
 G Partly because..., and partly because...|qisman ... sababli, qisman ... sababli|Partly because of the heat, and partly because of the distances.
 G That said, ... is becoming more popular|shunday bo'lsa-da, ... ommalashib bormoqda|That said, cycling is becoming more popular in parks.
-?Do you think air pollution comes mostly from mobile vehicles?
-I In big cities, traffic is a major source.
-I Factories, power stations and heating also pollute heavily.
-I Dust and burning rubbish add to the problem in some areas.
-V exhaust fumes|chiqindi gazlar|Exhaust fumes fill the streets at rush hour.
-V a major source|asosiy manba|Traffic is a major source of pollution.
-V emissions|chiqindilar (gaz)|Factories have high emissions.
-V smog|tutun-tuman|Smog covers the city in winter.
-V contribute to|... ga hissa qo'shmoq|Heating contributes to winter pollution.
-G Vehicles are a big part of it, but...|transport buning katta qismi, lekin ...|Vehicles are a big part of it, but not the only source.
-G In winter especially, ...|ayniqsa qishda|In winter especially, heating makes the air worse.
-G It's a combination of...|bu ... ning yig'indisi|It's a combination of cars, factories and dust.
 ?Do you think people need to change the way of transportation drastically to protect the environment?
 I Yes: more public transport, cycling and electric cars are needed.
 I But change must be realistic and affordable for ordinary people.
@@ -1223,6 +1851,66 @@ V affordable|hamyonbop|Green transport must be affordable.
 G Change is necessary, but it has to be...|o'zgarish zarur, lekin u ... bo'lishi kerak|Change is necessary, but it has to be gradual.
 G If governments..., people would...|agar hukumatlar ..., odamlar ...|If governments improved buses, people would leave their cars at home.
 G Small steps, like..., can...|... kabi kichik qadamlar ... mumkin|Small steps, like walking short distances, can help.
+?How could public transport be improved in your city?
+I More routes and more frequent buses, especially to new districts.
+I Modern, clean vehicles with air conditioning and electronic payment.
+I Dedicated bus lanes so buses don't get stuck in traffic with cars.
+V frequent services|tez-tez qatnov|Frequent services would make people leave their cars.
+V a bus lane|avtobus yo'lagi|A bus lane lets buses skip the traffic.
+V overcrowded|haddan ortiq gavjum|Buses are overcrowded at rush hour.
+V reliable|ishonchli|People want transport that is reliable.
+V the metro network|metro tarmog'i|Tashkent is expanding its metro network.
+G The first thing I'd do is...|birinchi qiladigan ishim ...|The first thing I'd do is add more buses.
+G If buses were faster than cars, people would...|avtobuslar mashinadan tezroq bo'lsa, odamlar ... edi|If buses were faster than cars, people would use them.
+G What's really needed is...|haqiqatan kerak bo'lgan narsa ...|What's really needed is a reliable timetable.
+?What causes traffic jams in big cities?
+I Too many private cars, often with only one person inside.
+I Poor planning: narrow roads, bad junctions and few alternatives to driving.
+I Everyone travels at the same time, at the start and end of the working day.
+V rush hour|tig'iz soat|Rush hour lasts two hours in Tashkent.
+V gridlock|to'liq tirbandlik|The city centre was in complete gridlock.
+V bumper to bumper|bir-biriga yopishib (tirbandlikda)|Cars were bumper to bumper on the ring road.
+V road works|yo'l ta'mirlash ishlari|Road works make traffic even worse.
+V car ownership|avtomobilga egalik|Car ownership has doubled in ten years.
+G The root cause is...|asl sabab ...|The root cause is the number of cars.
+G Added to that, ...|bunga qo'shimcha ravishda|Added to that, the roads are badly planned.
+G As long as..., traffic will...|... ekan, tirbandlik ...|As long as everyone drives, traffic will get worse.
+?Should public transport be free?
+I Free transport would cut traffic and pollution and help poorer people.
+I But someone must pay: taxes would rise or the service might get worse.
+I A good compromise is free travel for students, pensioners and children.
+V fare|yo'l haqi|Bus fares are cheap in Uzbekistan.
+V fund|moliyalashtirmoq|The city would need to fund it through taxes.
+V low-income|kam daromadli|Free buses help low-income families.
+V get people out of their cars|odamlarni mashinadan tushirmoq|Free transport could get people out of their cars.
+V concessions|imtiyozlar|Pensioners get concessions on the metro.
+G In theory..., but in practice...|nazariyada ..., amalda esa ...|In theory it's a great idea, but in practice it's expensive.
+G The question is who would pay for...|savol shundaki, ... uchun kim to'laydi|The question is who would pay for it.
+G At the very least, ...|hech bo'lmaganda|At the very least, students should travel free.
+?How will transport change in the future?
+I Electric cars will replace petrol cars in most cities.
+I Driverless cars and buses may make roads safer and cheaper to use.
+I Cities will be designed for walking and cycling, with fewer cars in the centre.
+V electric vehicles|elektromobillar|Electric vehicles are becoming popular in Tashkent.
+V driverless cars|haydovchisiz mashinalar|Driverless cars are being tested in China.
+V high-speed rail|tezyurar temir yo'l|The Afrosiyob is our high-speed rail.
+V car-free|mashinasiz|Some European cities have car-free centres.
+V phase out|bosqichma-bosqich to'xtatmoq|Petrol cars will be phased out.
+G Within the next twenty years, ...|keyingi yigirma yil ichida|Within the next twenty years, most cars will be electric.
+G It's likely that..., although...|... ehtimoli bor, garchi ...|It's likely that driverless cars will arrive, although slowly.
+G I wouldn't be surprised if...|... bo'lsa hayron bo'lmasdim|I wouldn't be surprised if flying taxis appeared.
+?How does a long commute affect people?
+I It wastes hours every week that could be spent with family or resting.
+I It causes stress, tiredness and less time for exercise.
+I Some people use the time well, reading or listening to podcasts on the train.
+V commute|ish joyiga qatnov|My commute takes an hour each way.
+V a commuter|har kuni qatnovchi|The metro is full of commuters.
+V draining|holdan toydiruvchi|A long commute is draining.
+V make the most of|... dan unumli foydalanmoq|I make the most of my commute by reading.
+V work-life balance|ish va hayot muvozanati|Long commutes damage work-life balance.
+G Spending two hours a day on the road means...|kuniga ikki soat yo'lda o'tkazish ... demak|Spending two hours a day on the road means less time for family.
+G Not surprisingly, ...|ajablanarli emas|Not surprisingly, long commutes increase stress.
+G If you travel by train, at least you can...|poezdda borsangiz, hech bo'lmaganda ...|If you travel by train, at least you can read.
 ?!Should cars be banned from city centres?
 I It would cut pollution and noise and make streets safer.
 I City centres would become nicer for walking and cafés.
@@ -1235,6 +1923,115 @@ V alternative|muqobil|People need a good alternative.
 G It would work only if...|bu faqat ... bo'lsa ish beradi|It would work only if public transport were excellent.
 G The benefits would include...|foydalari qatoriga ... kiradi|The benefits would include cleaner air.
 G A partial ban, for example..., might...|qisman taqiq, masalan ..., ... mumkin|A partial ban, for example at weekends, might be a good start.
+?!Will people stop owning cars in the future?
+I In big cities, perhaps: car sharing, taxis and better transport make owning a car less necessary.
+I In villages and small towns, a car will remain essential.
+I For many people, a car is also a status symbol, which will keep ownership high.
+V car sharing|avtomobilni birgalikda ishlatish|Car sharing apps are growing.
+V ride-hailing apps|taksi chaqirish ilovalari|Ride-hailing apps like Yandex are cheap.
+V a status symbol|maqom ramzi|A car is still a status symbol here.
+V essential|zarur, ajralmas|A car is essential in rural areas.
+V own outright|to'liq egalik qilmoq|Fewer young people want to own a car outright.
+G In cities, maybe, but in rural areas...|shaharlarda, balki, lekin qishloqlarda ...|In cities, maybe, but in rural areas people will always need cars.
+G Young people seem less interested in...|yoshlar ... ga kamroq qiziqayotganga o'xshaydi|Young people seem less interested in owning cars.
+G I doubt it will happen in...|bu ... da sodir bo'lishiga shubha qilaman|I doubt it will happen in my country soon.
+@1f3ed|Air Pollution|main
+?Do you think air pollution comes mostly from mobile vehicles?
+I In big cities, traffic is a major source.
+I Factories, power stations and heating also pollute heavily.
+I Dust and burning rubbish add to the problem in some areas.
+V exhaust fumes|chiqindi gazlar|Exhaust fumes fill the streets at rush hour.
+V a major source|asosiy manba|Traffic is a major source of pollution.
+V emissions|chiqindilar (gaz)|Factories have high emissions.
+V smog|tutun-tuman|Smog covers the city in winter.
+V contribute to|... ga hissa qo'shmoq|Heating contributes to winter pollution.
+G Vehicles are a big part of it, but...|transport buning katta qismi, lekin ...|Vehicles are a big part of it, but not the only source.
+G In winter especially, ...|ayniqsa qishda|In winter especially, heating makes the air worse.
+G It's a combination of...|bu ... ning yig'indisi|It's a combination of cars, factories and dust.
+?What are the main causes of air pollution in your country?
+I Traffic: old cars and heavy traffic in Tashkent and other big cities.
+I Construction dust and burning coal or rubbish, especially in winter.
+I Dust storms from the dried Aral Sea area and nearby deserts.
+V exhaust fumes|chiqindi gazlar|Exhaust fumes fill the streets at rush hour.
+V construction dust|qurilish changi|Construction dust is everywhere in Tashkent.
+V smog|tutun-tuman (smog)|In winter the city is covered in smog.
+V emissions|chiqindilar (havoga)|Factories must cut their emissions.
+V burn coal|ko'mir yoqmoq|Many homes still burn coal for heating.
+G The biggest contributor is probably...|eng katta hissa qo'shuvchi, ehtimol, ...|The biggest contributor is probably traffic.
+G On top of that, ...|buning ustiga|On top of that, there's dust from building sites.
+G It gets especially bad in... because...|ayniqsa ... da yomonlashadi, chunki ...|It gets especially bad in winter because people heat with coal.
+?How does air pollution affect people's health?
+I It damages the lungs and causes asthma, bronchitis and allergies.
+I Long-term exposure increases the risk of heart disease and cancer.
+I Children and older people suffer most.
+V respiratory problems|nafas yo'li muammolari|Pollution causes respiratory problems.
+V asthma|astma|More children have asthma than before.
+V long-term exposure|uzoq muddatli ta'sir|Long-term exposure shortens lives.
+V air quality|havo sifati|I check the air quality app before running.
+V vulnerable groups|himoyasiz guruhlar|Children are among the most vulnerable groups.
+G Studies show that...|tadqiqotlar ... ni ko'rsatadi|Studies show that polluted air shortens life expectancy.
+G It's particularly dangerous for...|bu ayniqsa ... uchun xavfli|It's particularly dangerous for children.
+G The effects may not be visible, but...|ta'siri ko'rinmasligi mumkin, lekin ...|The effects may not be visible, but they're serious.
+?What can ordinary people do to reduce air pollution?
+I Use public transport, walk or cycle instead of driving short distances.
+I Save energy at home and avoid burning rubbish or leaves.
+I Plant trees and support politicians and companies that care about clean air.
+V cut down on|kamaytirmoq|We should cut down on car journeys.
+V carpool|mashinada birga qatnamoq|Colleagues could carpool to work.
+V energy-efficient|energiya tejamkor|Energy-efficient homes pollute less.
+V do your bit|o'z hissangizni qo'shmoq|Everyone can do their bit.
+V make a difference|o'zgarish yasamoq|Small actions make a difference.
+G Even small changes, such as..., can...|hatto ... kabi kichik o'zgarishlar ham ... mumkin|Even small changes, such as walking to the shop, can help.
+G If everyone..., the air would...|agar hamma ... qilsa, havo ...|If everyone used buses twice a week, the air would be cleaner.
+G Individuals can only do so much, though.|biroq shaxslar faqat ma'lum darajada qila oladi|Individuals can only do so much, though.
+?Is the air cleaner in the countryside than in cities?
+I Usually, yes: fewer cars and factories, and more trees.
+I But villages have their own pollution: burning fields, coal stoves and pesticides.
+I Air moves, so city pollution can reach the countryside too.
+V clean air|toza havo|People go to the mountains for clean air.
+V crop burning|ekin qoldiqlarini yoqish|Crop burning pollutes rural areas.
+V pesticides|pestitsidlar|Farmers use too many pesticides.
+V breathe easier|yengil nafas olmoq|I breathe easier in my village.
+V drift|suzib bormoq (havoda tarqalmoq)|Smoke drifts for hundreds of kilometres.
+G Generally, yes, but there are exceptions: ...|umuman, ha, lekin istisnolar bor|Generally, yes, but there are exceptions: crop burning season.
+G You'd expect..., but in fact...|... deb kutasiz, lekin aslida ...|You'd expect villages to be clean, but in fact some are smoky.
+G Pollution doesn't stop at...|ifloslanish ... da to'xtamaydi|Pollution doesn't stop at city limits.
+?What should governments do to reduce air pollution?
+I Set strict emission standards for cars and factories, and enforce them.
+I Invest in public transport, electric buses and green spaces.
+I Move from coal to cleaner energy such as solar and gas.
+V emission standards|chiqindi me'yorlari|Stricter emission standards are needed.
+V enforce|majburan ijro ettirmoq|Laws are useless if nobody enforces them.
+V renewable energy|qayta tiklanuvchi energiya|Uzbekistan is building solar plants.
+V green spaces|yashil hududlar|Cities need more green spaces.
+V a fine|jarima|Factories should pay a heavy fine.
+G The most urgent step is to...|eng shoshilinch qadam ...|The most urgent step is to control factory emissions.
+G Laws alone won't work unless...|faqat qonunlar ... bo'lmasa ishlamaydi|Laws alone won't work unless they're enforced.
+G In the long term, ...|uzoq muddatda|In the long term, renewable energy is the answer.
+?Should factories that pollute be closed even if people lose their jobs?
+I Closing them suddenly would hurt families and the economy.
+I But allowing pollution damages the health of the whole region.
+I The best approach: give factories time and support to modernise, with fines if they don't.
+V a trade-off|o'zaro kelishuv, murosali tanlov|There's a trade-off between jobs and health.
+V modernise|zamonaviylashtirmoq|Old factories need to modernise.
+V lay off|ishdan bo'shatmoq|Closing the plant would lay off thousands.
+V a transition period|o'tish davri|Give them a transition period of five years.
+V public health|jamoat salomatligi|Public health must come first.
+G It's a difficult balance between... and...|bu ... va ... o'rtasidagi qiyin muvozanat|It's a difficult balance between jobs and health.
+G Rather than closing them, ...|ularni yopish o'rniga|Rather than closing them, the state should help them clean up.
+G If they refuse to change, then...|agar ular o'zgarishdan bosh tortsa, unda ...|If they refuse to change, then closure is fair.
+?How can children be taught to care about clean air?
+I School lessons and projects about pollution and its effects.
+I Practical action: tree planting, walking to school and recycling.
+I Parents setting an example, for example not leaving the car engine running.
+V raise awareness|xabardorlikni oshirmoq|Schools should raise awareness of pollution.
+V eco-friendly habits|ekologik toza odatlar|Children pick up eco-friendly habits from parents.
+V lead by example|o'z namunasi bilan ko'rsatmoq|Parents should lead by example.
+V a tree-planting day|daraxt ekish kuni|Our school organises a tree-planting day.
+V future generations|kelajak avlodlar|Clean air matters for future generations.
+G Children learn best by...|bolalar eng yaxshi ... orqali o'rganadi|Children learn best by doing.
+G If children understand..., they'll...|bolalar ... ni tushunsa, ular ...|If children understand the dangers, they'll change habits.
+G It starts at home.|bu uydan boshlanadi|Caring for the environment starts at home.
 ?!Who should pay to reduce air pollution: governments, companies or individuals?
 I Mostly governments and companies, because they control the biggest sources.
 I Polluting companies should pay fines or green taxes.
@@ -1247,6 +2044,18 @@ V make a difference|farq qilmoq, ta'sir ko'rsatmoq|Individuals can make a differ
 G The biggest responsibility lies with...|eng katta mas'uliyat ... zimmasida|The biggest responsibility lies with industry.
 G It's only fair that...|... adolatli, xolos|It's only fair that big polluters pay more.
 G Everyone has a role to play, but...|har kimning o'z o'rni bor, lekin ...|Everyone has a role to play, but governments must lead.
+?!Will air quality get better or worse in the future?
+I Better in rich countries thanks to electric cars and clean energy.
+I Worse in fast-growing cities where traffic and construction grow faster than regulation.
+I In Uzbekistan it depends on how quickly we invest in public transport and green energy.
+V improve|yaxshilanmoq|Air quality has improved in London.
+V deteriorate|yomonlashmoq|Air quality may deteriorate as cities grow.
+V rapid urbanisation|tez urbanizatsiya|Rapid urbanisation increases pollution.
+V a turning point|burilish nuqtasi|Electric buses could be a turning point.
+V political will|siyosiy iroda|Clean air needs political will.
+G It could go either way.|ikkala tomonga ham ketishi mumkin|Honestly, it could go either way.
+G Much depends on whether...|ko'p narsa ... ga bog'liq|Much depends on whether governments act now.
+G I'm cautiously optimistic that...|... ga ehtiyotkorona optimistman|I'm cautiously optimistic that it will improve.
 @1f6cd|Shopping|main
 ?Do you think that people buy a lot of things that they don't need?
 I Yes: sales, advertising and online shopping encourage it.
@@ -1272,6 +2081,42 @@ V tempting|jozibali, vasvasaga soladigan|The offers were too tempting.
 G More often than I'd like to admit|tan olishni istaganimdan ham ko'proq|More often than I'd like to admit.
 G I go in for... and come out with...|... uchun kirib, ... bilan chiqaman|I go in for bread and come out with a full bag.
 G These days I try to...|hozir men ... ga harakat qilaman|These days I try to plan before I shop.
+?How have people's shopping habits changed in recent decades?
+I From markets and small shops to supermarkets and malls.
+I Online shopping with home delivery has exploded.
+I Payment has changed: cards, QR codes and paying in instalments.
+V online shopping|internet orqali xarid|Online shopping has become part of daily life.
+V home delivery|uyga yetkazib berish|Everything from food to furniture comes by home delivery.
+V cashless|naqd pulsiz|Most payments are now cashless.
+V in instalments|bo'lib-bo'lib to'lab|Many people buy phones in instalments.
+V impulse buying|o'ylamasdan, birdaniga xarid qilish|Apps encourage impulse buying.
+G Whereas people used to..., now they...|ilgari odamlar ..., hozir esa ...|Whereas people used to go to the bazaar, now they order online.
+G The biggest change has been...|eng katta o'zgarish ... bo'ldi|The biggest change has been delivery apps.
+G has/have + become + adjective|... bo'lib qoldi|Shopping has become faster and more convenient.
+?How has the way people buy things changed?
+I Phones are now the shop: people compare prices and read reviews before buying.
+I Payment is instant with apps and cards.
+I Fewer people bargain at markets.
+V compare prices|narxlarni solishtirmoq|I compare prices on three apps before buying.
+V read reviews|sharhlarni o'qimoq|People read reviews instead of asking the seller.
+V bargain|savdolashmoq|My grandmother still loves to bargain at the bazaar.
+V with a tap|bir bosish bilan|You can pay with a tap of your phone.
+V marketplace|onlayn savdo maydoni|Uzum Market is a popular marketplace here.
+G These days, before buying anything, people...|hozir biror narsa sotib olishdan oldin odamlar ...|These days, before buying anything, people check online.
+G It's much easier to... than it used to be|... ilgarigidan ancha osonroq|It's much easier to return things than it used to be.
+G One thing that hasn't changed is...|o'zgarmagan narsa ...|One thing that hasn't changed is the love of a good discount.
+?How do shops attract customers?
+I Discounts, sales and loyalty cards.
+I Attractive window displays, music and pleasant smells.
+I Advertising on social media and using influencers.
+V a discount|chegirma|Shops offer a ten per cent discount on Fridays.
+V a loyalty card|doimiy mijoz kartasi|I collect points on my loyalty card.
+V a window display|vitrina bezagi|A bright window display catches your eye.
+V eye-catching|ko'zni tortadigan|Eye-catching packaging sells more.
+V buy one, get one free|bittasini olsang, ikkinchisi tekin|Supermarkets love "buy one, get one free".
+G One common strategy is to...|keng tarqalgan usullardan biri ...|One common strategy is to put sweets near the till.
+G They also try to make customers feel...|ular mijozlarni ... his qildirishga ham harakat qilishadi|They also try to make customers feel special.
+G By + -ing, shops...|... qilish orqali do'konlar ...|By playing slow music, shops make people stay longer.
 ?!Is online shopping better than shopping in real shops?
 I Online: cheaper, faster and you can compare prices at home.
 I Real shops: you can touch, try on and get things immediately.
@@ -1867,19 +2712,7 @@ V voluntary|ixtiyoriy|It should stay voluntary.
 G I can see the benefits, but...|foydalarini ko'raman, lekin ...|I can see the benefits, but forcing it feels wrong.
 G A better idea might be to...|yaxshiroq fikr ... bo'lishi mumkin|A better idea might be to reward volunteers.
 G By definition, volunteering should be...|ta'rifiga ko'ra ko'ngillilik ... bo'lishi kerak|By definition, volunteering should be voluntary.
-@1f4e7|Technology, Communication|main
-?What are the differences between talking with friends online and face-to-face?
-I Online is quick and works over distance, but you miss tone and body language.
-I Face-to-face is deeper, warmer and has fewer misunderstandings.
-I Online you can think before replying; face-to-face is spontaneous.
-V body language|tana tili|Online you miss body language.
-V tone of voice|ovoz ohangi|Texts don't show tone of voice.
-V spontaneous|o'z-o'zidan, tabiiy|Real conversations are spontaneous.
-V misread|noto'g'ri tushunmoq|It's easy to misread a message.
-V a deeper connection|chuqurroq bog'liqlik|Meeting creates a deeper connection.
-G The main difference is that...|asosiy farq shundaki ...|The main difference is that you can see emotions face to face.
-G Online chats are convenient, but...|onlayn suhbatlar qulay, lekin ...|Online chats are convenient, but they feel less personal.
-G Nothing beats...|... dan yaxshisi yo'q|Nothing beats a conversation over tea.
+@1f4a1|Technology|main
 ?What technology do people currently use?
 I Smartphones for almost everything: messages, banking and maps.
 I Laptops, smart TVs and smart watches.
@@ -1892,6 +2725,127 @@ V wearable technology|taqiladigan texnologiya|Smart watches are wearable technol
 G The most common is, of course, ...|eng keng tarqalgani, albatta, ...|The most common is, of course, the smartphone.
 G People use them for everything from... to...|odamlar ulardan ... dan ... gacha hamma narsa uchun foydalanishadi|People use them for everything from paying bills to learning.
 G More and more people are starting to use...|tobora ko'proq odamlar ... dan foydalana boshlamoqda|More and more people are starting to use AI.
+?What are the differences between the technology of the past and that of today?
+I Past: big, slow, expensive and for few people.
+I Today: small, fast, cheap and everywhere.
+I Today's technology is connected and smart.
+V cutting-edge|eng ilg'or|Today's phones are cutting-edge.
+V bulky|katta va noqulay|Old computers were bulky.
+V affordable|hamyonbop|Technology is much more affordable now.
+V wireless|simsiz|Everything is wireless now.
+V obsolete|eskirgan|Cassette players are obsolete.
+G Back then, ..., whereas today...|o'shanda ..., bugun esa ...|Back then, a phone was on the wall, whereas today it's in our pocket.
+G Technology has become far more...|texnologiya ancha ... bo'lib qoldi|Technology has become far more personal.
+G What used to... now...|ilgari ... bo'lgan narsa endi ...|What used to take hours now takes seconds.
+?Has technology made our lives easier or more complicated?
+I Easier: banking, shopping, maps and messages take seconds instead of hours.
+I More complicated: constant updates, passwords and information overload.
+I Overall it's easier, but we have lost some peace and simplicity.
+V convenience|qulaylik|Online banking offers great convenience.
+V information overload|axborot haddan ortiqligi|We suffer from information overload.
+V streamline|soddalashtirmoq|Apps have streamlined daily tasks.
+V at the touch of a button|bir tugma bosish bilan|You can order food at the touch of a button.
+V tech-savvy|texnologiyani yaxshi biladigan|Young people are very tech-savvy.
+G On balance, I'd say...|umuman olganda, ... der edim|On balance, I'd say it has made life easier.
+G Things that used to take... now take...|avval ... vaqt olgan ishlar endi ... oladi|Things that used to take days now take minutes.
+G The flip side is that...|teskari tomoni shundaki ...|The flip side is that we're never offline.
+?Do older people find it difficult to use new technology?
+I Many do, because the technology changes fast and the language is unfamiliar.
+I Small buttons, poor eyesight and fear of making mistakes add to the problem.
+I With patient help from grandchildren, many older people become confident users.
+V digitally literate|raqamli savodxon|Many pensioners are not digitally literate.
+V get the hang of|tushunib olmoq, o'rganib olmoq|My grandmother got the hang of video calls.
+V user-friendly|foydalanuvchi uchun qulay|Apps should be more user-friendly.
+V the digital divide|raqamli tafovut|The digital divide leaves older people behind.
+V be left behind|ortda qolmoq|Older people risk being left behind.
+G It's not that they can't learn; it's that...|ular o'rgana olmasligida emas, gap ...|It's not that they can't learn; it's that nobody shows them.
+G Once they..., they...|ular ... qilgach, ular ...|Once they see the benefits, they're keen to learn.
+G Designers should keep in mind that...|dizaynerlar ... ni yodda tutishi kerak|Designers should keep in mind that not everyone has perfect eyesight.
+?How has technology changed education?
+I Students can learn anything online: videos, courses and AI tutors.
+I Teachers use projectors, online platforms and digital tests.
+I But screens can distract, and not every family has fast internet.
+V online courses|onlayn kurslar|I prepared for IELTS with online courses.
+V e-learning|elektron ta'lim|E-learning grew during the pandemic.
+V a distraction|chalg'ituvchi narsa|Phones in class are a distraction.
+V self-study|mustaqil o'qish|The internet makes self-study easy.
+V access to|... ga kirish imkoniyati|Not all villages have access to fast internet.
+G Never before have students had...|hech qachon talabalarda ... bo'lmagan|Never before have students had so much information.
+G While technology can..., it can't replace...|texnologiya ... qila olsa-da, ... ni almashtira olmaydi|While technology can help, it can't replace a good teacher.
+G The challenge now is...|hozirgi muammo ...|The challenge now is teaching students to focus.
+?Are people too dependent on technology?
+I Yes: many people can't navigate, remember numbers or do sums without a phone.
+I When the internet goes down, work, banking and shopping stop.
+I Dependence is normal with any useful tool, but we should keep basic skills.
+V dependent on|... ga qaram|We're dependent on our phones.
+V can't do without|... siz yasholmaslik|I can't do without my laptop.
+V a power cut|elektr uzilishi|A power cut shows how dependent we are.
+V lose the ability to|... qobiliyatini yo'qotmoq|We're losing the ability to read maps.
+V a backup plan|zaxira reja|Always have a backup plan.
+G Imagine a day without...|... siz bir kunni tasavvur qiling|Imagine a day without the internet.
+G We've become so reliant on... that...|biz ... ga shunchalik tayanib qoldikki ...|We've become so reliant on GPS that we get lost without it.
+G It's a problem only if...|bu faqat ... bo'lsa muammo|It's a problem only if we forget basic skills.
+?Should children use technology from a young age?
+I Some technology helps: educational apps and video calls with relatives.
+I Too much screen time harms sleep, attention and social skills.
+I Under the age of three, most experts recommend almost no screens.
+V screen time|ekran vaqti|Parents should limit screen time.
+V developmentally|rivojlanish jihatidan|Too much screen time is developmentally harmful.
+V supervise|nazorat qilmoq|Parents should supervise young children online.
+V in moderation|me'yorida|Technology is fine in moderation.
+V attention span|diqqat davomiyligi|Short videos shorten attention spans.
+G Used in moderation, ...|me'yorida ishlatilsa|Used in moderation, tablets can be useful.
+G The younger the child, the more...|bola qancha yosh bo'lsa, shuncha ko'proq ...|The younger the child, the more careful parents should be.
+G What worries me is...|meni tashvishga soladigani ...|What worries me is toddlers watching videos for hours.
+?What new technology do you think will change our lives most?
+I Artificial intelligence, which is already changing work, study and medicine.
+I Renewable energy and batteries, which could make energy cheap and clean.
+I Medical technology such as gene editing that may cure serious diseases.
+V cutting-edge|eng ilg'or|Cutting-edge research is happening in AI.
+V a breakthrough|keskin yutuq|A breakthrough in batteries would change everything.
+V transform|tubdan o'zgartirmoq|AI will transform healthcare.
+V gene editing|gen tahriri|Gene editing could cure inherited diseases.
+V revolutionise|inqilob qilmoq|Electric cars will revolutionise transport.
+G I'd put my money on...|men ... ga tikkan bo'lardim (ishonaman)|I'd put my money on artificial intelligence.
+G It's already starting to...|u allaqachon ... boshlayapti|It's already starting to change how we work.
+G In ten years' time, we'll probably...|o'n yildan keyin biz, ehtimol, ...|In ten years' time, we'll probably have AI doctors.
+?Does technology create more jobs than it destroys?
+I In the past, yes: machines replaced farm work but created factory and office jobs.
+I Today AI may replace many routine office jobs faster than new ones appear.
+I New jobs will need new skills, so education and retraining are essential.
+V automation|avtomatlashtirish|Automation has replaced factory workers.
+V routine tasks|takroriy vazifalar|Machines do routine tasks well.
+V retrain|qayta o'qitmoq|Workers need to retrain for new jobs.
+V job losses|ish o'rinlarining yo'qolishi|Automation causes job losses.
+V emerging industries|yangi paydo bo'layotgan sohalar|Emerging industries need skilled workers.
+G History suggests that...|tarix ... ni ko'rsatadi|History suggests that technology creates more jobs.
+G The difference this time is that...|bu safargi farq shundaki ...|The difference this time is the speed of change.
+G Whether..., depends on...|... yoki yo'qligi ... ga bog'liq|Whether people find new jobs depends on education.
+?!Is it possible to live without a smartphone today?
+I Technically yes, but it's very hard: banking, taxis, maps and work all depend on apps.
+I Some people choose a basic phone to protect their focus and mental health.
+I It's easier for older people or those who work with their hands.
+V go off-grid|tarmoqdan uzilmoq|Some people go off-grid for a month.
+V a dumbphone|oddiy (aqlli bo'lmagan) telefon|He switched to a dumbphone.
+V be cut off|uzilib qolmoq|Without a smartphone you feel cut off.
+V a necessity|zaruriyat|A smartphone is now a necessity.
+V reclaim your time|vaqtingizni qaytarib olmoq|People quit smartphones to reclaim their time.
+G It's possible, but you'd struggle to...|bu mumkin, lekin ... qiyin bo'lardi|It's possible, but you'd struggle to pay or travel.
+G More and more services assume that...|tobora ko'p xizmatlar ... deb hisoblaydi|More and more services assume that you have a smartphone.
+G I admire people who..., but...|... qiladiganlarni hurmat qilaman, lekin ...|I admire people who live without one, but I couldn't.
+@1f5e3|Communication|main
+?What are the differences between talking with friends online and face-to-face?
+I Online is quick and works over distance, but you miss tone and body language.
+I Face-to-face is deeper, warmer and has fewer misunderstandings.
+I Online you can think before replying; face-to-face is spontaneous.
+V body language|tana tili|Online you miss body language.
+V tone of voice|ovoz ohangi|Texts don't show tone of voice.
+V spontaneous|o'z-o'zidan, tabiiy|Real conversations are spontaneous.
+V misread|noto'g'ri tushunmoq|It's easy to misread a message.
+V a deeper connection|chuqurroq bog'liqlik|Meeting creates a deeper connection.
+G The main difference is that...|asosiy farq shundaki ...|The main difference is that you can see emotions face to face.
+G Online chats are convenient, but...|onlayn suhbatlar qulay, lekin ...|Online chats are convenient, but they feel less personal.
+G Nothing beats...|... dan yaxshisi yo'q|Nothing beats a conversation over tea.
 ?Does technological development have a negative impact on communication among people?
 I Partly: people talk less face to face and are distracted by phones.
 I But it connects families across countries.
@@ -1928,18 +2882,6 @@ V screen-free time|ekransiz vaqt|We have screen-free time every evening.
 G On the one hand, ...; on the other, ...|bir tomondan, ...; boshqa tomondan, ...|On the one hand, it keeps us close; on the other, it distracts us.
 G Many couples now...|ko'p juftliklar endi ...|Many couples now met online.
 G It helps if people set...|odamlar ... belgilasa yordam beradi|It helps if people set limits.
-?What are the differences between the technology of the past and that of today?
-I Past: big, slow, expensive and for few people.
-I Today: small, fast, cheap and everywhere.
-I Today's technology is connected and smart.
-V cutting-edge|eng ilg'or|Today's phones are cutting-edge.
-V bulky|katta va noqulay|Old computers were bulky.
-V affordable|hamyonbop|Technology is much more affordable now.
-V wireless|simsiz|Everything is wireless now.
-V obsolete|eskirgan|Cassette players are obsolete.
-G Back then, ..., whereas today...|o'shanda ..., bugun esa ...|Back then, a phone was on the wall, whereas today it's in our pocket.
-G Technology has become far more...|texnologiya ancha ... bo'lib qoldi|Technology has become far more personal.
-G What used to... now...|ilgari ... bo'lgan narsa endi ...|What used to take hours now takes seconds.
 ?What are the differences between making friends in real life and online?
 I Real life: slower but trust builds through shared experiences.
 I Online: fast and based on interests, with people anywhere.
@@ -1952,6 +2894,90 @@ V shared experiences|umumiy kechinmalar|Real friendships grow from shared experi
 G In real life, ..., while online...|haqiqiy hayotda ..., onlaynda esa ...|In real life, friendships grow slowly, while online they start fast.
 G One advantage of online is that...|onlaynning bir afzalligi shundaki ...|One advantage of online is that distance doesn't matter.
 G However, you can never be sure...|biroq hech qachon ... ga ishonch hosil qila olmaysiz|However, you can never be sure who's on the other side.
+?What topics do young people talk about?
+I Social media trends, music, films and games.
+I Studies, exams, jobs and future plans.
+I Relationships, fashion and sport.
+V trends|trendlar|Young people talk about the latest trends.
+V gossip|g'iybat|Some conversations are just gossip.
+V future plans|kelajak rejalari|Students often discuss future plans.
+V memes|memlar|Friends share memes all day.
+V current events|dolzarb voqealar|Some young people discuss current events.
+G Mostly, they talk about...|asosan ular ... haqida gapirishadi|Mostly, they talk about social media.
+G Serious topics like... come up when...|... kabi jiddiy mavzular ... paytda tilga olinadi|Serious topics like jobs come up when exams are near.
+G It depends on the group, but...|bu guruhga bog'liq, lekin ...|It depends on the group, but music is always popular.
+?How do you know if others aren't interested in your conversation?
+I They look at their phone or around the room.
+I Short answers and no questions back.
+I Body language: crossed arms, yawning or turning away.
+V lose interest|qiziqishni yo'qotmoq|You can tell when people lose interest.
+V one-word answers|bir so'zli javoblar|One-word answers are a bad sign.
+V body language|tana tili|Watch their body language.
+V glance at|ko'z tashlamoq|They keep glancing at their watch.
+V change the subject|mavzuni o'zgartirmoq|If they're bored, change the subject.
+G A clear sign is when...|aniq belgi: ... bo'lganda|A clear sign is when they check their phone.
+G If someone keeps..., they're probably...|agar kimdir ... davom etsa, ehtimol u ...|If someone keeps looking away, they're probably bored.
+G When that happens, I usually...|bunday bo'lganda men odatda ...|When that happens, I usually ask them a question.
+?Do young people and older people talk about different things?
+I Yes: young people talk about trends, studies and technology.
+I Older people talk about family, health, news and the past.
+I Both enjoy talking about food, family events and football.
+V nostalgia|nostalgiya, o'tmishni sog'inish|Older people talk with nostalgia.
+V generation gap|avlodlar farqi|The generation gap shows in conversation.
+V common ground|umumiy mavzu|Families find common ground at dinner.
+V health issues|sog'liq muammolari|Older people often discuss health issues.
+V the good old days|yaxshi eski kunlar|My grandfather talks about the good old days.
+G Generally, yes: young people..., while older people...|umuman ha: yoshlar ..., kattalar esa ...|Generally, yes: young people discuss trends, while older people discuss family.
+G What they have in common is...|ularning umumiy jihati ...|What they have in common is love of family stories.
+G It's interesting when...|... bo'lganda qiziq|It's interesting when grandparents and teenagers discuss football.
+?Has social media changed the way people communicate?
+I Yes: messages are shorter, faster and full of emojis.
+I People share lives publicly and communicate with many at once.
+I Face-to-face skills may weaken.
+V emojis|emojilar|Emojis replace words.
+V instant messaging|tezkor xabar almashish|Instant messaging is how we talk now.
+V public|ommaviy|People share private moments in public.
+V attention span|diqqatni jamlash davomiyligi|Attention spans are shorter.
+V abbreviations|qisqartmalar|Teenagers use many abbreviations.
+G Without a doubt; for instance, ...|shubhasiz; masalan ...|Without a doubt; for instance, we use voice messages instead of calls.
+G Communication has become...|muloqot ... bo'lib qoldi|Communication has become faster but shorter.
+G Some people worry that...|ba'zilar ... dan xavotirlanishadi|Some people worry that real conversation is disappearing.
+?Do you prefer texting or calling? Why?
+I Texting for quick, simple things: I can answer when I'm free.
+I Calling for important or emotional matters.
+I Voice messages are a nice middle ground.
+V convenient|qulay|Texting is more convenient.
+V get straight to the point|to'g'ridan-to'g'ri asosiy gapga o'tmoq|Calls get straight to the point.
+V voice messages|ovozli xabarlar|Voice messages are very popular here.
+V misunderstand|noto'g'ri tushunmoq|Texts are easy to misunderstand.
+V in real time|real vaqtda|Calls happen in real time.
+G I'd say I prefer... for..., but... for...|men ... uchun ... ni, ... uchun esa ... ni afzal ko'raman derdim|I'd say I prefer texting for small things, but calling for serious ones.
+G The good thing about texting is that...|xabar yozishning yaxshi tomoni shundaki ...|The good thing about texting is that I can think first.
+G When something is urgent, ...|biror narsa shoshilinch bo'lsa|When something is urgent, I always call.
+?Why do some people find it hard to start a conversation?
+I Shyness and fear of saying something wrong.
+I They don't know what to talk about.
+I Less practice because of phones and online chat.
+V shy|uyatchan|Shy people find small talk hard.
+V small talk|yengil suhbat|Small talk is a skill.
+V awkward silence|noqulay sukunat|People fear awkward silence.
+V break the ice|muz yorilishiga sabab bo'lmoq, suhbatni boshlamoq|A joke can break the ice.
+V social anxiety|ijtimoiy xavotir|Some people have social anxiety.
+G Often it's because...|ko'pincha bu ... sababli|Often it's because they're afraid of rejection.
+G A simple way to start is to...|boshlashning oddiy yo'li ...|A simple way to start is to ask a question.
+G The more you practise, the...|qanchalik ko'p mashq qilsangiz, shunchalik ...|The more you practise, the easier it becomes.
+?Is face-to-face communication becoming less important?
+I People meet less and message more.
+I But important things like job interviews, weddings and deep talks happen in person.
+I Face-to-face communication is valued more because it's rarer.
+V in person|shaxsan|Important talks happen in person.
+V irreplaceable|o'rnini bosib bo'lmaydigan|Meeting is irreplaceable.
+V rarer|kamroq uchraydigan|Face-to-face time is rarer now.
+V meaningful|mazmunli|In-person talks are more meaningful.
+V nuance|nozik farq|Faces show nuance.
+G It's becoming less common, but not less...|bu kamroq uchramoqda, lekin ... kamaymayapti|It's becoming less common, but not less important.
+G For important matters, people still...|muhim masalalar uchun odamlar hali ham ...|For important matters, people still prefer to meet.
+G If anything, it has become more...|aksincha, u yanada ... bo'lib qoldi|If anything, it has become more valuable.
 ?!Will people ever stop using face-to-face communication?
 I No: humans need physical contact and real presence.
 I Important moments like weddings and funerals will always be in person.
@@ -2316,7 +3342,7 @@ V unforeseen|kutilmagan|Unforeseen problems ruin plans.
 G The most common reason is that...|eng keng tarqalgan sabab shundaki ...|The most common reason is that the plan is too big.
 G It helps to break... into...|... ni ... ga bo'lish yordam beradi|It helps to break goals into small steps.
 G If plans were more realistic, people would...|agar rejalar realroq bo'lsa, odamlar ...|If plans were more realistic, people would follow them.
-@1f3a8|Drawing, Museums|main
+@1f3a8|Drawing|main
 ?What is the right age for a child to learn drawing?
 I Children can start scribbling at two or three.
 I Simple guided drawing works around four or five.
@@ -2341,30 +3367,6 @@ V judged|baholangan|Adults are afraid of being judged.
 G Children draw simply for fun, whereas adults...|bolalar shunchaki zavq uchun chizishadi, kattalar esa ...|Children draw simply for fun, whereas adults want results.
 G At some point, most people decide that...|qachondir ko'pchilik ... deb qaror qiladi|At some point, most people decide that they "can't draw".
 G Adults also have far less...|kattalarda ... ancha kam|Adults also have far less free time.
-?Why do some people visit galleries or museums instead of viewing artworks online?
-I Seeing real art shows size, colour and texture that screens can't.
-I The atmosphere and quiet make it a special experience.
-I It's a social outing with friends or family.
-V up close|yaqindan|You can see the brushstrokes up close.
-V texture|tekstura, sirt|Screens don't show texture.
-V awe-inspiring|hayratlanarli|The real painting was awe-inspiring.
-V a day out|tashqarida o'tkaziladigan kun|A gallery is a nice day out.
-V the real thing|asli|Nothing compares to seeing the real thing.
-G There's no comparison between... and...|... bilan ... ni solishtirib bo'lmaydi|There's no comparison between a photo and the original.
-G Online, you can't...|onlaynda ... olmaysiz|Online, you can't feel the size of a painting.
-G For many people, it's about...|ko'pchilik uchun bu ... haqida|For many people, it's about the experience.
-?Do you think galleries and museums should be free of charge?
-I Free entry makes art accessible to everyone, including students and families.
-I It encourages people to visit more often.
-I But they need money for staff, security and conservation.
-V free admission|bepul kirish|Free admission attracts more visitors.
-V conservation|asrash, saqlash|Conservation of old paintings is expensive.
-V subsidise|subsidiya bermoq|The government should subsidise museums.
-V a token fee|ramziy to'lov|A token fee is fair.
-V discounts|chegirmalar|Students should get discounts.
-G I think they should be free for..., at least|menimcha, hech bo'lmaganda ... uchun bepul bo'lishi kerak|I think they should be free for children, at least.
-G One solution might be...|yechimlardan biri ... bo'lishi mumkin|One solution might be free days once a month.
-G If entry were free, ...|agar kirish bepul bo'lsa, ...|If entry were free, more families would go.
 ?How do artworks inspire people?
 I They create emotions and make people think.
 I They show other times, places and ideas.
@@ -2377,6 +3379,66 @@ V creativity|ijodkorlik|Art inspires creativity.
 G Art can make people...|san'at odamlarni ... qilishi mumkin|Art can make people see the world differently.
 G I remember when..., I felt...|... bo'lganda men ... his qilganimni eslayman|I remember when I saw Registan at night, I felt amazed.
 G Sometimes a single painting can...|ba'zan bitta rasm ... mumkin|Sometimes a single painting can change how you think.
+?Are art classes important in schools?
+I Yes: they develop creativity and self-expression.
+I They give a break from academic pressure.
+I Creative skills are useful in many modern jobs.
+V self-expression|o'zini ifoda etish|Art encourages self-expression.
+V creativity|ijodkorlik|Art classes build creativity.
+V a creative outlet|ijodiy chiqish yo'li|Art is a creative outlet for stress.
+V design thinking|dizayn fikrlash|Many jobs need design thinking.
+V undervalued|kam qadrlangan|Art is often undervalued in schools.
+G They matter because...|ular muhim, chunki ...|They matter because not every child shines in maths.
+G Art gives children a chance to...|san'at bolalarga ... imkoniyatini beradi|Art gives children a chance to relax and create.
+G Even if children don't become artists, ...|bolalar rassom bo'lmasa ham|Even if children don't become artists, they learn to think creatively.
+?Should all children learn to draw?
+I Basic drawing helps hand control, observation and creativity.
+I It's a way to express feelings without words.
+I But it shouldn't be forced on children who hate it.
+V observation|kuzatuvchanlik|Drawing improves observation.
+V fine motor skills|qo'lning mayda harakat ko'nikmalari|Drawing builds fine motor skills.
+V express feelings|his-tuyg'ularni ifodalamoq|Children express feelings through drawing.
+V basic skills|asosiy ko'nikmalar|Everyone can learn basic skills.
+V natural ability|tabiiy qobiliyat|Not everyone has natural ability.
+G It's useful for all children to..., even if...|barcha bolalar uchun ... foydali, hatto ... bo'lsa ham|It's useful for all children to draw, even if they're not talented.
+G The aim isn't to..., but to...|maqsad ... emas, balki ...|The aim isn't to make artists, but to develop thinking.
+G If a child really dislikes it, ...|agar bola buni juda yoqtirmasa|If a child really dislikes it, they shouldn't be pushed.
+?Is drawing a good hobby for adults?
+I Yes: it reduces stress and helps people focus on the present moment.
+I It improves observation, because you start noticing light, shapes and details.
+I It's cheap and flexible: you only need a pencil and paper.
+V therapeutic|davolovchi, tinchlantiruvchi|Drawing is therapeutic after a hard day.
+V lose track of time|vaqtni unutmoq|I lose track of time when I sketch.
+V sketch|chizgi qilmoq, eskiz|I sketch people in cafés.
+V an outlet for|... uchun chiqish yo'li|Art is an outlet for emotions.
+V take up|boshlamoq (yangi mashg'ulot)|My mother took up drawing after she retired.
+G It's one of the few hobbies that...|bu ... qiladigan kam sonli mashg'ulotlardan biri|It's one of the few hobbies that needs almost no money.
+G Even if you're not good at it, ...|hatto yaxshi chiza olmasangiz ham|Even if you're not good at it, it calms you down.
+G What I like about it is...|unda menga yoqadigani ...|What I like about it is that it slows me down.
+?Can anyone learn to draw well, or do you need talent?
+I Most skills in drawing, such as proportion and shading, can be learned with practice.
+I Talent helps some people progress faster and develop a personal style.
+I Many adults believe they can't draw only because they stopped at the age of ten.
+V practice makes perfect|mashq mukammallikka eltadi|With drawing, practice makes perfect.
+V a natural flair|tug'ma iqtidor|Some children have a natural flair for art.
+V the basics|asoslar|Anyone can learn the basics.
+V proportion|nisbat|Proportion is the first thing art students learn.
+V hone your skills|mahoratingizni charxlamoq|Artists hone their skills for years.
+G With enough practice, almost anyone can...|yetarli mashq bilan deyarli har kim ... oladi|With enough practice, almost anyone can draw a good portrait.
+G Talent may give you a head start, but...|iqtidor sizga ustunlik berishi mumkin, lekin ...|Talent may give you a head start, but practice wins.
+G The reason many adults think they can't draw is that...|ko'p kattalar chiza olmayman deb o'ylashining sababi ...|The reason many adults think they can't draw is that they gave up young.
+?Is public art, such as murals, good for a city?
+I Yes: it makes grey streets colourful and gives neighbourhoods an identity.
+I It's free for everyone, unlike galleries.
+I It can attract tourists and reduce vandalism when local artists are involved.
+V a mural|devoriy surat|A huge mural covers the side of the school.
+V brighten up|yorqinlashtirmoq|Street art brightens up old buildings.
+V vandalism|vandalizm, buzg'unchilik|Public art can reduce vandalism.
+V a landmark|ko'zga ko'ringan joy, ramz|The mural has become a local landmark.
+V accessible to all|hamma uchun ochiq|Public art is accessible to all.
+G It transforms... into...|bu ... ni ... ga aylantiradi|It transforms a dull wall into a work of art.
+G As long as local people are consulted, ...|mahalliy aholi bilan maslahatlashilsa, ...|As long as local people are consulted, murals are great.
+G Unlike art in galleries, ...|galereyadagi san'atdan farqli o'laroq|Unlike art in galleries, murals reach everyone.
 ?!Is art as important as science in education?
 I Science builds knowledge and jobs; art builds creativity and expression.
 I Both develop the brain in different ways.
@@ -2522,7 +3584,7 @@ V invest in|... ga sarmoya kiritmoq|Cities should invest in green areas.
 G It would be a smart investment, because...|bu oqilona sarmoya bo'lardi, chunki ...|It would be a smart investment, because healthy people work better.
 G Even small spaces, such as..., ...|hatto ... kabi kichik joylar ham ...|Even small spaces, such as courtyards, help.
 G If every district had..., people would...|agar har bir tumanda ... bo'lsa, odamlar ...|If every district had a quiet garden, people would feel calmer.
-@1f4fa|TV Programmes, Videos|main
+@1f4fa|TV Programmes|main
 ?What shows do old people and young people watch?
 I Older people: news, traditional music, dramas and religious programmes.
 I Young people: YouTube, TikTok, reality shows and series on streaming apps.
@@ -2595,30 +3657,30 @@ V general knowledge|umumiy bilim|Quiz shows improve general knowledge.
 G Definitely, as long as...|albatta, ... ekan|Definitely, as long as you choose the right programmes.
 G I've learned a lot about... from...|men ... dan ... haqida ko'p narsa o'rgandim|I've learned a lot about history from documentaries.
 G However, not everything on TV is...|biroq televizordagi hamma narsa ham ... emas|However, not everything on TV is true.
-?What's the benefit of letting kids watch animal videos rather than visiting zoos?
-I Kids see animals in their natural habitat, not in cages.
-I Videos show wild behaviour and rare animals from all over the world.
-I It's cheaper and kinder to animals.
-V natural habitat|tabiiy yashash muhiti|Videos show animals in their natural habitat.
-V in captivity|asirlikda|Animals in captivity can be stressed.
-V wildlife documentaries|yovvoyi tabiat haqidagi hujjatli filmlar|Children love wildlife documentaries.
-V animal welfare|hayvonlar farovonligi|Videos are better for animal welfare.
-V endangered|yo'qolib ketish xavfida|You can see endangered species safely.
-G The main benefit is that...|asosiy foydasi shundaki ...|The main benefit is that they see real behaviour.
-G Unlike zoos, videos...|hayvonot bog'laridan farqli o'laroq, videolar ...|Unlike zoos, videos don't keep animals in cages.
-G That said, nothing replaces...|shunday bo'lsa-da, ... ning o'rnini hech narsa bosa olmaydi|That said, nothing replaces seeing an animal in person.
-?Do teachers play videos in class in your country?
-I Yes, more and more, especially in private schools and language centres.
-I Videos make lessons more interesting and show real examples.
-I Some state schools lack equipment, so it varies.
-V a projector|proyektor|Most classrooms now have a projector.
-V a smart board|elektron doska|Our school has smart boards.
-V visual aids|ko'rgazmali qurollar|Videos are great visual aids.
-V authentic material|haqiqiy material|Language teachers use authentic material.
-V vary|farq qilmoq|It varies from school to school.
-G It's becoming more common, especially in...|bu, ayniqsa ... da, keng tarqalmoqda|It's becoming more common, especially in language courses.
-G Teachers use them to...|o'qituvchilar ulardan ... uchun foydalanishadi|Teachers use them to explain difficult topics.
-G Short videos work best when...|qisqa videolar ... bo'lganda eng yaxshi ishlaydi|Short videos work best when followed by discussion.
+?Why is reality TV so popular?
+I Viewers enjoy watching real people's drama, conflict and romance.
+I It's easy entertainment that needs no concentration after a long day.
+I People like to judge, vote and discuss the show with friends online.
+V reality TV|reality-shou|Reality TV dominates evening television.
+V a guilty pleasure|uyalib zavqlanadigan narsa|Reality shows are my guilty pleasure.
+V scripted|ssenariy asosida|Much of reality TV is actually scripted.
+V escapism|real hayotdan qochish|TV offers escapism after work.
+V a talking point|muhokama mavzusi|The show became a national talking point.
+G Part of the appeal is...|jozibasining bir qismi ...|Part of the appeal is that the people seem ordinary.
+G Although it's called reality, ...|garchi reallik deb atalsa ham|Although it's called reality, much of it is staged.
+G People can't help...|odamlar ... dan o'zini tiya olmaydi|People can't help watching other people's arguments.
+?Do people trust the news on television?
+I Older people tend to trust TV news more than the internet.
+I Younger people often think TV news is one-sided and prefer online sources.
+I Trust depends on the channel and whether it is independent.
+V reliable sources|ishonchli manbalar|Students should check reliable sources.
+V biased|bir tomonlama|Some channels are clearly biased.
+V fake news|soxta yangiliklar|Fake news spreads fast online.
+V take something with a pinch of salt|biror narsaga shubha bilan qaramoq|I take TV news with a pinch of salt.
+V impartial|xolis|Good journalism should be impartial.
+G Trust varies a lot between...|ishonch ... o'rtasida juda farq qiladi|Trust varies a lot between generations.
+G It's always wise to...|har doim ... oqilona|It's always wise to compare several sources.
+G Compared with social media, TV is...|ijtimoiy tarmoqlarga qaraganda, TV ...|Compared with social media, TV is more reliable.
 ?!Has the internet made television less important?
 I Yes, especially for young people who watch online.
 I TV is still important for older people, live sport and big events.
@@ -2643,7 +3705,116 @@ V media literacy|media savodxonlik|Children need media literacy.
 G There should be some rules, but...|ba'zi qoidalar bo'lishi kerak, lekin ...|There should be some rules, but parents matter most.
 G Rules alone won't work unless...|... bo'lmasa, faqat qoidalar ishlamaydi|Rules alone won't work unless parents are involved.
 G It's more effective to...|... samaraliroq|It's more effective to watch together and discuss.
-@1f3db|Buildings, Architecture|main
+@1f3a5|Online Videos|main
+?What's the benefit of letting kids watch animal videos rather than visiting zoos?
+I Kids see animals in their natural habitat, not in cages.
+I Videos show wild behaviour and rare animals from all over the world.
+I It's cheaper and kinder to animals.
+V natural habitat|tabiiy yashash muhiti|Videos show animals in their natural habitat.
+V in captivity|asirlikda|Animals in captivity can be stressed.
+V wildlife documentaries|yovvoyi tabiat haqidagi hujjatli filmlar|Children love wildlife documentaries.
+V animal welfare|hayvonlar farovonligi|Videos are better for animal welfare.
+V endangered|yo'qolib ketish xavfida|You can see endangered species safely.
+G The main benefit is that...|asosiy foydasi shundaki ...|The main benefit is that they see real behaviour.
+G Unlike zoos, videos...|hayvonot bog'laridan farqli o'laroq, videolar ...|Unlike zoos, videos don't keep animals in cages.
+G That said, nothing replaces...|shunday bo'lsa-da, ... ning o'rnini hech narsa bosa olmaydi|That said, nothing replaces seeing an animal in person.
+?Do teachers play videos in class in your country?
+I Yes, more and more, especially in private schools and language centres.
+I Videos make lessons more interesting and show real examples.
+I Some state schools lack equipment, so it varies.
+V a projector|proyektor|Most classrooms now have a projector.
+V a smart board|elektron doska|Our school has smart boards.
+V visual aids|ko'rgazmali qurollar|Videos are great visual aids.
+V authentic material|haqiqiy material|Language teachers use authentic material.
+V vary|farq qilmoq|It varies from school to school.
+G It's becoming more common, especially in...|bu, ayniqsa ... da, keng tarqalmoqda|It's becoming more common, especially in language courses.
+G Teachers use them to...|o'qituvchilar ulardan ... uchun foydalanishadi|Teachers use them to explain difficult topics.
+G Short videos work best when...|qisqa videolar ... bo'lganda eng yaxshi ishlaydi|Short videos work best when followed by discussion.
+?Why are short videos so popular today?
+I They're quick, funny and fit into small breaks in the day.
+I Algorithms learn what you like and keep showing more of it.
+I Anyone can make them, so there's endless variety.
+V bite-sized|kichik hajmli|People love bite-sized content.
+V an algorithm|algoritm|The algorithm knows exactly what I like.
+V endless scrolling|cheksiz varaqlash|Endless scrolling eats hours.
+V a short attention span|qisqa diqqat davomiyligi|Short videos create a short attention span.
+V hooked|qaram, berilib ketgan|Within minutes, you're hooked.
+G They're designed to...|ular ... uchun mo'ljallangan|They're designed to keep you watching.
+G Before you know it, ...|bilmay ham qolasiz|Before you know it, an hour has gone.
+G What makes them so appealing is...|ularni bunchalik jozibali qiladigan ...|What makes them so appealing is how little effort they need.
+?Can people learn useful things from online videos?
+I Yes: cooking, repairs, languages and even university lectures are free online.
+I Watching someone do a task is often clearer than reading instructions.
+I But quality varies, so viewers must choose reliable channels.
+V a tutorial|qo'llanma video|I fixed my bike with a YouTube tutorial.
+V self-taught|o'zi o'rgangan|Many self-taught programmers learned from videos.
+V step-by-step|qadamma-qadam|Step-by-step videos make cooking easy.
+V hit and miss|goh yaxshi, goh yomon|The quality of videos is hit and miss.
+V at your fingertips|qo'l ostingizda|Knowledge is at your fingertips.
+G Some of the best things I've learned came from...|eng yaxshi o'rgangan narsalarimning ba'zilari ... dan|Some of the best things I've learned came from YouTube.
+G The advantage is that you can...|afzalligi shundaki, siz ... olasiz|The advantage is that you can pause and repeat.
+G You have to be careful about...|... ga ehtiyot bo'lishingiz kerak|You have to be careful about who made the video.
+?Is being a video creator a real job?
+I Yes: successful creators earn money from adverts, sponsors and fans.
+I It needs many skills: filming, editing, writing and marketing.
+I But income is unstable, and only a small number earn a good living.
+V a content creator|kontent yaratuvchi|He's a full-time content creator.
+V monetise|daromadga aylantirmoq|You can monetise your channel after a thousand subscribers.
+V sponsorship deals|homiylik shartnomalari|Big creators sign sponsorship deals.
+V unstable income|beqaror daromad|Creators often have an unstable income.
+V make a living|tirikchilik qilmoq|Few creators make a living from it.
+G It's as real as any other job, provided that...|... sharti bilan bu boshqa ishlar kabi haqiqiy ish|It's as real as any other job, provided that it pays the bills.
+G People underestimate how much work goes into...|odamlar ... ga qancha mehnat ketishini kam baholaydi|People underestimate how much work goes into one video.
+G For every successful creator, there are thousands who...|har bir muvaffaqiyatli yaratuvchiga minglab ... to'g'ri keladi|For every successful creator, there are thousands who earn nothing.
+?Do children spend too much time watching online videos?
+I Many do: hours of cartoons and unboxing videos every day.
+I It reduces time for play, reading, sleep and family conversation.
+I Parents should set time limits and watch together when possible.
+V binge-watch|ketma-ket ko'p tomosha qilmoq|Kids binge-watch cartoons at weekends.
+V autoplay|avtomatik keyingisini qo'yish|Autoplay keeps children watching.
+V set limits|cheklov qo'ymoq|Parents should set limits on screen time.
+V age-appropriate content|yoshga mos kontent|Not all videos are age-appropriate content.
+V a digital babysitter|raqamli enaga|Tablets are often used as a digital babysitter.
+G It's easy for parents to..., but...|ota-onalar uchun ... oson, lekin ...|It's easy for parents to hand over a tablet, but it's harmful.
+G Instead of..., children could...|... o'rniga bolalar ... olardi|Instead of watching, children could be playing.
+G A sensible limit would be...|oqilona cheklov ... bo'lardi|A sensible limit would be an hour a day.
+?Are online videos better than books for learning?
+I Videos are faster and more visual, which helps with practical skills.
+I Books go deeper, train concentration and are usually more carefully checked.
+I The best learners use both: videos to start, books to understand deeply.
+V visual learners|ko'rib o'rganuvchilar|Visual learners prefer videos.
+V in-depth|chuqur|Books give in-depth knowledge.
+V fact-checked|tekshirilgan|Books are usually fact-checked.
+V skim the surface|yuzaki o'tmoq|Many videos only skim the surface.
+V complement|to'ldirmoq|Videos complement books.
+G It depends on what you're learning: ...|nima o'rganayotganingizga bog'liq|It depends on what you're learning: cooking or philosophy.
+G Videos are great for..., while books are better for...|videolar ... uchun zo'r, kitoblar esa ... uchun yaxshiroq|Videos are great for skills, while books are better for ideas.
+G Rather than choosing one, ...|bittasini tanlash o'rniga|Rather than choosing one, combine them.
+?Should video platforms control what people can upload?
+I Yes, to remove violence, hate, dangerous challenges and misinformation.
+I But too much control can become censorship and silence different opinions.
+I Clear rules, fast reporting and appeals are a fair balance.
+V content moderation|kontentni moderatsiya qilish|Content moderation is a huge job.
+V censorship|senzura|Too much control becomes censorship.
+V misinformation|noto'g'ri ma'lumot|Misinformation spreads quickly on video sites.
+V harmful content|zararli kontent|Platforms must remove harmful content.
+V freedom of speech|so'z erkinligi|We must protect freedom of speech.
+G There needs to be a balance between... and...|... va ... o'rtasida muvozanat bo'lishi kerak|There needs to be a balance between safety and freedom.
+G Platforms have a responsibility to...|platformalar ... ga mas'ul|Platforms have a responsibility to protect children.
+G The danger is that...|xavf shundaki ...|The danger is that companies decide what is true.
+?!Should schools teach children how to judge whether online videos are reliable?
+I Yes: children watch videos daily but rarely ask who made them or why.
+I Media literacy helps them spot adverts, fake news and dangerous challenges.
+I It could be part of existing subjects rather than a separate lesson.
+V media literacy|media savodxonlik|Media literacy should start in primary school.
+V a credible source|ishonchli manba|Children must learn to find a credible source.
+V clickbait|klikbeyt (aldamchi sarlavha)|Many videos are pure clickbait.
+V question what you see|ko'rganingizga shubha bilan qaramoq|Kids should learn to question what they see.
+V fall for|aldanib qolmoq|Young viewers easily fall for fake stories.
+G Given how much time children spend online, ...|bolalar internetda qancha vaqt o'tkazishini hisobga olsak|Given how much time children spend online, it's essential.
+G It's not enough to ban...; we need to teach...|... ni taqiqlash yetarli emas; ... ni o'rgatishimiz kerak|It's not enough to ban videos; we need to teach judgement.
+G The earlier they learn, the better.|qancha erta o'rgansalar, shuncha yaxshi|With media literacy, the earlier they learn, the better.
+@1f3db|Buildings and Architecture|main
 ?Is the appearance of a public building as important as its functionality?
 I Function comes first: a hospital must work well.
 I But appearance matters because public buildings shape the city and inspire people.
@@ -3224,7 +4395,7 @@ V cover the cost|xarajatni qoplamoq|Some firms cover the cost of courses.
 G It makes sense for companies to..., because...|kompaniyalar uchun ... mantiqli, chunki ...|It makes sense for companies to pay, because they benefit.
 G If the skill is related to the job, ...|agar ko'nikma ish bilan bog'liq bo'lsa|If the skill is related to the job, the company should pay.
 G For personal hobbies, however, ...|biroq shaxsiy hobbilar uchun|For personal hobbies, however, employees should pay themselves.
-@1f916|AI, Talents|extra
+@1f916|AI|extra
 ?Have you ever had any experience with things related to AI?
 I Yes: I use AI chatbots to plan lessons and check ideas.
 I Voice assistants, translation apps and photo editing use AI.
@@ -3249,30 +4420,6 @@ V everyday life|kundalik hayot|AI is part of everyday life.
 G I use it almost every day, mostly for...|men undan deyarli har kuni, asosan ... uchun foydalanaman|I use it almost every day, mostly for translation.
 G Without realising it, most people...|buni sezmay, ko'pchilik ...|Without realising it, most people use AI daily.
 G It's useful, but I always...|bu foydali, lekin men doim ...|It's useful, but I always check its answers.
-?Are art classes important in schools?
-I Yes: they develop creativity and self-expression.
-I They give a break from academic pressure.
-I Creative skills are useful in many modern jobs.
-V self-expression|o'zini ifoda etish|Art encourages self-expression.
-V creativity|ijodkorlik|Art classes build creativity.
-V a creative outlet|ijodiy chiqish yo'li|Art is a creative outlet for stress.
-V design thinking|dizayn fikrlash|Many jobs need design thinking.
-V undervalued|kam qadrlangan|Art is often undervalued in schools.
-G They matter because...|ular muhim, chunki ...|They matter because not every child shines in maths.
-G Art gives children a chance to...|san'at bolalarga ... imkoniyatini beradi|Art gives children a chance to relax and create.
-G Even if children don't become artists, ...|bolalar rassom bo'lmasa ham|Even if children don't become artists, they learn to think creatively.
-?Should all children learn to draw?
-I Basic drawing helps hand control, observation and creativity.
-I It's a way to express feelings without words.
-I But it shouldn't be forced on children who hate it.
-V observation|kuzatuvchanlik|Drawing improves observation.
-V fine motor skills|qo'lning mayda harakat ko'nikmalari|Drawing builds fine motor skills.
-V express feelings|his-tuyg'ularni ifodalamoq|Children express feelings through drawing.
-V basic skills|asosiy ko'nikmalar|Everyone can learn basic skills.
-V natural ability|tabiiy qobiliyat|Not everyone has natural ability.
-G It's useful for all children to..., even if...|barcha bolalar uchun ... foydali, hatto ... bo'lsa ham|It's useful for all children to draw, even if they're not talented.
-G The aim isn't to..., but to...|maqsad ... emas, balki ...|The aim isn't to make artists, but to develop thinking.
-G If a child really dislikes it, ...|agar bola buni juda yoqtirmasa|If a child really dislikes it, they shouldn't be pushed.
 ?Do you think AI will replace artists one day?
 I AI can produce images quickly, so some design jobs will change.
 I But art is about human experience and emotion.
@@ -3297,18 +4444,6 @@ V emotional depth|hissiy chuqurlik|AI art lacks emotional depth.
 G In a way, yes, because...|qaysidir ma'noda ha, chunki ...|In a way, yes, because a person chooses the idea.
 G However, many people feel that...|biroq ko'pchilik ... deb hisoblaydi|However, many people feel that art needs human feelings.
 G It's a new kind of art, rather than...|bu ... emas, balki san'atning yangi turi|It's a new kind of art, rather than a replacement.
-?Is talent something you're born with, or something you develop?
-I Some people are born with natural ability.
-I But practice and training develop talent.
-I Without hard work, natural talent is wasted.
-V natural talent|tabiiy iste'dod|She has natural talent for music.
-V practice makes perfect|mashq mukammallikka eltadi|Practice makes perfect.
-V nurture|parvarishlamoq|Talent must be nurtured.
-V gifted|iste'dodli|Gifted children need support.
-V wasted talent|bekorga ketgan iste'dod|Without effort, it's wasted talent.
-G It's a combination of both: ...|bu ikkalasining uyg'unligi:...|It's a combination of both: ability and effort.
-G You might be born with..., but...|siz ... bilan tug'ilishingiz mumkin, lekin ...|You might be born with talent, but you must work on it.
-G Hard work can beat talent when...|mehnat iste'dodni ... bo'lganda yengishi mumkin|Hard work can beat talent when talent is lazy.
 ?Should students be allowed to use AI for homework?
 I Yes, as a helper: explaining topics and checking ideas.
 I No, if it does the work for them and they learn nothing.
@@ -3333,91 +4468,163 @@ V repetitive|takrorlanuvchi|Repetitive jobs are most at risk.
 G The jobs most at risk are probably...|eng xavf ostidagi kasblar, ehtimol, ...|The jobs most at risk are probably repetitive office jobs.
 G Jobs like... will change, but...|... kabi kasblar o'zgaradi, lekin ...|Jobs like teaching will change, but not disappear.
 G People who learn to use AI will...|AI'dan foydalanishni o'rgangan odamlar ...|People who learn to use AI will have an advantage.
-@1f5e3|Communication|extra
-?What topics do young people talk about?
-I Social media trends, music, films and games.
-I Studies, exams, jobs and future plans.
-I Relationships, fashion and sport.
-V trends|trendlar|Young people talk about the latest trends.
-V gossip|g'iybat|Some conversations are just gossip.
-V future plans|kelajak rejalari|Students often discuss future plans.
-V memes|memlar|Friends share memes all day.
-V current events|dolzarb voqealar|Some young people discuss current events.
-G Mostly, they talk about...|asosan ular ... haqida gapirishadi|Mostly, they talk about social media.
-G Serious topics like... come up when...|... kabi jiddiy mavzular ... paytda tilga olinadi|Serious topics like jobs come up when exams are near.
-G It depends on the group, but...|bu guruhga bog'liq, lekin ...|It depends on the group, but music is always popular.
-?How do you know if others aren't interested in your conversation?
-I They look at their phone or around the room.
-I Short answers and no questions back.
-I Body language: crossed arms, yawning or turning away.
-V lose interest|qiziqishni yo'qotmoq|You can tell when people lose interest.
-V one-word answers|bir so'zli javoblar|One-word answers are a bad sign.
-V body language|tana tili|Watch their body language.
-V glance at|ko'z tashlamoq|They keep glancing at their watch.
-V change the subject|mavzuni o'zgartirmoq|If they're bored, change the subject.
-G A clear sign is when...|aniq belgi: ... bo'lganda|A clear sign is when they check their phone.
-G If someone keeps..., they're probably...|agar kimdir ... davom etsa, ehtimol u ...|If someone keeps looking away, they're probably bored.
-G When that happens, I usually...|bunday bo'lganda men odatda ...|When that happens, I usually ask them a question.
-?Do young people and older people talk about different things?
-I Yes: young people talk about trends, studies and technology.
-I Older people talk about family, health, news and the past.
-I Both enjoy talking about food, family events and football.
-V nostalgia|nostalgiya, o'tmishni sog'inish|Older people talk with nostalgia.
-V generation gap|avlodlar farqi|The generation gap shows in conversation.
-V common ground|umumiy mavzu|Families find common ground at dinner.
-V health issues|sog'liq muammolari|Older people often discuss health issues.
-V the good old days|yaxshi eski kunlar|My grandfather talks about the good old days.
-G Generally, yes: young people..., while older people...|umuman ha: yoshlar ..., kattalar esa ...|Generally, yes: young people discuss trends, while older people discuss family.
-G What they have in common is...|ularning umumiy jihati ...|What they have in common is love of family stories.
-G It's interesting when...|... bo'lganda qiziq|It's interesting when grandparents and teenagers discuss football.
-?Has social media changed the way people communicate?
-I Yes: messages are shorter, faster and full of emojis.
-I People share lives publicly and communicate with many at once.
-I Face-to-face skills may weaken.
-V emojis|emojilar|Emojis replace words.
-V instant messaging|tezkor xabar almashish|Instant messaging is how we talk now.
-V public|ommaviy|People share private moments in public.
-V attention span|diqqatni jamlash davomiyligi|Attention spans are shorter.
-V abbreviations|qisqartmalar|Teenagers use many abbreviations.
-G Without a doubt; for instance, ...|shubhasiz; masalan ...|Without a doubt; for instance, we use voice messages instead of calls.
-G Communication has become...|muloqot ... bo'lib qoldi|Communication has become faster but shorter.
-G Some people worry that...|ba'zilar ... dan xavotirlanishadi|Some people worry that real conversation is disappearing.
-?Do you prefer texting or calling? Why?
-I Texting for quick, simple things: I can answer when I'm free.
-I Calling for important or emotional matters.
-I Voice messages are a nice middle ground.
-V convenient|qulay|Texting is more convenient.
-V get straight to the point|to'g'ridan-to'g'ri asosiy gapga o'tmoq|Calls get straight to the point.
-V voice messages|ovozli xabarlar|Voice messages are very popular here.
-V misunderstand|noto'g'ri tushunmoq|Texts are easy to misunderstand.
-V in real time|real vaqtda|Calls happen in real time.
-G I'd say I prefer... for..., but... for...|men ... uchun ... ni, ... uchun esa ... ni afzal ko'raman derdim|I'd say I prefer texting for small things, but calling for serious ones.
-G The good thing about texting is that...|xabar yozishning yaxshi tomoni shundaki ...|The good thing about texting is that I can think first.
-G When something is urgent, ...|biror narsa shoshilinch bo'lsa|When something is urgent, I always call.
-?Why do some people find it hard to start a conversation?
-I Shyness and fear of saying something wrong.
-I They don't know what to talk about.
-I Less practice because of phones and online chat.
-V shy|uyatchan|Shy people find small talk hard.
-V small talk|yengil suhbat|Small talk is a skill.
-V awkward silence|noqulay sukunat|People fear awkward silence.
-V break the ice|muz yorilishiga sabab bo'lmoq, suhbatni boshlamoq|A joke can break the ice.
-V social anxiety|ijtimoiy xavotir|Some people have social anxiety.
-G Often it's because...|ko'pincha bu ... sababli|Often it's because they're afraid of rejection.
-G A simple way to start is to...|boshlashning oddiy yo'li ...|A simple way to start is to ask a question.
-G The more you practise, the...|qanchalik ko'p mashq qilsangiz, shunchalik ...|The more you practise, the easier it becomes.
-?Is face-to-face communication becoming less important?
-I People meet less and message more.
-I But important things like job interviews, weddings and deep talks happen in person.
-I Face-to-face communication is valued more because it's rarer.
-V in person|shaxsan|Important talks happen in person.
-V irreplaceable|o'rnini bosib bo'lmaydigan|Meeting is irreplaceable.
-V rarer|kamroq uchraydigan|Face-to-face time is rarer now.
-V meaningful|mazmunli|In-person talks are more meaningful.
-V nuance|nozik farq|Faces show nuance.
-G It's becoming less common, but not less...|bu kamroq uchramoqda, lekin ... kamaymayapti|It's becoming less common, but not less important.
-G For important matters, people still...|muhim masalalar uchun odamlar hali ham ...|For important matters, people still prefer to meet.
-G If anything, it has become more...|aksincha, u yanada ... bo'lib qoldi|If anything, it has become more valuable.
+?What are the biggest risks of artificial intelligence?
+I Job losses in offices, customer service, translation and design.
+I Misinformation: fake videos, voices and news that look completely real.
+I Privacy and control: AI systems collect huge amounts of personal data.
+V deepfakes|deepfeyk (sun'iy soxta video)|Deepfakes can make anyone say anything.
+V misuse|suiiste'mol qilmoq|AI can be misused by criminals.
+V surveillance|kuzatuv, nazorat|AI makes mass surveillance easier.
+V unintended consequences|kutilmagan oqibatlar|New technology always has unintended consequences.
+V out of control|nazoratdan chiqqan|Some scientists fear AI could get out of control.
+G The most immediate danger is...|eng yaqin xavf ...|The most immediate danger is fake information.
+G What concerns me most is...|meni eng ko'p tashvishlantiradigani ...|What concerns me most is how easily people believe fake videos.
+G If it falls into the wrong hands, ...|noto'g'ri qo'llarga tushsa, ...|If it falls into the wrong hands, AI could be very dangerous.
+?Should governments regulate artificial intelligence?
+I Yes: like medicine or cars, a powerful technology needs safety rules.
+I Rules should cover privacy, labelling AI content and responsibility for mistakes.
+I But too many rules could slow innovation and push companies to other countries.
+V regulate|tartibga solmoq|Governments must regulate AI.
+V accountability|javobgarlik|Who has accountability when AI makes a mistake?
+V stifle innovation|innovatsiyani bo'g'moq|Strict laws may stifle innovation.
+V transparency|shaffoflik|Companies should offer transparency about their AI.
+V global standards|global standartlar|AI needs global standards.
+G Just as we regulate..., we should...|xuddi ... ni tartibga solganimizdek, biz ...|Just as we regulate medicines, we should regulate AI.
+G The key is to... without...|asosiysi ... ni ... siz qilish|The key is to protect people without stopping progress.
+G Since AI crosses borders, ...|AI chegaralarni kesib o'tgani uchun|Since AI crosses borders, countries must cooperate.
+?How is AI already helping people in daily life?
+I Translation, navigation and voice assistants make everyday tasks easier.
+I In medicine, AI helps doctors read scans and find diseases earlier.
+I Students use AI to explain difficult topics and practise languages.
+V a virtual assistant|virtual yordamchi|I ask my virtual assistant to set reminders.
+V early diagnosis|erta tashxis|AI helps with early diagnosis of cancer.
+V personalised|shaxsiylashtirilgan|AI offers personalised learning.
+V behind the scenes|parda ortida|AI works behind the scenes in many apps.
+V save time|vaqt tejamoq|AI tools save me hours every week.
+G Most people use AI without even realising it, for example...|ko'pchilik AI dan sezmagan holda foydalanadi, masalan ...|Most people use AI without even realising it, for example in maps.
+G One of the most useful areas is...|eng foydali sohalardan biri ...|One of the most useful areas is healthcare.
+G In my case, ...|mening holatimda|In my case, AI helps me prepare lessons.
+?!Will AI make people lazy or stop them thinking for themselves?
+I There's a risk: if AI writes and decides for us, we may stop practising those skills.
+I Calculators didn't stop us thinking; they freed us to do harder maths.
+I It depends on use: AI as a tutor builds skills, AI as a shortcut weakens them.
+V critical thinking|tanqidiy fikrlash|We must protect critical thinking.
+V a shortcut|qisqa yo'l, oson yo'l|Some students use AI as a shortcut.
+V over-reliance|haddan ortiq tayanish|Over-reliance on AI is dangerous.
+V think for yourself|mustaqil fikrlamoq|Schools must teach students to think for themselves.
+V a crutch|tayanch, suyanchiq (salbiy ma'noda)|AI shouldn't become a crutch.
+G It's not the tool that matters but...|muhimi vosita emas, balki ...|It's not the tool that matters but how we use it.
+G The same was said about..., yet...|xuddi shu narsa ... haqida ham aytilgan edi, lekin ...|The same was said about calculators, yet we still think.
+G If we're not careful, ...|ehtiyot bo'lmasak|If we're not careful, we'll forget how to write.
+@2728|Talents|extra
+?Is talent something you're born with, or something you develop?
+I Some people are born with natural ability.
+I But practice and training develop talent.
+I Without hard work, natural talent is wasted.
+V natural talent|tabiiy iste'dod|She has natural talent for music.
+V practice makes perfect|mashq mukammallikka eltadi|Practice makes perfect.
+V nurture|parvarishlamoq|Talent must be nurtured.
+V gifted|iste'dodli|Gifted children need support.
+V wasted talent|bekorga ketgan iste'dod|Without effort, it's wasted talent.
+G It's a combination of both: ...|bu ikkalasining uyg'unligi:...|It's a combination of both: ability and effort.
+G You might be born with..., but...|siz ... bilan tug'ilishingiz mumkin, lekin ...|You might be born with talent, but you must work on it.
+G Hard work can beat talent when...|mehnat iste'dodni ... bo'lganda yengishi mumkin|Hard work can beat talent when talent is lazy.
+?How can parents discover their children's talents?
+I By offering many different activities: music, sport, art, languages and science.
+I By watching what the child enjoys and does without being asked.
+I Teachers and coaches often notice talents that parents miss.
+V expose children to|bolalarni ... bilan tanishtirmoq|Parents should expose children to many hobbies.
+V show promise|umid bag'ishlamoq|She showed promise as a pianist at five.
+V a natural ability|tug'ma qobiliyat|He has a natural ability for numbers.
+V nurture|parvarishlamoq, rivojlantirmoq|Talent must be nurtured.
+V spot|payqamoq|A good coach can spot talent early.
+G The best way is simply to...|eng yaxshi yo'l shunchaki ...|The best way is simply to let them try many things.
+G Children often reveal their talents when...|bolalar ko'pincha iqtidorini ... da namoyon qiladi|Children often reveal their talents when they play freely.
+G Parents shouldn't force..., but...|ota-onalar ... ni majburlamasligi kerak, lekin ...|Parents shouldn't force a hobby, but they should encourage.
+?Which is more important for success, talent or hard work?
+I Hard work matters more: talented people who don't practise are overtaken.
+I Talent gives a head start and makes learning faster.
+I At the top level you need both, plus luck and good teachers.
+V hard work pays off|mehnat o'z samarasini beradi|My cousin proves that hard work pays off.
+V overtake|quvib o'tmoq|Hard workers overtake lazy talents.
+V a head start|boshlang'ich ustunlik|Talent gives you a head start.
+V persevere|qat'iyat ko'rsatmoq|Successful people persevere after failure.
+V the ten-thousand-hour rule|o'n ming soat qoidasi|The ten-thousand-hour rule says practice makes experts.
+G Talent without hard work is...|mehnatsiz iqtidor ...|Talent without hard work is wasted.
+G I'd say hard work matters more, because...|men mehnat muhimroq der edim, chunki ...|I'd say hard work matters more, because talent fades without practice.
+G At the highest level, ...|eng yuqori darajada|At the highest level, everyone is talented, so hard work decides.
+?Should schools focus on developing students' talents or on all subjects equally?
+I All subjects give a broad base and keep future options open.
+I But students who are forced to do everything equally may never develop their real strength.
+I A balance: a core curriculum plus clubs and options for special talents.
+V a well-rounded education|har tomonlama ta'lim|Schools should give a well-rounded education.
+V specialise|ixtisoslashmoq|Students specialise too early in some countries.
+V the core curriculum|asosiy o'quv dasturi|Maths and languages are part of the core curriculum.
+V play to your strengths|kuchli tomonlaringizga tayanmoq|Students should be able to play to their strengths.
+V extracurricular|darsdan tashqari|Extracurricular clubs develop talents.
+G Ideally, schools would...|ideal holatda, maktablar ...|Ideally, schools would do both.
+G Specialising too early means...|juda erta ixtisoslashish ... degani|Specialising too early means closing doors.
+G Once the basics are covered, ...|asoslar o'zlashtirilgach|Once the basics are covered, students should follow their talents.
+?Are TV talent shows a good way to find talent?
+I They give ordinary people a stage and a huge audience.
+I But they focus on drama and quick results, not long-term development.
+I Many winners are forgotten within a year.
+V a big break|katta imkoniyat|The show gave her a big break.
+V overnight success|bir kechada muvaffaqiyat|Talent shows promise overnight success.
+V a one-hit wonder|bir hit bilan qolgan ijrochi|Many winners become one-hit wonders.
+V exploit|ekspluatatsiya qilmoq|Some shows exploit contestants' emotions.
+V exposure|ommaga tanilish|Contestants get enormous exposure.
+G They can be a springboard, but...|ular sakrash taxtasi bo'lishi mumkin, lekin ...|They can be a springboard, but success needs more work.
+G The problem is that these shows care more about... than...|muammo shundaki, bu shoular ... dan ko'ra ... ga ko'proq e'tibor beradi|The problem is that these shows care more about ratings than talent.
+G Very few winners actually go on to...|juda kam g'oliblar keyinchalik ...|Very few winners actually go on to have careers.
+?Can adults discover new talents later in life?
+I Yes: many people find a gift for painting, cooking or writing after retirement.
+I Adults learn differently but often have more patience and motivation.
+I Some talents simply never had a chance in childhood.
+V a late bloomer|kech ochilgan iste'dod|My uncle is a late bloomer who became a painter at sixty.
+V hidden talent|yashirin iqtidor|Everyone has a hidden talent.
+V it's never too late|hech qachon kech emas|It's never too late to learn the piano.
+V pick up|o'rganib olmoq|She picked up photography at fifty.
+V rediscover|qayta kashf qilmoq|Many adults rediscover drawing.
+G It's a myth that...|... degani afsona|It's a myth that you can only learn as a child.
+G Some people only discover... when...|ba'zilar ... ni faqat ... da kashf etadi|Some people only discover their talent when they have free time.
+G Age might make it harder to..., but...|yosh ... ni qiyinlashtirishi mumkin, lekin ...|Age might make it harder to become a professional, but not to enjoy it.
+?Should gifted children go to special schools?
+I Special schools challenge them and put them with peers of similar ability.
+I But they may become isolated or feel too much pressure.
+I Extra programmes in normal schools can give the challenge without separating them.
+V gifted|iqtidorli|Gifted children get bored in normal classes.
+V stretch|imkoniyatini kengaytirmoq, qiyinroq vazifa bermoq|Teachers should stretch the best students.
+V elitist|elitar|Some people think special schools are elitist.
+V like-minded|fikrdosh|They meet like-minded children.
+V burn out|holdan toymoq|Too much pressure can make them burn out.
+G Being with... can...|... bilan bo'lish ... mumkin|Being with equally able children can motivate them.
+G The risk, however, is that...|biroq xavf shundaki ...|The risk, however, is that they grow up too fast.
+G A good compromise would be...|yaxshi murosa ... bo'lardi|A good compromise would be after-school programmes.
+?What talents are most admired in your country?
+I Sporting talent, especially in wrestling, boxing and football.
+I Musical and singing talent; good singers are stars at weddings and on TV.
+I Academic talent: winning olympiads and getting into top universities brings great respect.
+V highly regarded|yuqori qadrlanadigan|Doctors are highly regarded here.
+V an olympiad|olimpiada|He won the national maths olympiad.
+V bring honour to|... ga sharaf keltirmoq|Champions bring honour to their families.
+V look up to|... ga havas qilmoq|Children look up to our boxers.
+V a gifted musician|iqtidorli musiqachi|Our country has many gifted musicians.
+G In my country, people really look up to...|mamlakatimda odamlar ... ga havas qiladi|In my country, people really look up to athletes.
+G Traditionally, ... has been highly valued.|an'anaviy ravishda ... yuqori qadrlangan|Traditionally, music has been highly valued.
+G Lately, ... has also become a source of pride.|so'nggi paytlarda ... ham faxr manbaiga aylandi|Lately, IT skills have also become a source of pride.
+?!Is it a waste when talented people don't use their talents?
+I For society, yes: we may lose a great doctor, artist or scientist.
+I But people have the right to choose a different, happier path.
+I Often talent is wasted because of money, family pressure or lack of opportunity.
+V go to waste|isrof bo'lmoq|It's sad when talent goes to waste.
+V squander|behuda sarflamoq|He squandered his gift for football.
+V lack of opportunity|imkoniyat yo'qligi|Many talents are lost through lack of opportunity.
+V fulfil your potential|salohiyatingizni ro'yobga chiqarmoq|Everyone deserves to fulfil their potential.
+V a personal choice|shaxsiy tanlov|What to do with talent is a personal choice.
+G It's a shame, but...|achinarli, lekin ...|It's a shame, but it's their life.
+G The real tragedy is when...|asl fojia ... bo'lganda|The real tragedy is when poverty stops talent.
+G Nobody should be forced to...|hech kim ... ga majburlanmasligi kerak|Nobody should be forced to follow their talent.
 @1f5d2|Being Organized|extra
 ?How can parents help children to be organized?
 I Simple routines: fixed times for homework, play and sleep.
