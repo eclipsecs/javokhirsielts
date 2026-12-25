@@ -1008,7 +1008,7 @@ export default function App() {
                       </article>
 
                       {(prevArticle || nextArticle) && (
-                        <nav aria-label="More articles" className="mt-16 pt-10 border-t border-body-600 grid sm:grid-cols-2 gap-4">
+                        <nav aria-label="More articles" className="mt-16 grid sm:grid-cols-2 gap-4">
                           {[{ a: prevArticle, label: 'Previous article', back: true }, { a: nextArticle, label: 'Next article', back: false }].map(({ a, label, back }) => a ? (
                             <a
                               key={label}

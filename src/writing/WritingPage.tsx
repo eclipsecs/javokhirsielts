@@ -1,10 +1,12 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { posterSvg } from '../brand';
+import { ANGLES, CHANGE, OVERVIEWS, PARAPHRASE, PEEL, PLAN1, PLAN2, SAMPLES, TENSES, THESIS, TRAPS1, TRAPS2, UPGRADE1, UPGRADE2, type Card } from './guides';
 import '../speaking/speaking.css';
 import './writing.css';
 import {
   TASK1, TASK2, MARK1, MARK2, VOCAB, LINKS, GRAMMAR, ERRORS, CHECKLIST,
-  type Model, type Criterion, type Task1Lesson, type Task2Lesson, type Step,
+  type Model, type Criterion, type Task1Lesson, type Task2Lesson, type Step, type Phrase, type Fix,
 } from './data';
 
 /**
@@ -59,8 +61,10 @@ export default function WritingPage() {
   const known = SECTIONS.some(s => s.id === view);
   const page = known ? view : 'home';
 
-  // a new view opens at the top; switching tabs inside a view keeps the place
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  // a new view opens at the top. Task 1 and Task 2 lessons are pages of their own; in Vocabulary and
+  // Cohesion, switching tabs keeps the place
+  const screen = page === 'task1' || page === 'task2' ? `${page}/${tab ?? ''}` : page;
+  useEffect(() => { window.scrollTo(0, 0); }, [screen]);
 
   // Escape goes back to the platform's home, as on the Speaking Platform
   useEffect(() => {
@@ -101,11 +105,24 @@ export default function WritingPage() {
 
 /* ------------------------------------------------------------------ home */
 
+type Post = { href: string; name: string; sub: string; svg: string };
+const task1Posts = (): Post[] => TASK1.map((l, i) => ({ href: `#task1/${l.id}`, name: l.name, sub: `Task 1 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 1, l.cover[1]) : posterSvg(i, l.name, l.hue) }));
+const task2Posts = (): Post[] => TASK2.map((l, i) => ({ href: `#task2/${l.id}`, name: l.name, sub: `Task 2 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 2, l.cover[1]) : posterSvg(i + 6, l.name, l.hue) }));
+
+/** Lesson posters; each opens its lesson as a page of its own. */
+const Posts = ({ list }: { list: Post[] }) => (
+  <div className="posts">
+    {list.map(p => (
+      <a key={p.href} className="post" href={p.href}>
+        <span className="pv" dangerouslySetInnerHTML={{ __html: p.svg }} />
+        <b>{p.name}</b><small>{p.sub}</small>
+      </a>
+    ))}
+  </div>
+);
+
 function Home() {
-  const road = useMemo(() => [
-    ...TASK1.map((l, i) => ({ href: `#task1/${l.id}`, name: l.name, sub: `Task 1 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 1, l.cover[1]) : posterSvg(i, l.name, l.hue) })),
-    ...TASK2.map((l, i) => ({ href: `#task2/${l.id}`, name: l.name, sub: `Task 2 · ${l.sub}`, svg: l.cover ? coverSvg(l.cover[0], l.name, 2, l.cover[1]) : posterSvg(i + 6, l.name, l.hue) })),
-  ], []);
+  const road = useMemo(() => [...task1Posts(), ...task2Posts()], []);
   return (
     <section className="wrap">
       <div className="cols">
@@ -119,15 +136,8 @@ function Home() {
             ))}
           </nav>
           <section className="road">
-            <div className="sh"><h2>The road to band 9</h2><span className="cnt">{road.length} Lessons</span></div>
-            <div className="posts">
-              {road.map(p => (
-                <a key={p.href} className="post" href={p.href}>
-                  <span className="pv" dangerouslySetInnerHTML={{ __html: p.svg }} />
-                  <b>{p.name}</b><small>{p.sub}</small>
-                </a>
-              ))}
-            </div>
+            <div className="sh"><span className="cnt">{road.length} Lessons</span></div>
+            <Posts list={road} />
           </section>
         </div>
         <aside>
@@ -167,6 +177,42 @@ function Tabs({ base, items, current, label }: { base: string; items: { id: stri
       {items.map(t => (
         <a key={t.id} href={`#${base}/${t.id}`} aria-current={t.id === current ? 'page' : undefined}>{t.name}</a>
       ))}
+    </nav>
+  );
+}
+
+const MarkingLink = ({ href, title }: { href: string; title: string }) => (
+  <nav className="wr-mark" aria-label="Marking">
+    <a className="tc" href={href}>
+      <span className="ti" aria-hidden="true"><Emo code="wr/scales" className="em em3d" /></span>
+      <span className="tn"><span>{title}<small>The four criteria, band 7 vs band 9</small></span></span>
+    </a>
+  </nav>
+);
+
+/** Previous and next lesson, in the same cards as the articles on the home page */
+function LessonNav({ base, icon, items, current }: { base: string; icon: string; items: { id: string; name: string }[]; current: string }) {
+  const i = items.findIndex(x => x.id === current);
+  const prev = items[i - 1], next = items[i + 1];
+  if (!prev && !next) return null;
+  return (
+    <nav aria-label="More lessons" className="mt-16 grid sm:grid-cols-2 gap-4">
+      {[{ a: prev, label: 'Previous lesson', back: true }, { a: next, label: 'Next lesson', back: false }].map(({ a, label, back }) => a ? (
+        <a
+          key={label}
+          href={`#${base}/${a.id}`}
+          className={`group flex items-center gap-4 p-4 rounded-xl text-left outline outline-1 outline-body-600 hover:outline-body-400 hover:bg-body-800 transition-colors no-underline ${back ? '' : 'sm:col-start-2'}`}
+        >
+          <span className="emoji-tile" aria-hidden="true"><Emo code={a.id === 'marking' ? 'wr/scales' : icon} className="w-[27px] h-[27px]" /></span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-sm text-ink-300 mb-0.5">{label}</span>
+            <span className="brush text-[17px] font-medium leading-snug text-ink-800">{a.name}</span>
+          </span>
+          {back
+            ? <ArrowLeft className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:-translate-x-1" />
+            : <ArrowRight className="w-5 h-5 text-ink-300 shrink-0 transition-transform group-hover:translate-x-1" />}
+        </a>
+      ) : null)}
     </nav>
   );
 }
@@ -214,6 +260,176 @@ function ModelAnswer({ m, task }: { m: Model; task: 1 | 2 }) {
   );
 }
 
+/* ------------------------------------------------------------------ the Task 1 and Task 2 method pages */
+
+const Cards = ({ list }: { list: Card[] }) => (
+  <div className="wr-cards">
+    {list.map(g => (
+      <section key={g.name}>
+        <h3>{g.name}</h3>
+        <p className="wr-ws">{g.words}</p>
+        <p className="wr-ex">{g.ex}</p>
+        {g.note && <p className="wr-n">{g.note}</p>}
+      </section>
+    ))}
+  </div>
+);
+const Lang = ({ list }: { list: Phrase[] }) => <ul className="wr-lang">{list.map(x => <li key={x.p}><b>{x.p}</b><span>{x.ex}</span></li>)}</ul>;
+const Upgrades = ({ list }: { list: Fix[] }) => (
+  <ol className="wr-fix">
+    {list.map(f => (
+      <li key={f.wrong}>
+        <p className="wr-wrong"><span aria-label="Band 6">✗</span>{f.wrong}</p>
+        <p className="wr-right"><span aria-label="Band 9">✓</span>{f.right}</p>
+        <p className="wr-n">{f.why}</p>
+      </li>
+    ))}
+  </ol>
+);
+const Block = ({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) => (
+  <section className="wr-block"><h3 className="wr-h">{title}</h3>{lead && <p className="wr-p">{lead}</p>}{children}</section>
+);
+
+/* numbers into band 9 words: a share ("just over a quarter") or a change ("almost doubled") */
+const SHARES: [number, string][] = [[10, 'one in ten'], [20, 'a fifth'], [25, 'a quarter'], [100 / 3, 'a third'], [40, 'two-fifths'], [50, 'half'], [60, 'three-fifths'], [200 / 3, 'two-thirds'], [75, 'three-quarters'], [80, 'four-fifths'], [90, 'nine in ten']];
+function shareWords(n: number): string[] {
+  if (n <= 0) return ['none', 'not a single one'];
+  if (n >= 100) return ['all', 'every single one'];
+  const [a, w] = SHARES.reduce((b, x) => (Math.abs(x[0] - n) < Math.abs(b[0] - n) ? x : b));
+  const d = n - a, out: string[] = [];
+  if (Math.abs(d) < 0.5) out.push(`exactly ${w}`, w);
+  else if (d > 0 && d <= 3) out.push(`just over ${w}`, `slightly more than ${w}`);
+  else if (d < 0 && d >= -3) out.push(`just under ${w}`, `almost ${w}`, `nearly ${w}`);
+  else out.push(`roughly ${w}`, `approximately ${w}`);
+  if (n > 50) out.push(n >= 70 ? 'a large majority' : 'the majority');
+  else if (n < 50) out.push(n <= 10 ? 'a tiny minority' : n <= 25 ? 'a small minority' : 'a minority');
+  return out;
+}
+function changeWords(a: number, b: number): { verb: string; line: string }[] {
+  if (a <= 0 || b < 0) return [];
+  const r = b / a, pct = Math.round(Math.abs(r - 1) * 100), up = b > a;
+  if (pct === 0) return [{ verb: 'remained stable', line: `remained stable at ${b}` }, { verb: 'stayed unchanged', line: `stayed unchanged at ${b}` }];
+  const how = pct >= 50 ? 'dramatically' : pct >= 20 ? 'sharply' : pct >= 5 ? 'steadily' : 'slightly';
+  const out = [{ verb: `${up ? 'rose' : 'fell'} ${how}`, line: `${up ? 'rose' : 'fell'} ${how} from ${a} to ${b}, ${up ? 'an increase' : 'a decrease'} of ${pct}%` }];
+  const times: [number, string][] = [[2, 'doubled'], [3, 'tripled'], [4, 'quadrupled'], [0.5, 'halved']];
+  for (const [k, w] of times) {
+    const off = r / k;
+    if (Math.abs(off - 1) < 0.02) out.push({ verb: w, line: `${w}, from ${a} to ${b}` });
+    else if (off < 1 && off > 0.9) out.push({ verb: `almost ${w}`, line: `almost ${w}, from ${a} to ${b}` });
+    else if (off > 1 && off < 1.1) out.push({ verb: `more than ${w}`, line: `more than ${w}, from ${a} to ${b}` });
+  }
+  if (!up && b === 0) out.push({ verb: 'fell to zero', line: `fell to zero, from ${a}` });
+  const adj = { dramatically: 'dramatic', sharply: 'sharp', steadily: 'steady', slightly: 'slight' }[how];
+  out.push({ verb: `saw a ${adj} ${up ? 'rise' : 'fall'}`, line: `there was a ${adj} ${up ? 'rise' : 'fall'} in the figure, from ${a} to ${b}` });
+  return out;
+}
+
+function NumberTool() {
+  const [mode, setMode] = useState<'share' | 'change'>('share');
+  const [share, setShare] = useState('27');
+  const [from, setFrom] = useState('40');
+  const [to, setTo] = useState('78');
+  const n = parseFloat(share), a = parseFloat(from), b = parseFloat(to);
+  const words = mode === 'share' ? (Number.isFinite(n) ? shareWords(n) : []) : (Number.isFinite(a) && Number.isFinite(b) ? changeWords(a, b).map(x => x.line) : []);
+  return (
+    <div className="wr-tool">
+      <div className="wr-seg" role="tablist" aria-label="Kind of number">
+        <button type="button" role="tab" aria-selected={mode === 'share'} onClick={() => setMode('share')}>A share (%)</button>
+        <button type="button" role="tab" aria-selected={mode === 'change'} onClick={() => setMode('change')}>A change (from → to)</button>
+      </div>
+      <div className="wr-tool-in">
+        {mode === 'share' ? (
+          <label>Percentage<input className="fld" inputMode="decimal" value={share} onChange={e => setShare(e.target.value)} /></label>
+        ) : (<>
+          <label>From<input className="fld" inputMode="decimal" value={from} onChange={e => setFrom(e.target.value)} /></label>
+          <label>To<input className="fld" inputMode="decimal" value={to} onChange={e => setTo(e.target.value)} /></label>
+        </>)}
+      </div>
+      <div className="wr-tool-out" aria-live="polite">
+        <p className="wr-q-k">{mode === 'share' ? 'Write it as' : 'The figure…'}</p>
+        {words.length ? <ul>{words.map(w => <li key={w}>{w}</li>)}</ul> : <p className="wr-n">Type a number to see the band 9 version.</p>}
+      </div>
+    </div>
+  );
+}
+
+function Guide1() {
+  return (
+    <div className="wr-lesson">
+      <p className="wr-intro">Every Task 1 is the same task in a different costume. Whatever the visual, the examiner wants an accurate summary, a clear overview and well-chosen comparisons. Master the method here, then practise it on the six lessons.</p>
+      <Block title="The 20-minute plan"><Structure steps={PLAN1} /></Block>
+      <Block title="Numbers into words" lead="Band 9 writers rarely copy numbers. They turn them into fractions, proportions and multiples. Try it with any figure from a chart."><NumberTool /></Block>
+      <Block title="Paraphrase the question" lead="Your introduction is the question in your own words. Learn these swaps once, use them in every test."><Lang list={PARAPHRASE} /></Block>
+      <Block title="Overview formulas" lead="Two sentences, no numbers, straight after the introduction. Choose the frame that fits the visual."><Lang list={OVERVIEWS} /></Block>
+      <Block title="The language of change"><Cards list={CHANGE} /></Block>
+      <Block title="The right tense" lead="The dates on the chart decide the tense. Check them before you write a word."><Lang list={TENSES} /></Block>
+      <Block title="Band 6 → band 9"><Upgrades list={UPGRADE1} /></Block>
+      <Block title="What keeps students at band 6"><ul className="wr-traps">{TRAPS1.map(t => <li key={t}>{t}</li>)}</ul></Block>
+    </div>
+  );
+}
+
+/* the question decoder: finds the essay type, marks the instruction words, and gives the plan */
+const KINDS: { id: string; test: (q: string) => boolean }[] = [
+  { id: 'advantages', test: q => /\b(advantages?|disadvantages?|benefits?|drawbacks?|outweighs?)\b/i.test(q) },
+  { id: 'discussion', test: q => /discuss both|both (these |the )?views|both sides/i.test(q) },
+  { id: 'problem', test: q => /\b(problems?|causes?|solutions?|solve|measures|tackle|what can be done)\b/i.test(q) },
+  { id: 'two-part', test: q => (q.match(/\?/g) || []).length >= 2 },
+  { id: 'opinion', test: q => /agree|disagree|to what extent|do you think|your opinion/i.test(q) },
+];
+const CUES = /(to what extent|agree or disagree|agree|disagree|discuss both views|discuss both|both views|give your own opinion|your own opinion|advantages|disadvantages|outweigh|benefits|drawbacks|causes?|reasons?|problems?|solutions?|measures|what can be done|positive or negative development|why is this\?|why\?|what\b[^?]*\?|how\b[^?]*\?)/gi;
+
+function Decoder() {
+  const [q, setQ] = useState('');
+  const text = q.trim();
+  const kind = text.length > 25 ? KINDS.find(k => k.test(text)) : undefined;
+  const l = kind && TASK2.find(x => x.id === kind.id);
+  const parts = text.split(CUES);
+  return (
+    <div className="wr-tool">
+      <label className="wr-q-k" htmlFor="wr-dec">Paste or type a Task 2 question</label>
+      <textarea id="wr-dec" className="fld wr-ta" rows={3} value={q} onChange={e => setQ(e.target.value)} placeholder="e.g. Some people believe that… To what extent do you agree or disagree?" />
+      <div className="wr-samples">
+        <span>Or try one:</span>
+        {SAMPLES.map((s, i) => <button key={s} type="button" onClick={() => setQ(s)}>Question {i + 1}</button>)}
+      </div>
+      {text.length > 25 && (
+        <div className="wr-tool-out" aria-live="polite">
+          <p className="wr-dec-q">{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{p}</mark> : <Fragment key={i}>{p}</Fragment>))}</p>
+          {l ? (<>
+            <p className="wr-q-k">Essay type</p>
+            <p className="wr-dec-t">{l.name} <small>{l.sub}</small></p>
+            <p className="wr-q-k">Your position</p>
+            <p className="wr-p">{l.position}</p>
+            <p className="wr-q-k">Your plan</p>
+            <ol className="wr-dec-plan">{l.steps.map(s => <li key={s.t}><b>{s.t}</b> {s.d}</li>)}</ol>
+            <a className="wr-dec-go" href={`#task2/${l.id}`}>Open the {l.name} lesson and its model answer →</a>
+          </>) : <p className="wr-n">I can't tell the type yet. Make sure the instruction (for example "To what extent do you agree?") is included.</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Guide2() {
+  return (
+    <div className="wr-lesson">
+      <p className="wr-intro">Task 2 is worth twice as much as Task 1, and most marks are lost before the first sentence: a misread question, an unclear position, ideas that never develop. This page fixes all three.</p>
+      <Block title="Question decoder" lead="The first five minutes decide your band. Paste a question and see what the examiner is really asking."><Decoder /></Block>
+      <Block title="The 40-minute plan"><Structure steps={PLAN2} /></Block>
+      <Block title="Thesis formulas" lead="One sentence at the end of your introduction that states your answer. The examiner should know your position before the first body paragraph."><Lang list={THESIS} /></Block>
+      <Block title="Anatomy of a body paragraph" lead="One idea, fully developed. Point, explain, give an example, link back to the question.">
+        <div className="wr-essay">
+          {PEEL.map(p => <div className="wr-para" key={p.role}><p className="wr-role">{p.role}</p><p><Marked text={p.text} /></p></div>)}
+        </div>
+      </Block>
+      <Block title="Never run out of ideas" lead="Stuck? Run the question through these eight angles. Two or three will always give you a strong paragraph."><Cards list={ANGLES} /></Block>
+      <Block title="Band 6 → band 9"><Upgrades list={UPGRADE2} /></Block>
+      <Block title="What keeps students at band 6"><ul className="wr-traps">{TRAPS2.map(t => <li key={t}>{t}</li>)}</ul></Block>
+    </div>
+  );
+}
+
 function Marking({ list }: { list: Criterion[] }) {
   return (
     <div className="wr-lesson">
@@ -235,14 +451,27 @@ function Marking({ list }: { list: Criterion[] }) {
 /* ------------------------------------------------------------------ Task 1 */
 
 function Task1({ tab }: { tab?: string }) {
-  const items = [...TASK1.map(l => ({ id: l.id, name: l.name })), { id: 'marking', name: 'How it is marked' }];
-  const cur = items.some(i => i.id === tab) ? tab! : TASK1[0].id;
-  const l = TASK1.find(x => x.id === cur);
+  const l = TASK1.find(x => x.id === tab);
+  const chain1 = [...TASK1, { id: 'marking', name: 'How Task 1 is marked' }];
+  if (l) return (
+    <section className="wrap pg">
+      <Head kick="Academic Task 1 · 20 minutes" icon="writing-task1" title={l.name} lead={l.sub} />
+      <Lesson1 l={l} />
+      <LessonNav base="task1" icon="writing-task1" items={chain1} current={l.id} />
+    </section>
+  );
+  if (tab === 'marking') return (
+    <section className="wrap pg">
+      <Head kick="Academic Task 1" icon="writing-task1" title="How Task 1 is marked" lead="The four criteria, and what separates band 7 from band 9." />
+      <Marking list={MARK1} />
+      <LessonNav base="task1" icon="writing-task1" items={chain1} current="marking" />
+    </section>
+  );
   return (
     <section className="wrap pg">
       <Head kick="Academic Task 1 · 20 minutes" icon="writing-task1" title="Task 1" lead="Six kinds of visual, one clear method: introduce, give an overview, then report the key features." />
-      <Tabs base="task1" items={items} current={cur} label="Kind of visual" />
-      {l ? <Lesson1 l={l} /> : <Marking list={MARK1} />}
+      <MarkingLink href="#task1/marking" title="How Task 1 is marked" />
+      <Guide1 />
     </section>
   );
 }
@@ -268,14 +497,27 @@ function Lesson1({ l }: { l: Task1Lesson }) {
 /* ------------------------------------------------------------------ Task 2 */
 
 function Task2({ tab }: { tab?: string }) {
-  const items = [...TASK2.map(l => ({ id: l.id, name: l.name })), { id: 'marking', name: 'How it is marked' }];
-  const cur = items.some(i => i.id === tab) ? tab! : TASK2[0].id;
-  const l = TASK2.find(x => x.id === cur);
+  const l = TASK2.find(x => x.id === tab);
+  const chain2 = [...TASK2, { id: 'marking', name: 'How Task 2 is marked' }];
+  if (l) return (
+    <section className="wrap pg">
+      <Head kick="Task 2 · 40 minutes" icon="writing-task2" title={l.name} lead={l.sub} />
+      <Lesson2 l={l} />
+      <LessonNav base="task2" icon="writing-task2" items={chain2} current={l.id} />
+    </section>
+  );
+  if (tab === 'marking') return (
+    <section className="wrap pg">
+      <Head kick="Task 2" icon="writing-task2" title="How Task 2 is marked" lead="The four criteria, and what separates band 7 from band 9." />
+      <Marking list={MARK2} />
+      <LessonNav base="task2" icon="writing-task2" items={chain2} current="marking" />
+    </section>
+  );
   return (
     <section className="wrap pg">
       <Head kick="Task 2 · 40 minutes" icon="writing-task2" title="Task 2" lead="Five essay types. Learn to spot each one, take a position, and build it in five paragraphs." />
-      <Tabs base="task2" items={items} current={cur} label="Essay type" />
-      {l ? <Lesson2 l={l} /> : <Marking list={MARK2} />}
+      <MarkingLink href="#task2/marking" title="How Task 2 is marked" />
+      <Guide2 />
     </section>
   );
 }
