@@ -70,7 +70,7 @@ export const TRAPS1 = [
 export const PLAN2: Step[] = [
   { t: '0–5 min · Decode the question', d: 'Which essay type? How many parts must you answer? What is your position? Underline the instruction words.' },
   { t: '5–10 min · Plan three ideas', d: 'Three body paragraphs, each with one main idea and one specific example. Write your thesis sentence now.' },
-  { t: '10–35 min · Write five paragraphs', d: 'Introduction (2–3 sentences), three body paragraphs of 60–80 words, and a conclusion that restates your position.' },
+  { t: '10–35 min · Write five paragraphs', d: 'Introduction (2–3 sentences), three body paragraphs of 80–100 words, and a conclusion that restates your position.' },
   { t: '35–40 min · Check', d: 'Is your position the same from start to finish? Is every part answered? Check articles, plurals, agreement and 250+ words.' },
 ];
 

@@ -2,6 +2,8 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { posterSvg } from '../brand';
 import { ANGLES, CHANGE, OVERVIEWS, PARAPHRASE, PEEL, PLAN1, PLAN2, SAMPLES, TENSES, THESIS, TRAPS1, TRAPS2, UPGRADE1, UPGRADE2, type Card } from './guides';
+import { decode, ROLE_LABEL } from './decode';
+import { SKILLS, SKILL_Q, type Skill } from './skills';
 import '../speaking/speaking.css';
 import './writing.css';
 import {
@@ -115,7 +117,7 @@ const Posts = ({ list }: { list: Post[] }) => (
     {list.map(p => (
       <a key={p.href} className="post" href={p.href}>
         <span className="pv" dangerouslySetInnerHTML={{ __html: p.svg }} />
-        <b>{p.name}</b><small>{p.sub}</small>
+        <b>{p.name}</b>
       </a>
     ))}
   </div>
@@ -369,22 +371,12 @@ function Guide1() {
   );
 }
 
-/* the question decoder: finds the essay type, marks the instruction words, and gives the plan */
-const KINDS: { id: string; test: (q: string) => boolean }[] = [
-  { id: 'advantages', test: q => /\b(advantages?|disadvantages?|benefits?|drawbacks?|outweighs?)\b/i.test(q) },
-  { id: 'discussion', test: q => /discuss both|both (these |the )?views|both sides/i.test(q) },
-  { id: 'problem', test: q => /\b(problems?|causes?|solutions?|solve|measures|tackle|what can be done)\b/i.test(q) },
-  { id: 'two-part', test: q => (q.match(/\?/g) || []).length >= 2 },
-  { id: 'opinion', test: q => /agree|disagree|to what extent|do you think|your opinion/i.test(q) },
-];
-const CUES = /(to what extent|agree or disagree|agree|disagree|discuss both views|discuss both|both views|give your own opinion|your own opinion|advantages|disadvantages|outweigh|benefits|drawbacks|causes?|reasons?|problems?|solutions?|measures|what can be done|positive or negative development|why is this\?|why\?|what\b[^?]*\?|how\b[^?]*\?)/gi;
-
+/* the question decoder: reads only the instruction, names each thing it asks, and gives the plan (logic in decode.ts) */
 function Decoder() {
   const [q, setQ] = useState('');
   const text = q.trim();
-  const kind = text.length > 25 ? KINDS.find(k => k.test(text)) : undefined;
-  const l = kind && TASK2.find(x => x.id === kind.id);
-  const parts = text.split(CUES);
+  const d = useMemo(() => (text.length > 25 ? decode(text) : undefined), [text]);
+  const l = d?.kind && TASK2.find(x => x.id === d.kind);
   return (
     <div className="wr-tool">
       <label className="wr-q-k" htmlFor="wr-dec">Paste or type a Task 2 question</label>
@@ -393,18 +385,21 @@ function Decoder() {
         <span>Or try one:</span>
         {SAMPLES.map((s, i) => <button key={s} type="button" onClick={() => setQ(s)}>Question {i + 1}</button>)}
       </div>
-      {text.length > 25 && (
+      {d && (
         <div className="wr-tool-out" aria-live="polite">
-          <p className="wr-dec-q">{parts.map((p, i) => (i % 2 ? <mark key={i} className="hl">{p}</mark> : <Fragment key={i}>{p}</Fragment>))}</p>
+          <p className="wr-dec-q">{d.statement}{d.statement && d.instruction ? ' ' : ''}{d.instruction && <mark className="hl">{d.instruction}</mark>}</p>
           {l ? (<>
+            <p className="wr-q-k">What the examiner asks</p>
+            <ol className="wr-dec-parts">{d.parts.map((p, i) => <li key={i}><b>{ROLE_LABEL[p.role]}</b> <span>{p.text}</span></li>)}</ol>
             <p className="wr-q-k">Essay type</p>
             <p className="wr-dec-t">{l.name} <small>{l.sub}</small></p>
+            {d.note && <p className="wr-dec-note">{d.note}</p>}
             <p className="wr-q-k">Your position</p>
             <p className="wr-p">{l.position}</p>
             <p className="wr-q-k">Your plan</p>
             <ol className="wr-dec-plan">{l.steps.map(s => <li key={s.t}><b>{s.t}</b> {s.d}</li>)}</ol>
             <a className="wr-dec-go" href={`#task2/${l.id}`}>Open the {l.name} lesson and its model answer →</a>
-          </>) : <p className="wr-n">I can't tell the type yet. Make sure the instruction (for example "To what extent do you agree?") is included.</p>}
+          </>) : <p className="wr-n">I can't find the instruction yet. Add the question or command at the end, for example "To what extent do you agree or disagree?" or "Discuss both views and give your own opinion."</p>}
         </div>
       )}
     </div>
@@ -496,9 +491,53 @@ function Lesson1({ l }: { l: Task1Lesson }) {
 
 /* ------------------------------------------------------------------ Task 2 */
 
+/** the seven skill lessons, as tiles on the Task 2 page */
+const SkillTiles = () => (
+  <section className="wr-skills-wrap" aria-labelledby="wr-skills-h">
+    <h3 className="wr-h" id="wr-skills-h">Build the essay</h3>
+    <nav className="wr-skills" aria-label="Essay skills">
+      {SKILLS.map(s => (
+        <a key={s.id} className="tc" href={`#task2/${s.id}`}>
+          <span className="ti" aria-hidden="true"><Emo code={s.icon} /></span>
+          <span className="tn"><span>{s.name}<small>{s.sub}</small></span></span>
+        </a>
+      ))}
+    </nav>
+  </section>
+);
+
+function SkillLesson({ s }: { s: Skill }) {
+  const n = s.model.map(m => m.text.replace(/\[\[|\]\]/g, '')).join(' ').split(/\s+/).filter(Boolean).length;
+  return (
+    <div className="wr-lesson" key={s.id}>
+      <p className="wr-intro">{s.intro}</p>
+      <Block title="The formula"><Structure steps={s.formula} /></Block>
+      <section className="wr-block">
+        <h3 className="wr-h">Model {s.count && <span className="wr-band">{n} words</span>}</h3>
+        <div className="wr-q"><p className="wr-q-k">The question</p><p>{SKILL_Q}</p></div>
+        <div className="wr-essay">
+          {s.model.map(p => <div className="wr-para" key={p.role}><p className="wr-role">{p.role}</p><p><Marked text={p.text} /></p></div>)}
+        </div>
+        {s.modelNote && <p className="wr-dec-note">{s.modelNote}</p>}
+      </section>
+      <Block title={s.langTitle ?? 'Useful language'}><Lang list={s.lang} /></Block>
+      <Block title="Band 6 → band 9"><Upgrades list={s.upgrades} /></Block>
+      <Block title="Common mistakes"><ul className="wr-traps">{s.traps.map(t => <li key={t}>{t}</li>)}</ul></Block>
+    </div>
+  );
+}
+
 function Task2({ tab }: { tab?: string }) {
   const l = TASK2.find(x => x.id === tab);
   const chain2 = [...TASK2, { id: 'marking', name: 'How Task 2 is marked' }];
+  const sk = SKILLS.find(x => x.id === tab);
+  if (sk) return (
+    <section className="wrap pg">
+      <Head kick="Task 2 · Build the essay" icon="writing-task2" title={sk.name} lead={sk.sub} />
+      <SkillLesson s={sk} />
+      <LessonNav base="task2" icon="writing-task2" items={SKILLS} current={sk.id} />
+    </section>
+  );
   if (l) return (
     <section className="wrap pg">
       <Head kick="Task 2 · 40 minutes" icon="writing-task2" title={l.name} lead={l.sub} />
@@ -517,6 +556,7 @@ function Task2({ tab }: { tab?: string }) {
     <section className="wrap pg">
       <Head kick="Task 2 · 40 minutes" icon="writing-task2" title="Task 2" lead="Five essay types. Learn to spot each one, take a position, and build it in five paragraphs." />
       <MarkingLink href="#task2/marking" title="How Task 2 is marked" />
+      <SkillTiles />
       <Guide2 />
     </section>
   );
