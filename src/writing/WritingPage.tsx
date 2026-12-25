@@ -498,7 +498,7 @@ const SkillTiles = () => (
     <nav className="wr-skills" aria-label="Essay skills">
       {SKILLS.map(s => (
         <a key={s.id} className="tc" href={`#task2/${s.id}`}>
-          <span className="ti" aria-hidden="true"><Emo code={s.icon} /></span>
+          <span className="ti" aria-hidden="true"><Emo code={s.icon} className="em em3d" /></span>
           <span className="tn"><span>{s.name}<small>{s.sub}</small></span></span>
         </a>
       ))}

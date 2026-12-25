@@ -7,7 +7,7 @@ export type Skill = {
   id: string;
   name: string;
   sub: string;
-  /** an emoji code from /img/emoji */
+  /** a 3D icon in /img/icons/wr ("wr/skill-…"), or an emoji code from /img/emoji */
   icon: string;
   intro: string;
   formula: Step[];
@@ -30,7 +30,7 @@ export const SKILLS: Skill[] = [
     count: true,
     name: 'The introduction',
     sub: 'Two sentences that win the examiner',
-    icon: '1f3af',
+    icon: 'wr/skill-introduction',
     intro: 'The introduction has one job: show the examiner that you have understood the question and tell them your answer. Two or three sentences, about 40–50 words. Anything longer steals time from the body paragraphs, where the marks are.',
     formula: [
       { t: 'Sentence 1 · Paraphrase', d: 'Restate the topic in your own words. Change the structure, not just single words, and keep every part of the meaning.' },
@@ -68,7 +68,7 @@ export const SKILLS: Skill[] = [
     count: true,
     name: 'A fully developed paragraph',
     sub: 'One idea, explained until it convinces',
-    icon: '1f4dd',
+    icon: 'wr/skill-paragraph',
     intro: 'Band 6 essays list ideas; band 8 essays develop them. A fully developed body paragraph takes one idea and pushes it until the reader is convinced: what it is, why it is true, what it leads to, and a real example. Aim for 80–100 words and five or six sentences.',
     formula: [
       { t: 'Topic sentence', d: 'One clear claim that answers the question. The rest of the paragraph proves this sentence and nothing else.' },
@@ -109,7 +109,7 @@ export const SKILLS: Skill[] = [
     id: 'examples',
     name: 'Examples that convince',
     sub: 'Specific, believable, short',
-    icon: '1f4a1',
+    icon: 'wr/skill-examples',
     intro: 'An example turns a claim into something the reader can picture. It does not need to be a real statistic: examiners do not check facts. It needs to be specific, believable and directly relevant. One strong example per body paragraph is enough.',
     formula: [
       { t: 'Choose the type', d: 'A country or city, a policy, a type of person, a common situation, or your own experience. Pick whichever proves the claim most clearly.' },
@@ -147,7 +147,7 @@ export const SKILLS: Skill[] = [
     id: 'concession',
     name: 'Concession',
     sub: 'Admit the other side, then win',
-    icon: '2696',
+    icon: 'wr/skill-concession',
     intro: 'A concession admits that the opposing view has some truth, then shows why your position still stands. It makes you sound fair and mature, which examiners reward under Task Response. It can be a single clause in your thesis or a full paragraph.',
     formula: [
       { t: 'Admit', d: 'State the strongest point against your view, fairly and briefly.' },
@@ -183,7 +183,7 @@ export const SKILLS: Skill[] = [
     id: 'rebuttal',
     name: 'The rebuttal paragraph',
     sub: 'Present the opposing view, then dismantle it',
-    icon: '1f5e3',
+    icon: 'wr/skill-rebuttal',
     intro: 'A rebuttal goes further than a concession. You give the opposing argument a full, fair hearing, then show exactly why it fails. In an opinion essay, a rebuttal paragraph as your third body paragraph is one of the clearest signs of band 8+ argument.',
     formula: [
       { t: 'Present the opposing view', d: 'State it as its supporters would, at its strongest. A weak version is easy to defeat and convinces no one.' },
@@ -224,7 +224,7 @@ export const SKILLS: Skill[] = [
     count: true,
     name: 'The conclusion',
     sub: 'Close with your answer, nothing new',
-    icon: '2705',
+    icon: 'wr/skill-conclusion',
     intro: 'The conclusion repeats your answer and sums up why, in new words. Two sentences, 30–45 words. It must match the position in your introduction exactly. A missing conclusion costs marks for Coherence and Cohesion; a new idea in the conclusion costs marks for Task Response.',
     formula: [
       { t: 'Sentence 1 · Restate your position', d: '"In conclusion," then your answer to the question, paraphrased from your thesis.' },
@@ -258,7 +258,7 @@ export const SKILLS: Skill[] = [
     id: 'emphasis',
     name: 'Grammar for emphasis',
     sub: 'Cleft sentences, inversion, fronting',
-    icon: '1f4e2',
+    icon: 'wr/skill-emphasis',
     intro: 'Band 8+ writers control where the weight of a sentence falls. Emphatic structures put your key idea in the spotlight and show the grammatical range examiners look for. Use two or three in an essay, at the points that matter most. More than that sounds forced.',
     formula: [
       { t: 'It-cleft', d: 'It is… that… · Spotlights one element: It is access, not cost, that should guide this decision.' },
