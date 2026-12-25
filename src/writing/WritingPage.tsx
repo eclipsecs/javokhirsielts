@@ -59,13 +59,13 @@ export default function WritingPage() {
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
   }, []);
 
-  const [view, tab] = route.split('/');
+  const [view, tab, sub] = route.split('/');
   const known = SECTIONS.some(s => s.id === view);
   const page = known ? view : 'home';
 
   // a new view opens at the top. Task 1 and Task 2 lessons are pages of their own; in Vocabulary and
   // Cohesion, switching tabs keeps the place
-  const screen = page === 'task1' || page === 'task2' ? `${page}/${tab ?? ''}` : page;
+  const screen = page === 'task1' || page === 'task2' ? `${page}/${tab ?? ''}/${sub ?? ''}` : page;
   useEffect(() => { window.scrollTo(0, 0); }, [screen]);
 
   // Escape goes back to the platform's home, as on the Speaking Platform
@@ -97,8 +97,8 @@ export default function WritingPage() {
         </div>
       )}
       {page === 'home' && <Home />}
-      {page === 'task1' && <Task1 tab={tab} />}
-      {page === 'task2' && <Task2 tab={tab} />}
+      {page === 'task1' && <Task1 tab={tab} sub={sub} />}
+      {page === 'task2' && <Task2 tab={tab} sub={sub} />}
       {page === 'vocab' && <Vocab tab={tab} />}
       {page === 'linking' && <Linking tab={tab} />}
     </div>
@@ -445,7 +445,8 @@ function Marking({ list }: { list: Criterion[] }) {
 
 /* ------------------------------------------------------------------ Task 1 */
 
-function Task1({ tab }: { tab?: string }) {
+function Task1({ tab, sub }: { tab?: string; sub?: string }) {
+  if (tab === 'models') return <Models task={1} n={sub} />;
   const l = TASK1.find(x => x.id === tab);
   const chain1 = [...TASK1, { id: 'marking', name: 'How Task 1 is marked' }];
   if (l) return (
@@ -465,7 +466,10 @@ function Task1({ tab }: { tab?: string }) {
   return (
     <section className="wrap pg">
       <Head kick="Academic Task 1 · 20 minutes" icon="writing-task1" title="Task 1" lead="Six kinds of visual, one clear method: introduce, give an overview, then report the key features." />
-      <MarkingLink href="#task1/marking" title="How Task 1 is marked" />
+      <div className="wr-links">
+        <MarkingLink href="#task1/marking" title="How Task 1 is marked" />
+        <ModelsLink task={1} />
+      </div>
       <Guide1 />
     </section>
   );
@@ -489,7 +493,109 @@ function Lesson1({ l }: { l: Task1Lesson }) {
   );
 }
 
-/* ------------------------------------------------------------------ Task 2 */
+/* ------------------------------------------------------------------ model answers */
+
+type ModelEssay = { id: string; n: number; type: string; q: string; wc: number; keys: string[]; full: boolean; paras: string[] };
+type Task = 1 | 2;
+const MODEL_COUNT: Record<Task, number> = { 1: 11, 2: 119 };
+const MODEL_TYPES: Record<Task, [string, string][]> = {
+  1: [['table', 'Table'], ['bar', 'Bar chart'], ['map', 'Map or plan'], ['process', 'Process'], ['mixed', 'Mixed charts']],
+  2: [['opinion', 'Opinion'], ['discussion', 'Discussion'], ['advantages', 'Advantages and disadvantages'],
+      ['problem', 'Causes and solutions'], ['positive', 'Positive or negative'], ['two-part', 'Two-part question']],
+};
+const typeName = (t: Task, type: string) => MODEL_TYPES[t].find(x => x[0] === type)?.[1] ?? type;
+// each book is a file of its own, fetched when its library opens (named WritingPage-models-…
+// so the Writing passcode covers it: see vite.config.ts)
+const bookCache: Partial<Record<Task, ModelEssay[]>> = {};
+const loadBook = (t: Task) => (t === 1 ? import('./models-book-task1.json') : import('./models-book.json')).then(m => {
+  const raw = m.default as ModelEssay[];
+  // the PDF numbers the reports 17–26, among the essays; on the site Task 1 counts from 1
+  return (bookCache[t] = t === 1 ? raw.map((e, i) => ({ ...e, id: String(i + 1), n: i + 1 })) : raw);
+});
+
+function useBook(t: Task) {
+  const [book, setBook] = useState(bookCache[t]);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { if (!book) loadBook(t).then(setBook, () => setFailed(true)); }, [book, t]);
+  return { book, failed };
+}
+
+function Models({ task, n }: { task: Task; n?: string }) {
+  const { book, failed } = useBook(task);
+  const e = n ? book?.find(x => x.id === n) : undefined;
+  if (failed) return <section className="wrap pg"><p className="wr-n">The model answers could not be loaded. Check your connection and reload the page.</p></section>;
+  if (!book) return <section className="wrap pg"><p className="wr-n" aria-live="polite">Loading the model answers…</p></section>;
+  if (n && e) return <ModelEssayPage task={task} e={e} book={book} />;
+  return <ModelList task={task} book={book} />;
+}
+
+const LIB: Record<Task, { kick: string; lead: (n: number) => string; find: string; unit: string }> = {
+  1: { kick: 'Academic Task 1', unit: 'reports', lead: n => `${n} band 9 reports. The language of describing data is highlighted: trends, comparisons, locations and stages.`,
+       find: 'Search a visual or phrase: table, map, surged sharply…' },
+  2: { kick: 'Task 2 · Build the essay', unit: 'essays', lead: n => `${n} band 9 essays. Collocations and expressions worth stealing are highlighted.`,
+       find: 'Search a topic or phrase: education, environment, take a toll on…' },
+};
+
+function ModelList({ task, book }: { task: Task; book: ModelEssay[] }) {
+  const [q, setQ] = useState('');
+  const [type, setType] = useState('');
+  const L = LIB[task];
+  const text = q.trim().toLowerCase();
+  const list = book.filter(e => (!type || e.type === type) && (!text || e.q.toLowerCase().includes(text) || e.paras.some(p => p.toLowerCase().includes(text))));
+  return (
+    <section className="wrap pg">
+      <Head kick={L.kick} icon={`writing-task${task}`} title="Model answers" lead={L.lead(book.length)} />
+      <div className="wr-lib-tools">
+        <input className="fld" type="search" value={q} onChange={ev => setQ(ev.target.value)} placeholder={L.find} aria-label="Search the model answers" />
+        <div className="wr-seg wr-lib-types" role="group" aria-label={task === 1 ? 'Kind of visual' : 'Essay type'}>
+          <button type="button" aria-pressed={!type} onClick={() => setType('')}>All <small>{book.length}</small></button>
+          {MODEL_TYPES[task].map(([id, name]) => (
+            <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(type === id ? '' : id)}>{name} <small>{book.filter(x => x.type === id).length}</small></button>
+          ))}
+        </div>
+      </div>
+      <p className="wr-lib-count" aria-live="polite">{list.length === book.length ? `${list.length} ${L.unit}` : `${list.length} of ${book.length} ${L.unit}`}</p>
+      {list.length ? (
+        <ol className="wr-lib">
+          {list.map(e => (
+            <li key={e.id}>
+              <a href={`#task${task}/models/${e.id}`}>
+                <span className="wr-lib-n">{e.n}</span>
+                <span className="wr-lib-b"><small>{typeName(task, e.type)}</small><span>{e.q}</span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="wr-n">Nothing matches. Try a shorter word.</p>}
+    </section>
+  );
+}
+
+function ModelEssayPage({ task, e, book }: { task: Task; e: ModelEssay; book: ModelEssay[] }) {
+  const unit = task === 1 ? 'Report' : 'Essay';
+  return (
+    <section className="wrap pg">
+      <Head kick={`Model answer · ${unit} ${e.n}`} icon={`writing-task${task}`} title={typeName(task, e.type)} lead={`${e.wc} words · Band 9`} />
+      <div className="wr-lesson">
+        <div className="wr-q"><p className="wr-q-k">{task === 1 ? 'The visual' : 'The question'}</p><p>{e.q}</p></div>
+        <div className="wr-essay wr-model">{e.paras.map((p, i) => <p key={i}><Marked text={p} /></p>)}</div>
+        {e.keys.length > 0 && <Block title="Key collocations"><ul className="wr-keys">{e.keys.map(k => <li key={k}>{k}</li>)}</ul></Block>}
+        <p><a className="wr-dec-go" href={`#task${task}/models`}>← All model answers</a></p>
+      </div>
+      <LessonNav base={`task${task}/models`} icon={`writing-task${task}`} items={book.map(x => ({ id: x.id, name: `${unit} ${x.n} · ${typeName(task, x.type)}` }))} current={e.id} />
+    </section>
+  );
+}
+
+/** the way into a model-answer library: a tile of its own */
+const ModelsLink = ({ task }: { task: Task }) => (
+  <nav className="wr-mark" aria-label="Model answers">
+    <a className="tc" href={`#task${task}/models`}>
+      <span className="ti" aria-hidden="true"><Emo code={task === 2 ? 'wr/models-task2' : '1f4da'} className="em em3d" /></span>
+      <span className="tn"><span>Model answers<small>{MODEL_COUNT[task]} band 9 {task === 1 ? 'reports' : 'essays'}, language highlighted</small></span></span>
+    </a>
+  </nav>
+);
 
 /** the seven skill lessons, as tiles on the Task 2 page */
 const SkillTiles = () => (
@@ -527,7 +633,8 @@ function SkillLesson({ s }: { s: Skill }) {
   );
 }
 
-function Task2({ tab }: { tab?: string }) {
+function Task2({ tab, sub }: { tab?: string; sub?: string }) {
+  if (tab === 'models') return <Models task={2} n={sub} />;
   const l = TASK2.find(x => x.id === tab);
   const chain2 = [...TASK2, { id: 'marking', name: 'How Task 2 is marked' }];
   const sk = SKILLS.find(x => x.id === tab);
@@ -555,7 +662,10 @@ function Task2({ tab }: { tab?: string }) {
   return (
     <section className="wrap pg">
       <Head kick="Task 2 · 40 minutes" icon="writing-task2" title="Task 2" lead="Five essay types. Learn to spot each one, take a position, and build it in five paragraphs." />
-      <MarkingLink href="#task2/marking" title="How Task 2 is marked" />
+      <div className="wr-links">
+        <MarkingLink href="#task2/marking" title="How Task 2 is marked" />
+        <ModelsLink task={2} />
+      </div>
       <SkillTiles />
       <Guide2 />
     </section>

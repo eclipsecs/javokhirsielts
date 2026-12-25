@@ -18,9 +18,14 @@ export default defineConfig(({mode}) => {
     build: {
       rollupOptions: {
         output: {
-          // the Part 3 book is a file of its own; naming it SpeakingPage-… keeps it behind the
-          // Speaking passcode (netlify/edge-functions/platform-lock.ts locks /assets/SpeakingPage-*)
-          chunkFileNames: (c) => (c.name.includes('part3-book') ? 'assets/SpeakingPage-part3-[hash].js' : 'assets/[name]-[hash].js'),
+          // the Part 3 book and the Writing model answers are files of their own; naming them
+          // SpeakingPage-… / WritingPage-… keeps them behind each platform's passcode
+          // (netlify/edge-functions/platform-lock.ts locks /assets/SpeakingPage-* and /assets/WritingPage-*)
+          chunkFileNames: (c) =>
+            c.name.includes('part3-book') ? 'assets/SpeakingPage-part3-[hash].js'
+            : c.name.includes('models-book-task1') ? 'assets/WritingPage-models1-[hash].js'
+            : c.name.includes('models-book') ? 'assets/WritingPage-models-[hash].js'
+            : 'assets/[name]-[hash].js',
         },
       },
     },
